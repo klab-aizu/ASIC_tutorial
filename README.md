@@ -7,7 +7,7 @@ The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and i
 ## Where to start
 
 0. Setup: [get the tools running](docs/00_setup/01_environment.md), then [download the PDK](docs/00_setup/02_pdk.md)
-1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [running it](docs/01_rtl_simulation/02_run_simulation.md), [looking at waveforms](docs/01_rtl_simulation/03_waveforms.md), [breaking it on purpose](docs/01_rtl_simulation/04_test_the_testbench.md)
+1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [how a simulator works](docs/01_rtl_simulation/02_how_simulation_works.md), [a first run in ModelSim](docs/01_rtl_simulation/03_first_run.md), [waveforms](docs/01_rtl_simulation/04_waveforms.md), [find a bug](docs/01_rtl_simulation/05_debugging.md), [write a testbench](docs/01_rtl_simulation/06_write_a_testbench.md), [is the test good enough](docs/01_rtl_simulation/07_is_the_test_good_enough.md)
 2. Synthesis: [what it does](docs/02_synthesis/01_what_synthesis_does.md), [the constraints](docs/02_synthesis/02_constraints.md), [step by step](docs/02_synthesis/03_step_by_step.md), [reading the timing](docs/02_synthesis/04_read_timing.md), [how fast can it go](docs/02_synthesis/05_clock_speed.md), [common mistakes](docs/02_synthesis/06_mistakes.md)
 3. Place and route: [floorplan and power](docs/03_place_and_route/01_floorplan.md), [cells, clock and routing](docs/03_place_and_route/02_place_clock_route.md), [checking the result](docs/03_place_and_route/03_check_results.md)
 4. Verification: [gate-level simulation](docs/04_verification/01_gate_simulation.md), [DRC](docs/04_verification/02_drc.md), [LVS](docs/04_verification/03_lvs.md)

@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Self-checking testbench. It behaves like a PC on the other end of the UART.
 module tb_uart_sram;
-  localparam real TCK = 20.0, TBIT = 8680.0;       // 50 MHz clock, 115200 baud
+  localparam real TCK = 20.0;                       // 50 MHz clock
+  real TBIT = 8680.0;                               // length of a bit on the PC side, 115200 baud
+  initial if ($value$plusargs("tbit=%f", TBIT)) $display("PC bit time: %0.0f ns", TBIT);
   reg clk = 0, rst_n = 1, rxd = 1;
   wire txd;
   integer errors = 0, nrx = 0, i;

@@ -1,5 +1,7 @@
 # The design
 
+After this guide you know what the chip does, and you can predict what its signals should look like. You need that to judge a simulation.
+
 ```
           +---------+  bytes  +----------+  32-bit words  +-----------+
  rxd ---> | uart_rx | ------> |          | -------------> |  1 KB     |
@@ -13,6 +15,18 @@ To store a word, the PC sends the letter `W`, an address and four data bytes, an
 There are 256 words, so one byte is enough for the address. Data goes lowest byte first: `DEADBEEF` travels as `EF BE AD DE`.
 
 The code is in `design/rtl`. `uart_rx.v` and `uart_tx.v` handle the serial line and `mem_ctrl.v` decodes the commands. The top level is `uart_sram.v`.
+
+## One byte on the wire
+
+The line rests at 1. A byte starts with a 0 (the start bit), then come the eight data bits with the lowest one first, and a 1 at the end (the stop bit). This is the letter `W`, `57` in hex or `01010111` in binary:
+
+```
+rest  start  1  1  1  0  1  0  1  0  stop
+~~~~~|_____|~~~~~~~~|__|~~|__|~~|__|~~~~~
+            bit 0 ------------> bit 7
+```
+
+Read the data bits from right to left and you get `01010111` again.
 
 ## Serial timing
 
@@ -39,4 +53,19 @@ The RAM takes the address on the rising clock edge but puts the data out after t
 
 In `mem_ctrl.v` an access takes three states. `ACCESS` pulls chip select low. The RAM sees that on the clock edge at the end of `WAIT`, and `CAPTURE` stores the data.
 
-Next: [run the simulation](02_run_simulation.md)
+## Exercises
+
+1. Draw the letter `K` (`4b`) on the wire, with start and stop bit.
+2. How long does one byte take at 115200 baud? How long does a complete write take, from the first bit of `W` to the end of `K`?
+3. Which bytes does the PC send to store `12345678` at address `FF`?
+
+<details>
+<summary>Answers</summary>
+
+1. `4b` is `01001011`. On the wire: 0 (start), 1 1 0 1 0 0 1 0, 1 (stop).
+2. Ten bits of 8.68 us each, so 86.8 us. A write has six bytes to the chip and one back, about 608 us.
+3. `57 FF 78 56 34 12`. The lowest byte goes first.
+
+</details>
+
+Next: [how a simulator works](02_how_simulation_works.md)
