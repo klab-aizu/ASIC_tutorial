@@ -60,3 +60,5 @@ Check the 140 flip-flops against what you expect from the Verilog. If you see th
 ## Files for the next step
 
 Innovus needs the netlist `uart_sram.v` and the constraints `uart_sram.sdc`, both in `work/syn/out`.
+
+Next: [the floorplan](../03_place_and_route/01_floorplan.md)
