@@ -58,4 +58,4 @@ These checks can't tell you whether the chip would survive in the real world. Be
 - a DRC run with the factory's own rules, including the inside of the pads and the RAM
 - wire resistance and capacitance from a proper extraction. Ours come from the LEF file.
 
-That is the end of the tutorial. To try your own design, start with [the constraints](../02_synthesis/01_constraints.md) and work forward from there.
+That is the end of the tutorial. To try your own design, start with [the constraints](../02_synthesis/02_constraints.md) and work forward from there.
