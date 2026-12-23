@@ -8,8 +8,8 @@ scripts/innovus/run.sh
 ```
 
 ```
-setup slack (ns): 8.075
-hold slack (ns): 0.157
+setup slack (ns): 7.800
+hold slack (ns): 0.158
 No DRC violations were found
 No Violations Found
 Layout: work/pnr/out/uart_sram.gds

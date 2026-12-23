@@ -52,6 +52,8 @@ saveDesign db/2_place.enc
 set_ccopt_property buffer_cells   [list ${CELL}clkbuf_2 ${CELL}clkbuf_4 ${CELL}clkbuf_8]
 set_ccopt_property inverter_cells [list ${CELL}clkinv_2 ${CELL}clkinv_4 ${CELL}clkinv_8]
 set_ccopt_property target_max_trans 0.5
+# Leave the clock start time alone. Otherwise the setup slack of the RAM path comes out too good.
+set_ccopt_property update_io_latency false
 clock_opt_design
 optDesign -postCTS
 optDesign -postCTS -hold
@@ -82,6 +84,8 @@ set PHYS [list ${CELL}decap_3 ${CELL}tapvpwrvgnd_1]
 saveNetlist out/uart_sram.v
 saveNetlist out/uart_sram_pg.v -includePowerGround -includePhysicalCell $PHYS -excludeLeafCell
 write_sdf -view setup_slow -recrem split out/uart_sram.sdf
+extractRC
+rcOut -rc_corner rc_slow -spef out/uart_sram.spef
 defOut -floorplan -netlist -routing out/uart_sram.def
 streamOut out/uart_sram.gds -mapFile $env(TUT_ROOT)/scripts/innovus/gds.map -units 1000 -mode ALL \
   -merge [list $SC/gds/sky130_fd_sc_hd.gds $env(SRAM)/gds/$RAM.gds]

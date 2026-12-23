@@ -44,3 +44,5 @@ To see a failure, swap `ram_addr[0]` in the `.addr0` list of `work/pnr/out/uart_
 ## Is it ready to manufacture?
 
 No. The layout passes DRC and LVS, but it has no I/O pads, no seal ring and no metal fill, and nobody has checked the metal density. The pads come in the last chapter.
+
+Next: [timing with PrimeTime](../05_timing_power/01_primetime.md)

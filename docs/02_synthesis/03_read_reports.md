@@ -51,7 +51,7 @@ Check the 140 flip-flops against what you expect from the Verilog. If you see th
 
 ## Power
 
-`power.rpt` gives 1.33 mW, 73% of it in the RAM. Genus had to guess how often each signal switches, and its guess is far too busy for a UART that is idle most of the time. Use the number to compare two versions of the design. For a real estimate you need the activity from a simulation.
+`power.rpt` gives 1.33 mW, 73% of it in the RAM. Genus had to guess how often each signal switches, so only use the number to compare two versions of the design. The [power guide](../05_timing_power/02_power.md) uses the activity from a simulation, and also explains why the RAM number is too high.
 
 ## Design rules
 

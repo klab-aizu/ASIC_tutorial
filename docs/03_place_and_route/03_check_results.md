@@ -6,8 +6,8 @@ The reports are in `work/pnr/rpt`.
 
 | | Corner | Worst slack |
 |---|---|---|
-| Setup | slow cells, 100 °C, 1.60 V | 8.075 ns |
-| Hold | fast cells, -40 °C, 1.95 V | 0.157 ns |
+| Setup | slow cells, 100 °C, 1.60 V | 7.800 ns |
+| Hold | fast cells, -40 °C, 1.95 V | 0.158 ns |
 
 The slowest path is the same one as in synthesis, from the RAM to `u_ctrl/out_reg[6]`. Unpack the full report with:
 

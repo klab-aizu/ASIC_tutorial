@@ -11,8 +11,9 @@ The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and i
 2. Synthesis: [the constraints](docs/02_synthesis/01_constraints.md), [running Genus](docs/02_synthesis/02_run_genus.md), [reading the reports](docs/02_synthesis/03_read_reports.md)
 3. Place and route: [floorplan and power](docs/03_place_and_route/01_floorplan.md), [cells, clock and routing](docs/03_place_and_route/02_place_clock_route.md), [checking the result](docs/03_place_and_route/03_check_results.md)
 4. Verification: [gate-level simulation](docs/04_verification/01_gate_simulation.md), [DRC](docs/04_verification/02_drc.md), [LVS](docs/04_verification/03_lvs.md)
+5. Timing and power: [PrimeTime](docs/05_timing_power/01_primetime.md), [power with real activity](docs/05_timing_power/02_power.md)
 
-Still to be written: timing and power, and a pad ring at the end.
+Still to be written: a pad ring around the chip.
 
 ## Quick start
 

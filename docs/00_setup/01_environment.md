@@ -1,6 +1,6 @@
 # Get the tools running
 
-You need a Linux machine with ModelSim, Genus and Innovus. These guides were run with ModelSim SE 2020.2 and version 23.14 of both Cadence tools, on CentOS 7.9. Chapters 0 and 1 only use ModelSim.
+You need a Linux machine with ModelSim, Genus and Innovus. These guides were run with ModelSim SE 2020.2 and version 23.14 of both Cadence tools, on CentOS 7.9. Chapters 0 and 1 only use ModelSim. The verification chapter also uses Magic, Netgen and KLayout, which it shows you how to install, and the timing and power chapter uses PrimeTime and Library Compiler (we had 2019.12).
 
 Clone the repository. The PDK also needs about 2 GB of disk space.
 
