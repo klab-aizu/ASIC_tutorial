@@ -92,7 +92,7 @@ You could repair 9 ps with another round of optimization. The better habit is to
 <summary>Answers</summary>
 
 1. `tight`. It has the same timing in a smaller area, and a smaller chip is cheaper.
-2. Copy `work/pnr_exp/tight/pnr.tcl` to a new folder. The core stays `520 432`, and the RAM goes to `40 20 MX`. The free rows are now above it.
+2. Copy `work/pnr_exp/tight/pnr.tcl` to a new folder. The core stays `520 432`, and the RAM goes to `40 20 MX`. The free rows are now above it. We get a setup slack of 7.707 ns, a hold slack of 0.144 ns, 21,284 um of wire and no violations.
 3. This has no single right answer. Change the height in steps of 2.72 um, one row, and look at the density after placement and at the overflow. With one row more or less you can see the point where the router starts to struggle.
 
 </details>
