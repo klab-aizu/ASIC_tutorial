@@ -102,4 +102,4 @@ Run through this after each synthesis:
 
 </details>
 
-Next: [the floorplan](../03_place_and_route/01_floorplan.md)
+Next: [import the design for place and route](../03_place_and_route/01_import.md)
