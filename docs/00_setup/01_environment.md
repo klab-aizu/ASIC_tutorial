@@ -1,16 +1,8 @@
-# Tools and environment
+# Get the tools running
 
-You need a Linux machine with the tools below. The guides were run on CentOS 7.9.
+You need a Linux machine with ModelSim, Genus and Innovus. I used ModelSim SE 2020.2 and version 23.14 of the two Cadence tools, on CentOS 7.9. ModelSim alone will get you through the first two chapters, so don't worry if the others aren't sorted out yet.
 
-| Step | Tool | Version used here |
-|---|---|---|
-| Simulation | ModelSim SE | 2020.2 |
-| Synthesis | Cadence Genus | 23.14 |
-| Place and route | Cadence Innovus | 23.14 |
-
-Chapters 0 and 1 only need ModelSim. The script will tell you if Genus or Innovus is missing, and you can ignore that for now.
-
-## 1. Get the files
+Clone the repository somewhere with a few gigabytes free. The PDK is going to need about 2 GB.
 
 ```bash
 cd ~/WORKSPACE
@@ -18,42 +10,28 @@ git clone -b sky130-tutorial https://github.com/klab-aizu/ASIC_tutorial.git
 cd ASIC_tutorial
 ```
 
-## 2. Tell the scripts where your tools are
-
-Tool paths and licence servers are different at every site, so they live in one file that Git ignores.
+Every lab installs its tools in different places, so the scripts read those paths from a file you write yourself. Copy the example and open it:
 
 ```bash
 cp scripts/setup/site.example.sh scripts/setup/site.sh
 ```
 
-Open `site.sh` in an editor. If your lab has a setup script for its EDA tools, one line is enough:
+Most labs already have a script that sets everything up. If yours does, `site.sh` can be a single line:
 
 ```bash
 source /path/to/cad_setup.sh
 ```
 
-Ask your administrator for the path if you don't know it.
+If you don't know the path, ask whoever looks after the server. The example file also shows how to set the paths and licence servers by hand. Git ignores `site.sh`, so nothing in it ends up on GitHub.
 
-## 3. Load the environment
+Now load it:
 
 ```bash
 source scripts/setup/env.sh
 ```
 
-Do this in every new terminal. It loads `site.sh` and sets the variables the other scripts use:
+You'll need this line in every new terminal. When you forget, the other scripts stop and tell you to run it.
 
-| Variable | Points to |
-|---|---|
-| `TUT_ROOT` | this repository |
-| `PDK` | the SKY130 PDK |
-| `SC`, `SRAM`, `IO` | standard cells, RAM macros and I/O pads inside the PDK |
+Right now it will complain that the PDK is missing, which is the [next thing to fix](02_pdk.md). It also names any tool it can't find. If `vsim` is on that list, the path in `site.sh` is wrong; correct it and source `env.sh` again.
 
-At this point it prints `PDK not found`. The [next guide](02_pdk.md) fixes that.
-
-## Common problems
-
-**`vsim is not in PATH`**: `site.sh` is missing or has the wrong path. Fix it, then source `env.sh` again.
-
-**A script stops with `Run: source scripts/setup/env.sh`**: you opened a new terminal and skipped step 3.
-
-**Sharing a server**: close GUI tools when you finish. An idle window still holds a licence that someone else may be waiting for.
+If you share the server with other people, close your GUI windows when you're done for the day. A ModelSim or Innovus window left open overnight keeps its licence, and somebody else may be stuck waiting for it.

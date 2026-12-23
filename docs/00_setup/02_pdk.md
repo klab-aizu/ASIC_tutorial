@@ -1,53 +1,40 @@
-# The PDK
+# Download the PDK
 
-A PDK (process design kit) describes one manufacturing process. It contains the cells you build with and the rules the layout must follow. SKY130 is SkyWater's 130 nm process, and its PDK is open source, so you can download it without signing anything.
-
-## 1. Download it
+The PDK is everything the foundry gives you about its process: the cells, the layer definitions, the rules. Usually you sign an NDA before you see any of it. SKY130 is open, so we can just download it.
 
 ```bash
 scripts/setup/get_pdk.sh
 ```
 
-The script downloads about 280 MB of prebuilt files and unpacks them into `~/WORKSPACE/pdk/sky130`, which takes 1.9 GB. To put them somewhere else, set `PDK_ROOT` in `site.sh` first.
+That fetches about 280 MB and unpacks it to 1.9 GB in `~/WORKSPACE/pdk/sky130`. If you'd rather keep it on another disk, set `PDK_ROOT` in `site.sh` before running the script. If it stops because `zstd` is missing, `conda install zstd` does the job without admin rights.
 
-It needs `zstd` to unpack. If you use conda, `conda install zstd` works without admin rights.
-
-## 2. Check it
+Source the environment again and check that the libraries are there:
 
 ```bash
 source scripts/setup/env.sh
 ls $PDK/libs.ref
 ```
 
-You should see:
-
 ```
 sky130_fd_io  sky130_fd_pr  sky130_fd_sc_hd  sky130_sram_macros
 ```
 
-## What is inside
+The one you'll use most is `sky130_fd_sc_hd`, the standard cells. The `hd` stands for high density. `sky130_sram_macros` has the RAM blocks, `sky130_fd_io` has the pads for the last chapter, and `sky130_fd_pr` has the transistors everything else is built from.
 
-| Folder | Contents |
-|---|---|
-| `sky130_fd_sc_hd` | Standard cells, the "high density" set: gates, flip-flops, buffers |
-| `sky130_sram_macros` | Finished RAM blocks made with OpenRAM |
-| `sky130_fd_io` | I/O pads: signal, power, ground and corners |
-| `sky130_fd_pr` | Transistors and other basic devices |
+## Why there are so many files for one cell
 
-The same cell appears in several file types because each tool needs a different view of it:
+Open the standard cell folder and you'll find the same NAND gate described five times. Each tool only cares about one side of it:
 
-| File | What it describes | Used by |
+| File | What's in it | Who reads it |
 |---|---|---|
-| `.lib` | Delay and power | Synthesis, timing |
-| `.lef` | Outline and pin positions | Place and route |
-| `.v` | Behaviour | Simulation |
-| `.gds` | Every shape in the layout | Final layout, DRC |
-| `.spice` | Transistors | LVS |
+| `.lib` | delay and power | Genus, Innovus |
+| `.lef` | outline and pin positions | Innovus |
+| `.v` | what the cell does | ModelSim |
+| `.gds` | the actual shapes | DRC, final layout |
+| `.spice` | the transistors | LVS |
 
-## Corners
+The `.lib` files come in many versions, because the same gate is slower on a hot chip with a low supply than on a cold one with a high supply. The file name says which case it covers. `sky130_fd_sc_hd__ss_100C_1v60.lib` is slow transistors at 100 °C and 1.60 V.
 
-A chip gets slower when it is hot and the supply is low, and faster when it is cold and the supply is high. Each condition has its own `.lib` file, and the name tells you which one. For example, `sky130_fd_sc_hd__ss_100C_1v60.lib` means slow transistors, 100 °C, 1.60 V.
+Unfortunately our RAM, `sky130_sram_1kbyte_1rw1r_32x256_8`, has only one: typical, 1.8 V, 25 °C. So when we check the slow corner later on, the logic will slow down and the RAM won't. We can live with that in a tutorial. If you were paying for silicon, you'd get the RAM characterized properly first.
 
-The RAM is the weak spot. The macro used here, `sky130_sram_1kbyte_1rw1r_32x256_8`, only comes with a typical corner (`TT_1p8V_25C`). When later chapters check the slow and fast corners, the standard cells change but the RAM timing stays typical. That is acceptable for learning. A real tape-out would need the RAM characterized at every corner.
-
-Next: [the design](../01_rtl_simulation/01_design.md)
+Next, [the design itself](../01_rtl_simulation/01_design.md).

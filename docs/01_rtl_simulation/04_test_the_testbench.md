@@ -1,14 +1,12 @@
-# Test the testbench
+# Break it on purpose
 
-`PASS` only means something if the testbench can also say `FAIL`. The quickest way to find out is to break the design on purpose.
-
-## 1. Run the broken versions
+So the simulation says `PASS`. Would it have said `FAIL` if the design were wrong? Let's find out:
 
 ```bash
 scripts/sim/run_mutation.sh
 ```
 
-The script copies the RTL to a temporary folder, makes one small mistake in each copy and simulates it. Your own files are not changed.
+This makes four copies of the design in a temporary folder, puts one bug in each, and runs our testbench on them. Your own files aren't touched. You want to see four failures, in any order:
 
 ```
 never_writes: RESULT: FAIL (152 errors)
@@ -17,27 +15,28 @@ byte_order: RESULT: FAIL (114 errors)
 address_bit: RESULT: FAIL (1 errors)
 ```
 
-Every line must say `FAIL`. The order can change, because the four runs happen at the same time.
+In `never_writes`, the write enable never goes low. `no_stop_check` ignores a bad stop bit, `byte_order` stores the four bytes the wrong way round, and `address_bit` leaves the top address bit of the RAM unconnected.
 
-| Name | The mistake |
-|---|---|
-| `never_writes` | The write enable never goes low |
-| `no_stop_check` | A bad stop bit is ignored |
-| `byte_order` | Data bytes are stored in reverse |
-| `address_bit` | The top address bit is not connected to the RAM |
+## The one that got away
 
-## 2. A bug our first testbench missed
+When I first ran this, `address_bit` came back with `PASS`.
 
-The first version of this testbench passed with `address_bit` broken. With the top bit disconnected, addresses `00` and `80` are the same word. The test wrote and read both, but always read each one back before the other was overwritten, so nothing looked wrong.
+With the top bit missing, addresses `00` and `80` are really the same word. The testbench did use both of them. But it always read a word back before writing to its twin, so every value it saw was correct.
 
-The fix was step 7 in the [test list](02_run_simulation.md): after all the writes, read every word again. If two addresses share a word, one of them now holds the wrong value.
+The fix is these lines at the end of the test. They read everything once more after all the writing is done:
 
-This kind of bug is easy to make with memories, since a missing address bit doesn't cause an error message anywhere.
+```verilog
+for (i = 0; i < 256; i = i + 1) if (used[i]) read(i[7:0]);
+```
 
-## 3. Try it yourself
+By then one of the twins has overwritten the other, and the wrong value shows up. It only causes a single error out of 173 bytes, so it's easy to see how a bug like this could make it onto a chip.
 
-Change something in `design/rtl/mem_ctrl.v`, for example make `CAPTURE` happen one cycle later, and run `scripts/sim/run_rtl.sh`. Then undo it:
+## Your turn
+
+Make your own bug. Swap the `W` and `R` letters in `design/rtl/mem_ctrl.v`, or change `434` to `400` in `design/rtl/uart_sram.v`, and see what `run_rtl.sh` has to say. If you find one that still passes, you've found a hole in the testbench, and I'd like to hear about it.
+
+To put everything back:
 
 ```bash
-git checkout design/rtl/mem_ctrl.v
+git checkout design/rtl
 ```

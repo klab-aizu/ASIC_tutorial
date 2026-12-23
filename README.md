@@ -1,43 +1,33 @@
 # ASIC tutorial: RTL to GDSII on SKY130
 
-This tutorial takes one small chip from Verilog to a layout file. The chip is a UART connected to a 1 KB SRAM: a PC sends a few bytes over the serial line and the chip writes or reads its memory.
+We take a small chip from Verilog all the way to a layout file, using the open SkyWater SKY130 PDK.
 
-The process is the open SkyWater SKY130 PDK. The memory is a ready-made OpenRAM macro, so you also learn how to place a block, power it and route around it.
+The chip is a UART with 1 KB of SRAM behind it. You send it a few bytes from a PC and it stores them, or reads them back to you. The logic is small, so the tools run quickly and you can afford to make mistakes and start again. The SRAM is a finished block from OpenRAM, which means we also have to deal with placing a big macro, getting power to it and routing around it.
 
-## Guides
+## Where to start
 
-| Chapter | Guides | Status |
-|---|---|---|
-| 0. Setup | [Tools and environment](docs/00_setup/01_environment.md), [The PDK](docs/00_setup/02_pdk.md) | Ready |
-| 1. RTL simulation | [The design](docs/01_rtl_simulation/01_design.md), [Run the simulation](docs/01_rtl_simulation/02_run_simulation.md), [Read the waveforms](docs/01_rtl_simulation/03_waveforms.md), [Test the testbench](docs/01_rtl_simulation/04_test_the_testbench.md) | Ready |
-| 2. Synthesis | Constraints, Genus, reports, using a RAM macro | Planned |
-| 3. Place and route | Import, floorplan, power, placement, clock tree, routing, export | Planned |
-| 4. Timing and power | Corners, reading a path, fixing violations | Planned |
-| 5. Verification | Gate-level simulation, DRC, LVS | Planned |
-| 6. I/O pads | A pad ring with the SKY130 pads | Planned |
+If this is your first time here, go in order:
 
-## Quick start
+0. Setup: [get the tools running](docs/00_setup/01_environment.md), then [download the PDK](docs/00_setup/02_pdk.md)
+1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [running it](docs/01_rtl_simulation/02_run_simulation.md), [looking at waveforms](docs/01_rtl_simulation/03_waveforms.md), [breaking it on purpose](docs/01_rtl_simulation/04_test_the_testbench.md)
+
+Still to be written: synthesis, place and route, timing and power, verification (gate-level simulation, DRC, LVS), and a pad ring at the end.
+
+## I just want to see it run
 
 ```bash
 git clone -b sky130-tutorial https://github.com/klab-aizu/ASIC_tutorial.git
 cd ASIC_tutorial
-cp scripts/setup/site.example.sh scripts/setup/site.sh   # then edit it
+cp scripts/setup/site.example.sh scripts/setup/site.sh   # edit this one, see the setup guide
 scripts/setup/get_pdk.sh
 source scripts/setup/env.sh
 scripts/sim/run_rtl.sh
 ```
 
-The last line of the simulation should say `RESULT: PASS`.
+You're looking for `RESULT: PASS` near the end.
 
-## Folders
+The Verilog is in `design/`, the guides are in `docs/`, and `scripts/` has a folder for each tool. Anything the tools produce goes into `work/`, which Git ignores. You can delete `work/` whenever you like.
 
-```
-design/    Verilog and testbench
-docs/      the guides, one folder per chapter
-scripts/   one folder per tool
-work/      created when you run something, ignored by Git
-```
+## If you want to contribute
 
-## Before you push
-
-This repository is public. Keep PDK files, tool logs and licence settings out of it. `.gitignore` covers the usual ones, but check `git status` before each commit.
+This repository is public. Please keep PDK files, tool logs and licence settings out of it. `.gitignore` catches most of them, but have a look at `git status` before you commit.
