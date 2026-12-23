@@ -11,7 +11,21 @@ module tb_uart_sram;
   reg        used [0:255];                          // words written so far
   reg [7:0]  a; reg [31:0] d;
 
+`ifdef CHIP
+  // The chip with pads. The routed netlist gets its power through the bond pads.
+  wire clk_w = clk, rst_w = rst_n, rxd_w = rxd;
+  `ifdef CHIP_GATE
+  supply1 vccd, vdda; supply0 gnd;
+  wire vddio = !$test$plusargs("no_vddio");
+  uart_sram_chip dut (.clk(clk_w), .rst_n(rst_w), .rxd(rxd_w), .txd(txd),
+    .pad_vccd1(vccd), .pad_vccd2(vccd), .pad_vddio(vddio), .pad_vdda(vdda),
+    .pad_vssd1(gnd), .pad_vssd2(gnd), .pad_vssio(gnd), .pad_vssa(gnd));
+  `else
+  uart_sram_chip dut (.clk(clk_w), .rst_n(rst_w), .rxd(rxd_w), .txd(txd));
+  `endif
+`else
   uart_sram dut (.clk(clk), .rst_n(rst_n), .rxd(rxd), .txd(txd));
+`endif
   always #(TCK/2) clk = ~clk;
 
   // receive bytes from txd

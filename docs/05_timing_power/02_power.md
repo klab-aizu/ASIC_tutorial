@@ -40,3 +40,5 @@ The RAM uses about 70% of the total, and this part is not realistic. Look for `i
 The controller selects the RAM for one clock cycle per command, so the real power should be lower. The `.lib` file has no data to say by how much.
 
 To save power in this design, you would start by stopping the clock of the RAM when it isn't needed.
+
+Next: [the I/O pads](../06_io_pads/01_pads.md)
