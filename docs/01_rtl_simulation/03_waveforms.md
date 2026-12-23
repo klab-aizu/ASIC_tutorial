@@ -1,26 +1,24 @@
 # Look at the waveforms
 
-Run the same script with `gui` at the end. You need a desktop for this, so use VNC if you're on a remote server.
+Add `gui` to the same script. On a remote server, run it inside a VNC desktop.
 
 ```bash
 scripts/sim/run_rtl.sh gui
 ```
 
-ModelSim opens, adds the signals listed in `scripts/sim/wave.do`, runs the whole test and zooms in on the first millisecond or so. That covers one write and one read.
+ModelSim loads the signals in `scripts/sim/wave.do`, runs the whole test and shows the first 1.16 ms, which is one write and one read.
 
 ![Waveform of the first write and read](images/wave_overview.png)
 
-Follow `rx_data` from the left. `57` is the letter `W`, then comes address `00`, then `ef be ad de`. While those four bytes arrive, you can watch `ram_din` fill up until it says `deadbeef`.
+On `rx_data`, `57` is the letter `W`. The address `00` and the bytes `ef be ad de` follow, and `ram_din` fills up as they arrive until it holds `deadbeef`.
 
-Around 517 µs there's a thin line on `ram_csb` and `ram_web`. That's the write, all of it, one clock cycle long. Right after it `tx_data` turns to `4b`, a `K`, and `txd` starts moving.
+The thin line on `ram_csb` and `ram_web` near 517 µs is the write. It lasts one clock cycle. `tx_data` then changes to `4b`, which is `K`, and `txd` sends it.
 
-The read comes next: `52` is `R`, followed by the address. This time `ram_csb` drops and `ram_web` stays high. The word comes out and goes back over the serial line one byte at a time.
+For the read, `52` (`R`) and the address come in, and `ram_csb` drops while `ram_web` stays high. The four bytes then take about a third of a millisecond to leave on `txd`.
 
-It's a bit funny to see how unbalanced this is. The RAM is busy for one cycle, and then everyone waits a third of a millisecond for the UART to send four bytes.
+## The read in detail
 
-## Zooming in on the read
-
-That second thin line is worth a closer look. Type this in the transcript at the bottom:
+To zoom in on the second `ram_csb` pulse, type this in the transcript at the bottom:
 
 ```
 wave zoom range 777126ns 777226ns
@@ -28,10 +26,10 @@ wave zoom range 777126ns 777226ns
 
 ![One SRAM read](images/wave_sram_read.png)
 
-`ram_csb` goes low at 777150 ns. The next rising edge is at 777170, and that's when the RAM takes the address. Nothing shows up on `ram_dout` until the clock falls at 777180, and then 3 ns later the word is there. At 777190 the controller stores it, and `ef` appears on `tx_data`.
+`ram_csb` goes low at 777150 ns. The RAM takes the address on the next rising edge, at 777170. The clock falls at 777180 and the word appears on `ram_dout` 3 ns later. The controller stores it at 777190, and `ef` appears on `tx_data`.
 
-Two things to know about this model. The 3 ns is made up; the Verilog file even has a comment saying so. The real delay is in the `.lib` file, and we'll see it in synthesis. Also, `ram_dout` goes back to X shortly after the clock edge. If the controller came one cycle late, it would store X and the test would fail loudly.
+Don't read anything into the 3 ns: a comment in the Verilog model calls it arbitrary. Synthesis uses the delay from the `.lib` file. The model also sets `ram_dout` back to X shortly after the clock edge, so a controller that captured one cycle late would store X and fail the test.
 
-When you've seen enough, quit ModelSim with **File > Quit** so that somebody else can have the licence.
+Quit ModelSim with File > Quit when you finish, to free the licence.
 
-Last one in this chapter: [breaking the design on purpose](04_test_the_testbench.md).
+Next: [break the design on purpose](04_test_the_testbench.md)

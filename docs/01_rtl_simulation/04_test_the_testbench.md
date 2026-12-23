@@ -1,12 +1,12 @@
-# Break it on purpose
+# Break the design on purpose
 
-So the simulation says `PASS`. Would it have said `FAIL` if the design were wrong? Let's find out:
+A testbench that never fails would also print `PASS`. To check ours, run it on designs that are known to be wrong:
 
 ```bash
 scripts/sim/run_mutation.sh
 ```
 
-This makes four copies of the design in a temporary folder, puts one bug in each, and runs our testbench on them. Your own files aren't touched. You want to see four failures, in any order:
+The script makes four copies of the design in a temporary folder and puts one bug in each. All four must fail. They run at the same time, so the order can change:
 
 ```
 never_writes: RESULT: FAIL (152 errors)
@@ -17,25 +17,25 @@ address_bit: RESULT: FAIL (1 errors)
 
 In `never_writes`, the write enable never goes low. `no_stop_check` ignores a bad stop bit, `byte_order` stores the four bytes the wrong way round, and `address_bit` leaves the top address bit of the RAM unconnected.
 
-## The one that got away
+## The bug our testbench missed
 
-When I first ran this, `address_bit` came back with `PASS`.
+The first version of the testbench printed `PASS` for `address_bit`.
 
-With the top bit missing, addresses `00` and `80` are really the same word. The testbench did use both of them. But it always read a word back before writing to its twin, so every value it saw was correct.
+With the top bit unconnected, addresses `00` and `80` are the same word. The test used both, but it always read one back before writing to the other, so every value it saw was correct.
 
-The fix is these lines at the end of the test. They read everything once more after all the writing is done:
+We fixed it by reading every word again after all the writes:
 
 ```verilog
 for (i = 0; i < 256; i = i + 1) if (used[i]) read(i[7:0]);
 ```
 
-By then one of the twins has overwritten the other, and the wrong value shows up. It only causes a single error out of 173 bytes, so it's easy to see how a bug like this could make it onto a chip.
+By then one of the two has overwritten the other. Only 1 of the 173 bytes comes back wrong.
 
-## Your turn
+## Try your own bugs
 
-Make your own bug. Swap the `W` and `R` letters in `design/rtl/mem_ctrl.v`, or change `434` to `400` in `design/rtl/uart_sram.v`, and see what `run_rtl.sh` has to say. If you find one that still passes, you've found a hole in the testbench, and I'd like to hear about it.
+Swap the `W` and `R` letters in `design/rtl/mem_ctrl.v`, or change `434` to `400` in `design/rtl/uart_sram.v`, then run `run_rtl.sh`. If you find a bug that still passes, please open an issue.
 
-To put everything back:
+To undo your changes:
 
 ```bash
 git checkout design/rtl

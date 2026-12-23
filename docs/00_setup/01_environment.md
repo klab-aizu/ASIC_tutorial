@@ -1,8 +1,8 @@
 # Get the tools running
 
-You need a Linux machine with ModelSim, Genus and Innovus. I used ModelSim SE 2020.2 and version 23.14 of the two Cadence tools, on CentOS 7.9. ModelSim alone will get you through the first two chapters, so don't worry if the others aren't sorted out yet.
+You need a Linux machine with ModelSim, Genus and Innovus. These guides were run with ModelSim SE 2020.2 and version 23.14 of both Cadence tools, on CentOS 7.9. Chapters 0 and 1 only use ModelSim.
 
-Clone the repository somewhere with a few gigabytes free. The PDK is going to need about 2 GB.
+Clone the repository. The PDK also needs about 2 GB of disk space.
 
 ```bash
 cd ~/WORKSPACE
@@ -10,28 +10,28 @@ git clone -b sky130-tutorial https://github.com/klab-aizu/ASIC_tutorial.git
 cd ASIC_tutorial
 ```
 
-Every lab installs its tools in different places, so the scripts read those paths from a file you write yourself. Copy the example and open it:
+Every lab installs its tools somewhere different, so you put the paths in a file of your own. Copy the example and open it:
 
 ```bash
 cp scripts/setup/site.example.sh scripts/setup/site.sh
 ```
 
-Most labs already have a script that sets everything up. If yours does, `site.sh` can be a single line:
+If your lab has a script that sets up all its EDA tools, `site.sh` can be a single line:
 
 ```bash
 source /path/to/cad_setup.sh
 ```
 
-If you don't know the path, ask whoever looks after the server. The example file also shows how to set the paths and licence servers by hand. Git ignores `site.sh`, so nothing in it ends up on GitHub.
+Whoever looks after the server can tell you the path. Without such a script, set the tool paths and licence servers by hand, as shown in the example file. Git ignores `site.sh`, so none of this ends up on GitHub.
 
-Now load it:
+Then load it:
 
 ```bash
 source scripts/setup/env.sh
 ```
 
-You'll need this line in every new terminal. When you forget, the other scripts stop and tell you to run it.
+Every new terminal needs this line. If you forget it, the other scripts stop and tell you to run it.
 
-Right now it will complain that the PDK is missing, which is the [next thing to fix](02_pdk.md). It also names any tool it can't find. If `vsim` is on that list, the path in `site.sh` is wrong; correct it and source `env.sh` again.
+`env.sh` names any tool it can't find. If it lists `vsim`, fix the path in `site.sh` and source `env.sh` again. It will also say the PDK is missing, because you [download that next](02_pdk.md).
 
-If you share the server with other people, close your GUI windows when you're done for the day. A ModelSim or Innovus window left open overnight keeps its licence, and somebody else may be stuck waiting for it.
+On a shared server, close ModelSim and Innovus windows when you stop working. An idle window still holds a licence.

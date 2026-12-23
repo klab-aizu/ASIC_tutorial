@@ -1,19 +1,17 @@
 # ASIC tutorial: RTL to GDSII on SKY130
 
-We take a small chip from Verilog all the way to a layout file, using the open SkyWater SKY130 PDK.
+How to take a small chip from Verilog to a layout file with the open SkyWater SKY130 PDK.
 
-The chip is a UART with 1 KB of SRAM behind it. You send it a few bytes from a PC and it stores them, or reads them back to you. The logic is small, so the tools run quickly and you can afford to make mistakes and start again. The SRAM is a finished block from OpenRAM, which means we also have to deal with placing a big macro, getting power to it and routing around it.
+The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and it stores them or reads them back. There isn't much logic, so the tools finish quickly and starting over costs you little. The SRAM is a finished block from OpenRAM. It has to be placed by hand and connected to power, and the routing has to go around it.
 
 ## Where to start
-
-If this is your first time here, go in order:
 
 0. Setup: [get the tools running](docs/00_setup/01_environment.md), then [download the PDK](docs/00_setup/02_pdk.md)
 1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [running it](docs/01_rtl_simulation/02_run_simulation.md), [looking at waveforms](docs/01_rtl_simulation/03_waveforms.md), [breaking it on purpose](docs/01_rtl_simulation/04_test_the_testbench.md)
 
 Still to be written: synthesis, place and route, timing and power, verification (gate-level simulation, DRC, LVS), and a pad ring at the end.
 
-## I just want to see it run
+## Quick start
 
 ```bash
 git clone -b sky130-tutorial https://github.com/klab-aizu/ASIC_tutorial.git
@@ -24,10 +22,10 @@ source scripts/setup/env.sh
 scripts/sim/run_rtl.sh
 ```
 
-You're looking for `RESULT: PASS` near the end.
+`RESULT: PASS` should appear near the end.
 
-The Verilog is in `design/`, the guides are in `docs/`, and `scripts/` has a folder for each tool. Anything the tools produce goes into `work/`, which Git ignores. You can delete `work/` whenever you like.
+The Verilog is in `design/`, the guides are in `docs/`, and `scripts/` has a folder for each tool. The tools write to `work/`, which Git ignores and you can delete at any time.
 
-## If you want to contribute
+## Contributing
 
-This repository is public. Please keep PDK files, tool logs and licence settings out of it. `.gitignore` catches most of them, but have a look at `git status` before you commit.
+This repository is public. Keep PDK files, tool logs and licence settings out of it. `.gitignore` catches most of them, but check `git status` before you commit.
