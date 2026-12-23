@@ -35,7 +35,7 @@ Only `VGND` and `VPWR` appear. No signal net is open.
 
 The `VGND` messages come from `VNB`, the substrate pin of each cell. On the chip all of these are joined through the silicon. Innovus follows only metal and sees separate pieces. The `dangling Wire` messages are stripes that end just after their last connection.
 
-A real gap in the power grid would be hard to see among these messages. [LVS](../04_verification/03_lvs.md) gives a clear answer later.
+A real gap in the power grid would be hard to see among these messages. [LVS](../04_verification/05_lvs.md) gives a clear answer later.
 
 ## Break it: an open wire
 
@@ -75,7 +75,7 @@ exit
 
 ## What these checks don't see
 
-Innovus knows only the box and the pins of each cell. Errors between a wire and something inside a cell are invisible to it, and so is everything inside the RAM. The [verification chapter](../04_verification/02_drc.md) checks the full drawing.
+Innovus knows only the box and the pins of each cell. Errors between a wire and something inside a cell are invisible to it, and so is everything inside the RAM. The [verification chapter](../04_verification/03_drc.md) checks the full drawing.
 
 The timing isn't final either. Our wire data is basic, and the RAM is typical in both corners.
 
