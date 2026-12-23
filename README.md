@@ -8,8 +8,9 @@ The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and i
 
 0. Setup: [get the tools running](docs/00_setup/01_environment.md), then [download the PDK](docs/00_setup/02_pdk.md)
 1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [running it](docs/01_rtl_simulation/02_run_simulation.md), [looking at waveforms](docs/01_rtl_simulation/03_waveforms.md), [breaking it on purpose](docs/01_rtl_simulation/04_test_the_testbench.md)
+2. Synthesis: [the constraints](docs/02_synthesis/01_constraints.md), [running Genus](docs/02_synthesis/02_run_genus.md), [reading the reports](docs/02_synthesis/03_read_reports.md)
 
-Still to be written: synthesis, place and route, timing and power, verification (gate-level simulation, DRC, LVS), and a pad ring at the end.
+Still to be written: place and route, timing and power, verification (gate-level simulation, DRC, LVS), and a pad ring at the end.
 
 ## Quick start
 

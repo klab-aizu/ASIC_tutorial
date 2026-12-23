@@ -8,5 +8,6 @@ export SC=$PDK/libs.ref/sky130_fd_sc_hd            # standard cells
 export SRAM=$PDK/libs.ref/sky130_sram_macros       # RAM macros
 export IO=$PDK/libs.ref/sky130_fd_io               # I/O pads
 export RAM_NAME=sky130_sram_1kbyte_1rw1r_32x256_8
+export RAM_LIB=$TUT_ROOT/work/lib/${RAM_NAME}_TT.lib   # made by scripts/setup/make_ram_lib.sh
 [ -d "$PDK" ] || echo "PDK not found in $PDK_ROOT. Run scripts/setup/get_pdk.sh"
 for t in vsim genus innovus; do command -v $t > /dev/null || echo "$t is not in PATH. Check scripts/setup/site.sh"; done
