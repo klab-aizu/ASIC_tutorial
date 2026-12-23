@@ -10,8 +10,9 @@ The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and i
 1. RTL simulation: [the design](docs/01_rtl_simulation/01_design.md), [running it](docs/01_rtl_simulation/02_run_simulation.md), [looking at waveforms](docs/01_rtl_simulation/03_waveforms.md), [breaking it on purpose](docs/01_rtl_simulation/04_test_the_testbench.md)
 2. Synthesis: [the constraints](docs/02_synthesis/01_constraints.md), [running Genus](docs/02_synthesis/02_run_genus.md), [reading the reports](docs/02_synthesis/03_read_reports.md)
 3. Place and route: [floorplan and power](docs/03_place_and_route/01_floorplan.md), [cells, clock and routing](docs/03_place_and_route/02_place_clock_route.md), [checking the result](docs/03_place_and_route/03_check_results.md)
+4. Verification: [gate-level simulation](docs/04_verification/01_gate_simulation.md), [DRC](docs/04_verification/02_drc.md), [LVS](docs/04_verification/03_lvs.md)
 
-Still to be written: timing and power, verification (gate-level simulation, DRC, LVS), and a pad ring at the end.
+Still to be written: timing and power, and a pad ring at the end.
 
 ## Quick start
 

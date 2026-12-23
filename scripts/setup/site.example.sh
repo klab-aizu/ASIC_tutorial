@@ -7,5 +7,8 @@
 #   export CDS_LIC_FILE=port@server
 #   export MGLS_LICENSE_FILE=port@server
 #
+# Magic, Netgen and KLayout for the verification chapter:
+#   export PATH=$PATH:~/WORKSPACE/eda_tools/sky130/bin
+#
 # Only needed if the PDK is not in ~/WORKSPACE/pdk/sky130:
 #   export PDK_ROOT=/path/to/sky130

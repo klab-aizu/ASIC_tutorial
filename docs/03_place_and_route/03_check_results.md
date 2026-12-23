@@ -35,7 +35,7 @@ Only `VGND` and `VPWR` appear. The signal nets have no opens.
 
 The `VGND` messages come from `VNB`, the substrate pin of each cell. On the chip, all of these are joined through the silicon, but Innovus only follows metal and reports them as separate pieces. The `dangling Wire` messages are power stripes that end just after their last connection.
 
-An open in the real power grid would be easy to miss among these messages. LVS compares the finished layout with the netlist and gives a clear answer. For this layout it finds no difference.
+An open in the real power grid would be easy to miss among these messages. [LVS](../04_verification/03_lvs.md) compares the finished layout with the netlist and gives a clear answer. For this layout it finds no difference.
 
 ## Output files
 
@@ -46,3 +46,5 @@ An open in the real power grid would be easy to miss among these messages. LVS c
 | `uart_sram.sdf` | delays for that simulation |
 | `uart_sram_pg.v` | the netlist with power pins, for LVS |
 | `uart_sram.def` | the layout for other place and route tools |
+
+Next: [simulate the finished netlist](../04_verification/01_gate_simulation.md)
