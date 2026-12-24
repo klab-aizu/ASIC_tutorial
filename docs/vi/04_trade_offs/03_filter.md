@@ -406,4 +406,4 @@ Chúng tôi được 3543 micromet vuông và 3.99 ns. Số 8 dùng để làm t
 
 </details>
 
-Tiếp theo: [Bài 20, từ thuật toán đến RTL](../../05_algorithm_to_rtl/01_method.md), bài đầu tiên của phần E
+Tiếp theo: [Bài 20, từ thuật toán đến RTL](../05_algorithm_to_rtl/01_method.md), bài đầu tiên của phần E

@@ -56,10 +56,10 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần E: từ thuật toán đến RTL**
 
-20. [Phương pháp](docs/05_algorithm_to_rtl/01_method.md): bảy bước từ công thức đến mạch (tiếng Anh)
-21. [Căn bậc hai và góc](docs/05_algorithm_to_rtl/02_roots_and_angles.md): tìm kết quả từng bit một, và trải vòng lặp ra (tiếng Anh)
-22. [Nhân ma trận](docs/05_algorithm_to_rtl/03_matrix.md): một bộ nhân, bốn bộ nhân, và systolic array (tiếng Anh)
-23. [Tích chập ảnh](docs/05_algorithm_to_rtl/04_convolution.md): xử lý ảnh ngay trong lúc nó chạy qua (tiếng Anh)
+20. [Phương pháp](docs/vi/05_algorithm_to_rtl/01_method.md): bảy bước từ công thức đến mạch
+21. [Căn bậc hai và góc](docs/vi/05_algorithm_to_rtl/02_roots_and_angles.md): tìm kết quả từng bit một, và trải vòng lặp ra
+22. [Nhân ma trận](docs/vi/05_algorithm_to_rtl/03_matrix.md): một bộ nhân, bốn bộ nhân, và systolic array
+23. [Tích chập ảnh](docs/vi/05_algorithm_to_rtl/04_convolution.md): xử lý ảnh ngay trong lúc nó chạy qua
 
 **Phần F: accelerator**
 
