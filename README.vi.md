@@ -33,11 +33,11 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần B: thời gian và trạng thái**
 
-6. [Flip-flop và clock](docs/02_time_and_state/01_flip_flops.md): thanh ghi, reset, và clock chạy được nhanh đến mức nào (tiếng Anh)
-7. [Bộ đếm và thanh ghi dịch](docs/02_time_and_state/02_counters.md): chờ, đếm, và gom bit (tiếng Anh)
-8. [Máy trạng thái](docs/02_time_and_state/03_state_machines.md): từ lời mô tả đến sơ đồ, rồi đến code (tiếng Anh)
-9. [Testbench](docs/02_time_and_state/04_testbenches.md): mô hình, kiểm tra ngẫu nhiên, và kiểm tra chính bài kiểm tra (tiếng Anh)
-10. [Debug](docs/02_time_and_state/05_debugging.md): một phương pháp, và năm lỗi để luyện tập (tiếng Anh)
+6. [Flip-flop và clock](docs/vi/02_time_and_state/01_flip_flops.md): thanh ghi, reset, và clock chạy được nhanh đến mức nào
+7. [Bộ đếm và thanh ghi dịch](docs/vi/02_time_and_state/02_counters.md): chờ, đếm, và gom bit
+8. [Máy trạng thái](docs/vi/02_time_and_state/03_state_machines.md): từ lời mô tả đến sơ đồ, rồi đến code
+9. [Testbench](docs/vi/02_time_and_state/04_testbenches.md): mô hình, kiểm tra ngẫu nhiên, và kiểm tra chính bài kiểm tra
+10. [Debug](docs/vi/02_time_and_state/05_debugging.md): một phương pháp, và năm lỗi để luyện tập
 
 **Phần C: các khối cơ bản**
 

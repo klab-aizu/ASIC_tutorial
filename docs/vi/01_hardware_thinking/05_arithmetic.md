@@ -351,4 +351,4 @@ Trước khi học tiếp, bạn hãy trả lời các câu sau như thể đồ
 
 </details>
 
-Tiếp theo: phần B, bắt đầu với [Bài 6, flip-flop và clock](../../02_time_and_state/01_flip_flops.md)
+Tiếp theo: phần B, bắt đầu với [Bài 6, flip-flop và clock](../02_time_and_state/01_flip_flops.md)
