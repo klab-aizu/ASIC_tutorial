@@ -161,7 +161,7 @@ You find the complete report of PrimeTime in a file. Print it and compare it wit
 cat work/power/poly_shared/power.rpt
 ```
 
-`Leakage Power` in this report is the power that a gate needs even if nothing changes at all. In this technology it's less than 1%.
+`Leakage Power` in this report is the power that a gate needs even if nothing changes at all. Here it's about 3 µW, less than 1% of everything. It never stops, so its share grows when a circuit has little to do: in the last measurement of this session it's almost 8% of `poly_fast`.
 
 ## The clock never sleeps
 
