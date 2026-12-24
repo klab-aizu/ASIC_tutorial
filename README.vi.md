@@ -63,10 +63,10 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần F: accelerator**
 
-24. [Một mạng nơ-ron đọc chữ số](docs/06_accelerator/01_network.md): mạng nơ-ron tính những gì, và cần bao nhiêu bit (tiếng Anh)
-25. [Kiến trúc](docs/06_accelerator/02_architecture.md): từ giới hạn thời gian đến bản kế hoạch gồm các khối (tiếng Anh)
-26. [Con chip hoàn chỉnh](docs/06_accelerator/03_chip.md): nối các khối, đọc chữ số của chính bạn, tìm bốn lỗi (tiếng Anh)
-27. [Cải tiến con chip](docs/06_accelerator/04_better.md): cân bằng, dữ liệu dồn dập, số nhỏ hơn, và năng lượng (tiếng Anh)
+24. [Một mạng nơ-ron đọc chữ số](docs/vi/06_accelerator/01_network.md): mạng nơ-ron tính những gì, và cần bao nhiêu bit
+25. [Kiến trúc](docs/vi/06_accelerator/02_architecture.md): từ giới hạn thời gian đến bản kế hoạch gồm các khối
+26. [Con chip hoàn chỉnh](docs/vi/06_accelerator/03_chip.md): nối các khối, đọc chữ số của chính bạn, tìm bốn lỗi
+27. [Cải tiến con chip](docs/vi/06_accelerator/04_better.md): cân bằng, dữ liệu dồn dập, số nhỏ hơn, và năng lượng
 
 **Phần G: bàn giao**
 

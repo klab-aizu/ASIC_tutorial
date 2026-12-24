@@ -340,4 +340,4 @@ Chúng tôi được 4219 micromet vuông và 4.93 ns. Nếu thích, bạn nối
 
 </details>
 
-Tiếp theo: [Bài 24, mạng đọc chữ số](../../06_accelerator/01_network.md)
+Tiếp theo: [Bài 24, mạng đọc chữ số](../06_accelerator/01_network.md)
