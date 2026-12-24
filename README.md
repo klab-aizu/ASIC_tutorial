@@ -7,7 +7,7 @@ Tutorials about chip design. Each one has its own branch with its own guides, sc
 | Branch | What it is | Tools |
 |---|---|---|
 | [`sky130-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) | From Verilog to GDSII on SKY130, with an SRAM macro and a pad ring. 43 guides with labs and exercises. | ModelSim, Genus, Innovus, PrimeTime, Magic, Netgen, KLayout |
-| [`rtl-design-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/rtl-design-in-depth) | Digital design from zero: from the first gate to your own accelerator, with exercises and solutions. The basics and parts A to F (27 sessions) are ready, the last part is being written. | ModelSim, Genus and PrimeTime, or Icarus Verilog and Yosys (without the power measurements) |
+| [`rtl-design-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/rtl-design-in-depth) | Digital design from zero: from the first gate to your own accelerator, with exercises and solutions. Five guides for total beginners, then 28 sessions. | ModelSim, Genus and PrimeTime, or Icarus Verilog and Yosys (without the power measurements) |
 
 You can read the guides on GitHub: click on the branch name above, and its README has the list of chapters. To run them, you need the files on your computer.
 
