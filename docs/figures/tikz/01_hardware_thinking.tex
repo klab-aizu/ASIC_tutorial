@@ -1,0 +1,198 @@
+%%% software_hardware
+% (a) processor
+\node[ttl,anchor=west] at (0,3.3) {(a) A processor: one adder, one step after another};
+\foreach \t/\n in {0/{load \s{a}},1/{load \s{b}},2/{add},3/{load \s{c}},4/{add},5/{load \s{d}},6/{add},7/{store}} \draw[fill=white] (\t*1.25,2.2) rectangle ++(1.25,.7) node[midway] {\n};
+\foreach \t in {2,4,6} \draw[fill=black!15] (\t*1.25,2.2) rectangle ++(1.25,.7) node[midway] {add};
+\draw[->] (0,1.95)--(10.4,1.95) node[right] {time};
+% (b) hardware
+\node[ttl,anchor=west] at (0,1.2) {(b) A circuit: three adders, all at the same time};
+\draw[fill=black!15] (0,.1) rectangle ++(1.25,.5) node[midway] {\s{a+b}};
+\draw[fill=black!15] (0,-.5) rectangle ++(1.25,.5) node[midway] {\s{c+d}};
+\draw[fill=black!15] (1.25,-.2) rectangle ++(1.25,.5) node[midway] {add};
+\draw[->] (0,-.75)--(10.4,-.75) node[right] {time};
+
+%%% space_time
+% (a)
+\foreach \y/\n in {3/a,2.2/b,1.2/c,.4/d} \node[anchor=east] (i\n) at (0,\y) {\s{\n}};
+\node[add] (p1) at (1.3,2.6) {$+$}; \node[add] (p2) at (1.3,.8) {$+$}; \node[add] (p3) at (2.8,1.7) {$+$};
+\draw[->] (ia)--(p1); \draw[->] (ib)--(p1); \draw[->] (ic)--(p2); \draw[->] (id)--(p2);
+\draw[->] (p1)--node[above right,sm] {9 bits}(p3); \draw[->] (p2)--node[below right,sm] {9 bits}(p3); \draw[->] (p3)--++(1.1,0) node[right] {\s{sum}};
+\node[sub] at (1.9,-.6) {(a) \s{sum4_space}};
+% (b)
+\begin{scope}[xshift=7cm]
+\node[anchor=east] (x) at (0,2.5) {\s{x}}; \node[add] (p) at (1.2,1.4) {$+$};
+\mux{m}{2.5}{1.95}{.9}
+\draw[->] (x)--(m-a); \fill (.45,2.5) circle (1.1pt); \draw[->] (.45,2.5)|-(p.west);
+\node[sm,anchor=east] at (2.48,2.18) {}; \node[sm,anchor=west] at (2.48,2.4) {1}; \node[sm,anchor=west] at (2.48,1.5) {0};
+\draw[->] (p.east)--(m-b);
+\node[reg] (r) at (4.5,1.95) {sum}; \draw[->] (m-y)--(r);
+\draw[->] (r.east)--++(1.1,0) node[right] {\s{sum}};
+\fill (5.6,1.95) circle (1.1pt); \draw[->] (5.6,1.95)|-(1.2,.3)--(p.south);
+\draw (m-s)--++(0,-.45) node[below] {\s{start}};
+\draw (r.south) ++(-.12,0)--++(.12,.16)--++(.12,-.16); \draw (r.south)--++(0,-.45) node[below] {\s{clk}};
+\node[sub] at (2.9,-.6) {(b) \s{sum4_time}};
+\end{scope}
+
+%%% clock_steps
+\foreach \y/\n in {2.4/clk,1.7/start,1/x,.3/sum} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\clk{0}{2.4}{6}{1.6}
+\draw (0,1.7)--(.8,1.7)--(.8,2.1)--(2.4,2.1)--(2.4,1.7)--(9.6,1.7);
+\foreach \a/\b/\t in {.8/2.4/10,2.4/4/20,4/5.6/30,5.6/7.2/40} {\bus{\a}{\b}{1}{\t}}
+\bus[fill=black!8]{0}{.8}{1}{} \bus[fill=black!8]{7.2}{9.6}{1}{}
+\bus[fill=black!8]{0}{1.6}{.3}{?}
+\foreach \a/\b/\t in {1.6/3.2/10,3.2/4.8/30,4.8/6.4/60,6.4/8/100} {\bus{\a}{\b}{.3}{\t}}
+\bus[fill=black!8]{8}{9.6}{.3}{}
+\foreach \x in {1.6,3.2,4.8,6.4} {\draw[ext] (\x,1.45)--(\x,3.1); \draw[ext] (\x,.72)--(\x,.95);}
+\foreach \x/\n in {1.6/1,3.2/2,4.8/3,6.4/4} \node[sm] at (\x,3.3) {edge \n};
+
+%%% swap_registers
+\node[reg] (a) at (0,1.6) {a}; \node[reg] (b) at (4.2,1.6) {b};
+\draw[->] (a.east)--++(.7,0)--(2.1,1.6)--(b.west); \node[sm,above] at (2.1,1.6) {\s{b <= a}};
+\draw[->] (b.east)--++(.6,0)|-(0,.2)-|(-1.3,1.6)--(a.west); \node[sm,above] at (2.1,.2) {\s{a <= b}};
+
+%%% module_box
+\draw (0,0) rectangle (4,3); \node[ttl] at (2,2.65) {\s{mux4}};
+\foreach \y/\n in {2.2/a,1.7/b,1.2/c,.7/d} {\draw[->] (-1.2,\y)--(0,\y); \node[anchor=west] at (.05,\y) {\s{\n}}; \node[sm,anchor=south] at (-.75,\y-.04) {8}; \draw (-.85,\y-.1)--(-.65,\y+.1);}
+\draw[->] (2,-.8)--(2,0); \node[anchor=south] at (2,.02) {\s{sel}}; \draw (1.9,-.55)--(2.1,-.35); \node[sm,anchor=west] at (2.1,-.45) {2};
+\draw[->] (4,1.45)--(5.2,1.45); \node[anchor=east] at (3.95,1.45) {\s{y}}; \draw (4.5,1.35)--(4.7,1.55); \node[sm,anchor=south] at (4.6,1.5) {8};
+\node[sm,anchor=east,align=right] at (-1.7,1.45) {\s{input logic [7:0]}\\8 wires each}; \node[sm,anchor=west,align=left] at (5.4,1.45) {\s{output logic [7:0]}};
+
+%%% gates
+\foreach \i/\g/\n/\o in {0/and port/AND/{\s{a & b}},1/or port/OR/{\s{a | b}},2/xor port/XOR/{\s{a ^ b}}} {
+  \node[\g,scale=1.25] (g) at (\i*3.5,0) {}; \node[anchor=east] at (g.in 1) {\s{a}}; \node[anchor=east] at (g.in 2) {\s{b}}; \node[anchor=west] at (g.out) {\s{y}};
+  \node[ttl] at (\i*3.5-.4,1) {\n}; \node at (\i*3.5-.4,-.9) {\o};}
+\node[not port,scale=1.25] (n) at (10.3,0) {}; \node[anchor=east] at (n.in) {\s{a}}; \node[anchor=west] at (n.out) {\s{y}}; \node[ttl] at (10.1,1) {NOT}; \node at (10.1,-.9) {\ttfamily\textasciitilde a};
+\foreach \i/\t in {0/{0/0/0,0/1/0,1/0/0,1/1/1},1/{0/0/0,0/1/1,1/0/1,1/1/1},2/{0/0/0,0/1/1,1/0/1,1/1/0}} {
+  \draw (\i*3.5-1.3,-1.75)--++(1.8,0) (\i*3.5-.05,-1.35)--++(0,-2.05); \foreach \n/\p in {a/-1.05,b/-.45,y/.25} \node at (\i*3.5+\p,-1.55) {\s{\n}};
+  \foreach \a/\b/\y [count=\k] in \t {\node at (\i*3.5-1.05,-1.6-.4*\k) {\a}; \node at (\i*3.5-.45,-1.6-.4*\k) {\b}; \node at (\i*3.5+.25,-1.6-.4*\k) {\y};}}
+\draw (9.5,-1.75)--++(1.2,0) (10.15,-1.35)--++(0,-1.25); \node at (9.8,-1.55) {\s{a}}; \node at (10.45,-1.55) {\s{y}};
+\foreach \a/\y [count=\k] in {0/1,1/0} {\node at (9.8,-1.6-.4*\k) {\a}; \node at (10.45,-1.6-.4*\k) {\y};}
+
+%%% alu_inside
+\foreach \k/\n in {0/{\s{a + b}},1/{\s{a - b}},2/{\s{a & b}},3/{\s{a | b}},4/{\s{a ^ b}},5/{\s{a < b}},6/{\s{a << b}},7/{\s{a >> b}}} {
+  \node[draw,minimum width=17mm,minimum height=5.2mm,fill=black!6] (u\k) at (2.6,{4.55-.65*\k}) {\n}; \draw[->] (.9,{4.65-.65*\k})--++(.85,0); \draw[->] (1.25,{4.45-.65*\k})--++(.5,0);
+  \fill (.9,{4.65-.65*\k}) circle (.9pt) (1.25,{4.45-.65*\k}) circle (.9pt);
+  \draw[->] (u\k.east)--(5,{4.55-.65*\k}); \node[sm,anchor=west] at (5,{4.55-.65*\k}) {\k};}
+\draw (.9,4.65)--(.9,.1) (1.25,4.45)--(1.25,-.1); \draw (.2,4.65)--(.9,4.65) (.2,4.45)--(1.25,4.45); \node[anchor=east] at (.2,4.75) {\s{a}}; \node[anchor=east] at (.2,4.38) {\s{b}};
+\draw (5,-.5)--(5,5)--(5.8,4.4)--(5.8,.1)--cycle; \draw[->] (5.8,2.25)--(8.4,2.25) node[right] {\s{y}};
+\draw[<-] (5.4,-.2)--++(0,-.6) node[below] {\s{op}};
+\node[draw,minimum height=6mm] (z) at (7.7,1.1) {\s{== 0}}; \fill (6.6,2.25) circle (1.1pt); \draw[->] (6.6,2.25)|-(z.west); \draw[->] (z.east)--++(.5,0) node[right] {\s{zero}};
+
+%%% if_chain
+\foreach \i/\x/\c/\n in {3/0/r3/d,2/1.7/r2/c,1/3.4/r1/b,0/5.1/r0/a} {\mux{m\i}{\x}{1}{.7} \draw[<-] (m\i-a)--++(-.45,0) node[left] {\s{\n}}; \draw (m\i-s)--++(0,-.4) node[below] {\s{\c}};
+  \node[sm,anchor=west] at (\x-.02,1.36) {1}; \node[sm,anchor=west] at (\x-.02,.66) {0};}
+\draw[<-] (m3-b)--++(-.45,0) node[left] {\s{e}};
+\foreach \p/\q in {3/2,2/1,1/0} \draw[->] (m\p-y)--++(.5,0)|-(m\q-b);
+\draw[->] (m0-y)--++(.6,0) node[right] {\s{y}};
+\node[sub] at (2.9,-1.1) {(a) \s{if}, \s{else if}, \s{else if}, \s{else}};
+\begin{scope}[xshift=9.2cm]
+\draw (0,-.3)--(0,2.4)--(.7,1.95)--(.7,.15)--cycle; \foreach \y/\n/\k in {2/a/0,1.35/b/1,.7/c/2,.05/d/3} {\draw[->] (-.6,\y)--(0,\y); \node[anchor=east] at (-.6,\y) {\s{\n}}; \node[sm,anchor=west] at (0,\y) {\k};}
+\draw[->] (.7,1.05)--++(.6,0) node[right] {\s{y}}; \draw[<-] (.35,-.08)--++(0,-.4) node[below] {\s{sel}};
+\node[sub] at (.35,-1.1) {(b) \s{case (sel)}};
+\end{scope}
+
+%%% segments
+\foreach \x/\y/\n/\r in {0/3/a/0,0/1.5/g/0,0/0/d/0} \draw[fill=black!12] (\x+.15,\y-.11) rectangle (\x+1.35,\y+.11) node[midway,xshift=0pt,yshift=9pt] {\s{\n}};
+\foreach \x/\y/\n/\p in {0/2.25/f/west,1.5/2.25/b/east,0/.75/e/west,1.5/.75/c/east} \draw[fill=black!12] (\x-.11,\y-.6) rectangle (\x+.11,\y+.6);
+\node[anchor=east] at (-.2,2.25) {\s{f}}; \node[anchor=east] at (-.2,.75) {\s{e}}; \node[anchor=west] at (1.7,2.25) {\s{b}}; \node[anchor=west] at (1.7,.75) {\s{c}};
+\foreach \k/\n in {6/g,5/f,4/e,3/d,2/c,1/b,0/a} {\draw (7.4-.7*\k,1.3) rectangle ++(.7,.6) node[midway] {\s{\n}}; \node[sm] at (7.75-.7*\k,2.1) {\k};}
+\node at (5.65,2.55) {\s{seg[6:0]}};
+\foreach \k/\n in {6/1,5/1,4/0,3/1,2/1,1/0,0/1} \node at (7.75-.7*\k,1) {\n};
+\node at (5.65,.5) {the digit 5};
+
+%%% synthesis_steps
+\node[blk,minimum width=26mm] (a) at (0,0) {\s{s = a + b}\\your SystemVerilog}; \node[blk,minimum width=26mm] (b) at (4.2,0) {an adder, 4 bits\\still an idea}; \node[blk,minimum width=26mm] (c) at (8.4,0) {\s{fa_1 fa_1 fa_1 ha_1}\\cells you can buy};
+\draw[->] (a)--node[above,sm] {read}node[below,sm] {elaborate}(b); \draw[->] (b)--node[above,sm] {choose}node[below,sm] {cells}(c);
+\node[blk,dashed] (t) at (3,-1.8) {time limit}; \node[blk,dashed] (l) at (6.3,-1.8) {cell library}; \draw[->] (t)--(6,-.42); \draw[->] (l)--(6.3,-.42);
+
+%%% adder_path
+\foreach \i/\x/\c/\p/\q in {0/9/{half adder}/a[0]/b[0],1/6/{full adder}/a[1]/b[1],2/3/{full adder}/a[2]/b[2],3/0/{full adder}/a[3]/b[3]} {\node[blk,minimum width=17mm,minimum height=11mm] (f\i) at (\x,0) {\c}; \draw[<-] (f\i.north)++(-.45,0)--++(0,.45) node[above] {\s{\p}}; \draw[<-] (f\i.north)++(.45,0)--++(0,.45) node[above] {\s{\q}};}
+\foreach \i/\n in {0/s[0],1/s[1],2/s[2]} \draw[->] (f\i.south)--++(0,-.6) node[below] {\s{\n}};
+\draw[->] (f3.west)--++(-.7,0) node[left] {\s{s[4]}};
+\begin{scope}[line width=1.4pt] \draw[->] (f0)--(f1); \draw[->] (f1)--(f2); \draw[->] (f2)--(f3); \draw[->] (f3.south)--++(0,-.6) node[below] {\s{s[3]}}; \draw (f0.north)++(.45,0)--++(0,.45); \end{scope}
+\foreach \x/\t in {9/402,6/849,3/873,0/1143} \node[sm] at (\x,-1.85) {\t{} ps};
+
+%%% pick_or_add
+\begin{scope}
+\mux{m1}{0}{2.2}{.6} \mux{m2}{0}{.6}{.6} \foreach \p/\n in {m1-a/a,m1-b/c,m2-a/b,m2-b/d} \draw[<-] (\p)--++(-.5,0) node[left] {\s{\n}};
+\node[add] (p) at (1.7,1.4) {$+$}; \draw[->] (m1-y)--(p); \draw[->] (m2-y)--(p); \draw[->] (p)--++(.9,0) node[right] {\s{y}}; \draw (m2-s)--++(0,-.35) node[below] {\s{sel}}; \draw (m1-s)--++(0,-.25) node[right,sm] {\s{sel}};
+\node[sub] at (.8,-.95) {(a) \s{pick_then_add}};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\node[add] (q) at (.4,2.2) {$+$}; \node[add] (r) at (.4,.6) {$+$}; \foreach \p/\n/\d in {q/a/.25,q/b/-.25,r/c/.25,r/d/-.25} \draw[<-] (\p.180-180*\d+180*\d)++(.05,\d*.7)--++(-.7,0) node[left] {\s{\n}};
+\mux{m}{1.8}{1.4}{.8} \draw[->] (q)--(m-a); \draw[->] (r)--(m-b); \draw[->] (m-y)--++(.7,0) node[right] {\s{y}}; \draw (m-s)--++(0,-.45) node[below] {\s{sel}};
+\node[sub] at (1.2,-.95) {(b) \s{add_then_pick}};
+\end{scope}
+
+%%% number_circle
+\foreach \k in {0,...,15} {\pgfmathsetmacro{\a}{90-22.5*\k} \pgfmathtruncatemacro{\v}{\k>7 ? \k-16 : \k} \pgfmathtruncatemacro{\bA}{mod(floor(\k/8),2)}\pgfmathtruncatemacro{\bB}{mod(floor(\k/4),2)}\pgfmathtruncatemacro{\bC}{mod(floor(\k/2),2)}\pgfmathtruncatemacro{\bD}{mod(\k,2)}
+  \draw (\a:2)--(\a:2.12); \node[font=\footnotesize\ttfamily] at (\a:1.62) {\bA\bB\bC\bD}; \node at (\a:2.45) {$\v$}; \node[sm,text=black!55] at (\a:2.95) {\k};}
+\draw (0,0) circle (2); \draw[line width=1.1pt,->] (60:3.4) arc (60:20:3.4); \node[anchor=west] at (42:3.5) {$+1$};
+\draw[wide,densely dashed] (-101.25:1.2)--(-101.25:3.3); \node[anchor=north,sm] at (-101.25:3.35) {signed numbers wrap here};
+\draw[wide,densely dashed] (101.25:1.2)--(101.25:3.3); \node[anchor=south,sm] at (101.25:3.3) {unsigned numbers wrap here};
+
+%%% lost_carry
+\node[anchor=east] at (0,2.4) {\s{a} = 200}; \node[anchor=east] at (0,1.8) {\s{b} = 100}; \node[anchor=east] at (0,1) {\s{a + b} = 300};
+\foreach \b [count=\k] in {1,1,0,0,1,0,0,0} \draw (\k*.55+.2,2.15) rectangle ++(.55,.5) node[midway] {\b};
+\foreach \b [count=\k] in {0,1,1,0,0,1,0,0} \draw (\k*.55+.2,1.55) rectangle ++(.55,.5) node[midway] {\b};
+\foreach \b [count=\k] in {0,0,1,0,1,1,0,0} \draw (\k*.55+.2,.75) rectangle ++(.55,.5) node[midway] {\b};
+\draw[densely dashed,fill=black!15] (.2,.75) rectangle ++(.55,.5) node[midway] {1};
+\draw (.1,1.4)--(5.3,1.4); \draw[->] (.47,.75)--++(0,-.4) node[below,sm] {bit 8, worth 256, has no wire};
+\node[anchor=west] at (5.4,1) {8 bits left: 44};
+
+%%% fixed_point
+\foreach \b/\w [count=\k] in {0/-2^{3},0/2^{2},1/2^{1},1/2^{0},0/2^{-1},1/2^{-2},0/2^{-3},0/2^{-4}} {\draw (\k*1.05,0) rectangle ++(1.05,.65) node[midway] {\b}; \node at (\k*1.05+.52,.95) {$\w$};}
+\fill (5.25,-.12) circle (2pt); \draw[dim] (1.05,-.4)--(5.25,-.4) node[midway,below] {4 bits before the point}; \draw[dim] (5.25,-.4)--(9.45,-.4) node[midway,below] {4 bits after the point};
+\node[anchor=west] at (9.7,.32) {$2+1+0.25=3.25$};
+
+%%% wrap_saturate
+\begin{axis}[width=7cm,height=5.2cm,xlabel={exact sum},ylabel={8-bit result},xmin=-256,xmax=256,ymin=-150,ymax=150,xtick={-256,-128,0,127,255},ytick={-128,0,127},title={(a) wrap around},tick label style={font=\scriptsize},label style={font=\footnotesize},title style={font=\footnotesize}]
+\addplot[thick] coordinates {(-256,0) (-129,127)}; \addplot[thick] coordinates {(-128,-128) (127,127)}; \addplot[thick] coordinates {(128,-128) (255,-1)};
+\end{axis}
+\begin{scope}[xshift=7.6cm]
+\begin{axis}[width=7cm,height=5.2cm,xlabel={exact sum},xmin=-256,xmax=256,ymin=-150,ymax=150,xtick={-256,-128,0,127,255},ytick={-128,0,127},title={(b) saturate},tick label style={font=\scriptsize},label style={font=\footnotesize},title style={font=\footnotesize}]
+\addplot[thick] coordinates {(-256,-128) (-128,-128) (127,127) (255,127)};
+\end{axis}
+\end{scope}
+
+%%% fraction_error
+\begin{semilogyaxis}[width=11cm,height=5.6cm,xlabel={bits after the point, $F$},ylabel={largest error},xmin=3.5,xmax=15.5,ymin=.5,ymax=1500,xtick={4,...,15},ytick={1,10,100,1000},yticklabels={1,10,100,1000},tick label style={font=\scriptsize},label style={font=\footnotesize},ymajorgrids,grid style={black!15}]
+\addplot[mark=*,mark size=1.6pt,thick] coordinates {(4,642.58) (5,381.94) (6,130.78) (7,125.94) (8,2.94) (9,2.94) (10,2.94) (11,2.94) (12,2.94) (13,1.98) (14,.97) (15,.97)};
+\node[sm,anchor=south west] at (axis cs:8.1,3.6) {181/256 happens to be very close};
+\end{semilogyaxis}
+
+%%% full_adder_gates
+\node[xor port,scale=1.1] (x1) at (2,3) {}; \node[xor port,scale=1.1] (x2) at (5.4,2.83) {};
+\node[anchor=east] (a) at (0,3|-x1.in 1) {\s{a}}; \node[anchor=east] (b) at (0,3|-x1.in 2) {\s{b}}; \draw (a)--(x1.in 1); \draw (b)--(x1.in 2);
+\draw (x1.out)--(x2.in 1|-x1.out)--(x2.in 1); \node[anchor=east] (c) at (0,3|-x2.in 2) {}; \draw (0,2.1)--(3.6,2.1)|-(x2.in 2); \node[anchor=east] at (0,2.1) {\s{cin}}; \draw (x2.out)--++(.9,0) node[right] {\s{s}};
+\node[and port,scale=1.1] (a1) at (4.4,1.2) {}; \node[and port,scale=1.1] (a2) at (4.4,.2) {}; \node[and port,scale=1.1] (a3) at (4.4,-.8) {}; \node[or port,scale=1.1,number inputs=3] (o) at (6.6,.2) {};
+\draw (a1.out)-|($(o.in 1)+(-.15,0)$)--(o.in 1); \draw (a2.out)--(o.in 2); \draw (a3.out)-|($(o.in 3)+(-.15,0)$)--(o.in 3); \draw (o.out)--++(.4,0) node[right] {\s{cout}};
+\foreach \p/\n in {a1.in 1/a,a1.in 2/b,a2.in 1/a,a2.in 2/cin,a3.in 1/b,a3.in 2/cin} \node[anchor=east] at (\p) {\s{\n}};
+
+%%% ripple
+\foreach \i/\x/\p/\q/\n in {0/9/a[0]/b[0]/s[0],1/6.4/a[1]/b[1]/s[1],2/3.8/a[2]/b[2]/s[2]} {\node[blk,minimum width=14mm,minimum height=10mm] (f\i) at (\x,0) {FA}; \draw[<-] (f\i.north)++(-.35,0)--++(0,.45) node[above] {\s{\p}}; \draw[<-] (f\i.north)++(.35,0)--++(0,.45); \node at (\x+.62,1.12) {\s{\q}}; \draw[->] (f\i.south)--++(0,-.45) node[below] {\s{\n}};}
+\node[blk,minimum width=14mm,minimum height=10mm] (f3) at (0,0) {FA}; \draw[<-] (f3.north)++(-.35,0)--++(0,.45) node[above] {\s{a[W-1]}}; \draw[<-] (f3.north)++(.35,0)--++(0,.45); \node at (.95,1.12) {\s{b[W-1]}}; \draw[->] (f3.south)--++(0,-.45) node[below] {\s{s[W-1]}};
+\begin{scope}[wide] \draw[->] (10.6,0) node[right] {0}--(f0); \draw[->] (f0)--node[above,sm] {\s{c[1]}}(f1); \draw[->] (f1)--node[above,sm] {\s{c[2]}}(f2); \draw (f2.west)--(2.4,0); \draw[->] (1.5,0)--(f3); \draw[->] (f3.west)--++(-.7,0) node[left] {\s{s[W]}}; \end{scope} \node at (1.95,0) {$\cdots$};
+
+%%% adder_tradeoff
+\begin{semilogxaxis}[width=11cm,height=6.2cm,xlabel={longest path in ns (logarithmic)},ylabel={area in \textmu m$^2$},xmin=1.6,xmax=35,ymin=0,ymax=2000,xtick={2,3,5,8,15,30},xticklabels={2,3,5,8,15,30},tick label style={font=\scriptsize},label style={font=\footnotesize},ymajorgrids,grid style={black!15}]
+\addplot[mark=*,mark size=1.6pt,thick] coordinates {(27.73,633) (14.92,901) (7.65,1080) (4.97,1321) (3.66,1360) (2.97,1383) (2.5,1324) (2.0,1790)};
+\node[sm,anchor=north] at (axis cs:24,560) {32 full adders}; \node[sm,anchor=west] at (axis cs:2.1,1830) {everything in parallel};
+\end{semilogxaxis}
+
+%%% multiply_by_hand
+\foreach \r/\bits/\lab in {0/{1,1,0,1}/{},1/{1,0,1,1}/{}} \foreach \b [count=\k] in \bits \node at (\k*.6+2.4,{3.2-.5*\r}) {\s{\b}};
+\node[anchor=east] at (2.7,3.2) {\s{a} = 13}; \node[anchor=east] at (2.7,2.7) {\s{b} = 11}; \draw (.4,2.42)--(5.2,2.42);
+\foreach \r/\bits/\t in {0/{1,1,0,1}/{\s{a} times \s{b[0]} = 1},1/{1,1,0,1}/{\s{a} times \s{b[1]} = 1},2/{0,0,0,0}/{\s{a} times \s{b[2]} = 0},3/{1,1,0,1}/{\s{a} times \s{b[3]} = 1}} {\foreach \b [count=\k] in \bits \node[fill=black!8,minimum size=4.4mm] at ({(\k-\r)*.6+2.4},{2.1-.5*\r}) {\s{\b}}; \node[anchor=west] at (5.4,{2.1-.5*\r}) {\t};}
+\draw (.4,.32)--(5.2,.32); \foreach \b [count=\k] in {1,0,0,0,1,1,1,1} \node at (\k*.6,.05) {\s{\b}}; \node[anchor=west] at (5.4,.05) {the sum: 143};
+
+%%% carry_select
+\foreach \i/\x in {0/9.4,1/4.7,2/0} {\node[blk,minimum width=20mm] (u\i) at (\x,1.5) {8 bits, carry 0}; \node[blk,minimum width=20mm] (l\i) at (\x,.4) {8 bits, carry 1}; \mux{m\i}{\x+1.75}{.95}{.8} \draw[->] (u\i.east)--++(.2,0)|-(m\i-a); \draw[->] (l\i.east)--++(.2,0)|-(m\i-b);}
+\node[sm] at (9.4,2.3) {bits 7:0}; \node[sm] at (4.7,2.3) {bits 15:8}; \node[sm] at (0,2.3) {bits 23:16};
+\draw[wide,->] (m0-y)--++(.35,0)|-(6.67,-1)--(m1-s); \draw[wide,->] (m1-y)--++(.25,0)|-(1.97,-.6)--(m2-s); \draw[wide] (11.37,-.6) node[below] {0}--(m0-s);
+\node[sm,anchor=north] at (9,-1.05) {carry out of bits 7:0};
+
+%%% prices
+\begin{axis}[xbar,width=11cm,height=6.6cm,bar width=7pt,xmin=0,xmax=5900,xlabel={area for 16 bits in \textmu m$^2$, without a time limit},ytick={0,...,8},yticklabels={{\s{a << 3}},multiplexer,{\s{a == b}},{\s{a < b}},{\s{a + b}},register,{\s{a << n}},{\s{a / b}},{\s{a * b}}},tick label style={font=\scriptsize},label style={font=\footnotesize},xmajorgrids,grid style={black!15},enlarge y limits=.07,nodes near coords,nodes near coords style={font=\scriptsize,inner sep=2pt},xtick={0,1000,...,5000}]
+\addplot[draw=black,fill=black!20,line width=.4pt] coordinates {(0,0) (144,1) (171,2) (259,3) (313,4) (320,5) (405,6) (3477,7) (4911,8)};
+\end{axis}

@@ -1,0 +1,49 @@
+# RTL design: from the first gate to an accelerator
+
+A course in digital design for people who can program a little and have never designed a circuit. At the end you take an algorithm, decide how the hardware should look, write it in SystemVerilog, prove that it works, and synthesize it.
+
+You synthesize from the third session on. Every design gets a price in square microns and nanoseconds, and most sessions ask you to guess it first. This is how you learn to see the circuit behind the code.
+
+The tools are ModelSim and Genus with the open SKY130 cells. Without a licence, [the free route](docs/appendix/free_tools.md) runs the same commands with Icarus Verilog and Yosys.
+
+## Sessions
+
+Start with the [setup](docs/00_setup/01_setup.md). Then work through the sessions in order.
+
+**Part A: thinking in hardware**
+
+1. [Space and time](docs/01_hardware_thinking/01_space_and_time.md): everything works at once, and what a clock is for
+2. [Combinational logic](docs/01_hardware_thinking/02_combinational.md): gates, multiplexers, and your first own circuits
+3. [From code to gates](docs/01_hardware_thinking/03_first_synthesis.md): area, delay, and what the tool does for you
+4. [Numbers](docs/01_hardware_thinking/04_numbers.md): widths, signs, overflow, fixed point
+5. [What arithmetic costs](docs/01_hardware_thinking/05_arithmetic.md): adders, multipliers, and a price list
+
+**In preparation**
+
+- Part B, time and state: flip-flops, counters, state machines, testbenches, debugging
+- Part C, building blocks: datapath and controller, handshakes, FIFOs, memories, arbiters, clock domains
+- Part D, trade-offs: throughput, latency, area and power, pipelining, one filter built in four ways
+- Part E, from algorithm to RTL: a method, square root, matrix multiplication, image convolution
+- Part F, the accelerator: a small neural network that reads handwritten digits
+- Part G, hand-off: constraints, full synthesis, gate-level simulation
+
+After part G you can take the result to the [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) and turn it into a layout.
+
+## Quick start
+
+```bash
+git clone -b rtl-design-in-depth --single-branch https://github.com/klab-aizu/ASIC_tutorial.git rtl_design
+cd rtl_design
+cp scripts/setup/site.example.sh scripts/setup/site.sh   # edit this one, see the setup guide
+source scripts/setup/env.sh
+scripts/setup/get_pdk.sh
+scripts/sim.sh labs/01_space_and_time/swap.sv
+```
+
+The designs and exercises are in `labs/`, the guides in `docs/`. The tools write to `work/`, which Git ignores and you can delete at any time.
+
+## Contributing
+
+`python3 scripts/lib/test_solutions.py --synth` runs all solutions of the guides through their testbenches and budgets. Run it after every change. [docs/figures](docs/figures/README.md) explains how the pictures are made.
+
+This repository is public. Keep PDK files, tool logs and licence settings out of it, and check `git status` before you commit.

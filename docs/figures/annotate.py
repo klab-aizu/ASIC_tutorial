@@ -1,0 +1,60 @@
+"""Draw labels on the screenshots:  python3 docs/figures/annotate.py [part of a name]
+Reads docs/figures/raw/<chapter>_<name>.png, writes docs/<chapter folder>/images/<name>.png (needs Pillow).
+To translate the pictures, change the texts in A and run it again."""
+import glob, math, os, sys
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); EDGE = INK = (0, 0, 0); FILL = (255, 255, 255)
+FONTS = [os.environ.get('LABEL_FONT', ''), 'times.ttf', 'LiberationSerif-Regular.ttf', 'DejaVuSerif.ttf', '/usr/share/fonts/dejavu/DejaVuSerif.ttf']
+
+def font(size):
+    for f in FONTS:
+        try: return ImageFont.truetype(f, size)
+        except (IOError, OSError): pass
+    raise SystemExit('no font found: set LABEL_FONT to a .ttf file')
+
+# ('n', x, y, text, (tx, ty), ...)  label with its centre at x, y and an arrow to every target
+# ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
+# ('v', x, y1, y2)                  dashed vertical line
+A = {
+ '01_two_sums': [('v', 398, 20, 290), ('n', 520, 260, '2. first edge: 10 goes in', (400, 235)), ('v', 814, 20, 290), ('n', 700, 310, '3. fourth edge: the sum is complete', (812, 270)), ('n', 300, 310, '1. the sum is ready at once', (344, 204))],
+ '01_adder_schematic': [('n', 60, 200, 'half adder', (178, 186)), ('n', 480, 30, 'three full adders', (380, 94), (505, 60), (620, 30)), ('n', 60, 90, 'a, b', (40, 125)), ('n', 830, 110, 's', (845, 74))],
+}
+
+def colours(im, pts):
+    """(line, edge): white on a dark background, black on a light one"""
+    W, H = im.size; v = sorted(sum(im.getpixel((min(max(int(x), 0), W - 1), min(max(int(y), 0), H - 1)))) for x, y in pts)
+    return (FILL, EDGE) if v[len(v) // 2] < 380 else (EDGE, FILL)
+
+def arrow(im, d, a, b, w):
+    c, e = colours(im, [(a[0] + (b[0] - a[0]) * k / 40., a[1] + (b[1] - a[1]) * k / 40.) for k in range(41)])
+    d.line([a, b], fill=e, width=w + 2); d.line([a, b], fill=c, width=w)
+    t = math.atan2(b[1] - a[1], b[0] - a[0]); n = 5 * w
+    d.polygon([b] + [(b[0] - n * math.cos(t + s), b[1] - n * math.sin(t + s)) for s in (.42, -.42)], fill=c, outline=e)
+
+def label(d, x, y, text, f, W, H):
+    x1, y1, x2, y2 = d.multiline_textbbox((0, 0), text, font=f, align='center'); w, h = x2 - x1, y2 - y1; p = f.size * .4
+    x = min(max(x, w / 2 + p + 3), W - w / 2 - p - 3); y = min(max(y, h / 2 + p + 3), H - h / 2 - p - 3)
+    d.rectangle([int(v) for v in (x - w / 2 - p, y - h / 2 - p, x + w / 2 + p, y + h / 2 + p)], fill=FILL, outline=EDGE, width=2)
+    d.multiline_text((x - w / 2 - x1, y - h / 2 - y1), text, font=f, fill=INK, align='center')
+
+def draw(name, items, out):
+    im = Image.open(os.path.join(HERE, 'raw', name + '.png')).convert('RGB'); W, H = im.size; d = ImageDraw.Draw(im); f = font(max(15, int(W * .0185))); w = max(2, W // 500)
+    for i in items:
+        if i[0] == 'v':
+            c, e = colours(im, [(i[1] + 4, y) for y in range(i[2], i[3], 8)])
+            for y in range(i[2], i[3], 10): d.line([(i[1], y), (i[1], min(y + 6, i[3]))], fill=c, width=2)
+        if i[0] == 'b': d.rectangle((i[1] - 2, i[2] - 2, i[3] + 2, i[4] + 2), outline=FILL, width=w + 5); d.rectangle(i[1:5], outline=EDGE, width=w + 1)
+        if i[0] == 'h':
+            m = (i[1] + i[2]) / 2.; arrow(im, d, (m, i[3]), (i[1], i[3]), w); arrow(im, d, (m, i[3]), (i[2], i[3]), w)
+        if i[0] == 'n':
+            for t in i[4:]: arrow(im, d, (i[1], i[2]), t, w)
+    for i in items:
+        if i[0] == 'n': label(d, i[1], i[2], i[3], f, W, H)
+        if i[0] == 'h': label(d, (i[1] + i[2]) / 2., i[3] + f.size * 1.5, i[4], f, W, H)
+    im.quantize(128, dither=Image.Dither.NONE).save(out, optimize=True)
+
+n = 0
+for name, items in A.items():
+    if len(sys.argv) > 1 and sys.argv[1] not in name: continue
+    folder = glob.glob(os.path.join(HERE, '..', name[:2] + '_*'))[0]; draw(name, items, os.path.join(folder, 'images', name[3:] + '.png')); n += 1
+print('%d screenshots' % n)

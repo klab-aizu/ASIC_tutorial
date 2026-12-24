@@ -1,0 +1,12 @@
+work/
+*.log
+*.jou
+*.wlf
+transcript
+*.gds
+*.lib
+*.db
+*.enc*
+*.sdf
+*.spef
+scripts/setup/site.sh
