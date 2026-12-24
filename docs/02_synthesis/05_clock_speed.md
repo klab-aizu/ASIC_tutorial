@@ -23,6 +23,8 @@ Before you read on, look at each column from top to bottom and try to explain wh
 
 ![Area and slack for the five clock periods](images/area_speed.svg)
 
+*Fig. 1. Cell area (bars, without the RAM) and setup slack for five clock periods. At 2.5 ns the timing fails (hatched).*
+
 ## What the table shows
 
 **The slowest path changes.** At 20 ns it is the RAM path, which has half a period. Take 1 ns off the period and it loses 0.5 ns, while a path between two flip-flops loses the full 1 ns. At 6 ns those paths have overtaken it.
@@ -40,6 +42,8 @@ The instance names change too. `u_rx/idx_reg` becomes `u_rx_idx_reg` at 3 ns, be
 More effort from the tool gains little at this point. The way forward is to change the Verilog. The usual method is pipelining: put a flip-flop in the middle of the slow path, so that each half gets a full period. The result comes one cycle later, and the rest of the design has to expect that.
 
 ![One long path becomes two short ones](images/pipeline.svg)
+
+*Fig. 2. Pipelining: (a) all logic in one clock period, (b) an additional register gives each half a full period.*
 
 Also remember what is missing here. The RAM has no slow corner, and the wires are estimates. Leave some slack after synthesis, because placement and routing will use part of it.
 

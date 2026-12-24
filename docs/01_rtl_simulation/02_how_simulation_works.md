@@ -14,6 +14,8 @@ ModelSim works in three steps:
 
 ![Compile, load, run](images/sim_steps.svg)
 
+*Fig. 1. The three steps of ModelSim, and the errors that each step finds.*
+
 A typing error shows up in `vlog`. A missing module or a wrong port name shows up in `vsim`, because that is when the modules are connected. If the RAM model isn't compiled, for example, `vlog` is happy and `vsim` stops with `Module 'sky130_sram_1kbyte_1rw1r_32x256_8' is not defined`.
 
 After the design is loaded, `run 100 us` moves time forward.
@@ -23,6 +25,8 @@ After the design is loaded, `run 100 us` moves time forward.
 A simulator doesn't calculate every signal at every moment. It keeps a list of events, such as "`clk` changes at 20 ns". When a signal changes, it runs the blocks that depend on that signal. These may change other signals, which starts more blocks, all at the same point in time. When nothing is left to do, it jumps to the next event.
 
 ![How the simulator goes from event to event](images/events.svg)
+
+*Fig. 2. The loop inside a simulator. The inner loop takes no simulated time.*
 
 This raises a question. On a clock edge all flip-flops change at once, but the simulator has to run them one after another. Does the order matter?
 
@@ -59,6 +63,8 @@ The `a` version passes `d` through all three stages on one clock edge. That isn'
 `=` takes effect at once, so `a2 = a1` already sees the new `a1`. `<=` works in two parts: all right-hand sides are read first, and all left-hand sides are updated afterwards. That is how real flip-flops behave, because each one samples the value from before the edge.
 
 ![Blocking and nonblocking assignments on the same clock edge](images/race.svg)
+
+*Fig. 3. The registers just after the first clock edge, with `d` = 1. (a) Blocking assignments: the 1 passes all three stages at once. (b) Nonblocking assignments: it moves by one stage per edge.*
 
 Two rules follow from this:
 

@@ -74,9 +74,13 @@ A transistor is where poly crosses the active silicon. Count the crossings: two 
 
 ![A transistor from above and from the side](images/transistor.svg)
 
+*Fig. 1. An NMOS transistor: (a) from above, (b) cut along the dashed line.*
+
 Between the two gates in the upper area there is no contact. The two PMOS transistors are in series there. That is how a CMOS NOR works: the output only goes to 1 when both inputs are 0.
 
 ![The circuit of the NOR gate](images/nor2_circuit.svg)
+
+*Fig. 2. The circuit of the cell `nor2_1`. `Y` is 1 only if both PMOS transistors conduct. The node between them has no contact in the layout, and Magic calls it `a_109_297#`.*
 
 You saw this same cell in the `.lib` file as a table of delays, and in the LEF file as a box with pins. Now you know all three views of it.
 

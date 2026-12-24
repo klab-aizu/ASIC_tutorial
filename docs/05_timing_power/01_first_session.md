@@ -6,6 +6,8 @@ Innovus has already reported its timing. PrimeTime calculates it again from the 
 
 ![The files PrimeTime needs, and where they come from](images/files.svg)
 
+*Fig. 1. The input files of PrimeTime. The activity file is only needed for the power.*
+
 ## Convert the libraries
 
 PrimeTime reads libraries in the `.db` format. SKY130 comes with `.lib` files, so Library Compiler has to convert them once. The start script does this if it has to, and then opens an empty session:
@@ -103,6 +105,8 @@ man RC-005
 One of the listed reasons is "incompatible voltage swings", and that is our case. All of these nets go to the RAM. Its library was made for 1.8 V, and it measures the end of a rising edge at 90% of that, which is 1.62 V. In the slow corner our cells run at 1.60 V. Their signals never get to 1.62 V, so PrimeTime can't find the end of the edge.
 
 ![A signal that ends at 1.60 V never reaches 1.62 V](images/rc005.svg)
+
+*Fig. 2. The rising edge in the slow corner ends at 1.60 V. The RAM library measures its end at 1.62 V, which the signal never reaches. The voltage axis is not to scale.*
 
 It then uses a simpler value for these wires. They are short, so the error is small. The real solution is a RAM library for the slow corner, and nobody has made one. In the fast corner, with 1.95 V, there isn't a single one of these warnings.
 

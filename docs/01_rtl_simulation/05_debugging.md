@@ -126,6 +126,8 @@ START: if (half) begin cnt <= 0; state <= s2 ? IDLE : DATA; end
 
 ![Where the receiver samples, with and without the bug](images/sampling_bug.svg)
 
+*Fig. 1. Sampling points of (a) the correct receiver and (b) the receiver with the bug. The points in (b) lie at the borders, so bits that are a little too long give the value of the bit before.*
+
 With exactly 8680 ns the bug was hidden. `s1` and `s2` delay the start of the count by a few clock cycles, so the samples came just after each edge and still caught the right bit. The margin was about 0.06% of a bit time.
 
 </details>

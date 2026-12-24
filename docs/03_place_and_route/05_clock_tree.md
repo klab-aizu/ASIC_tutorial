@@ -15,6 +15,8 @@ A long insertion delay isn't a problem in itself, because it moves launch and ca
 
 ![The clock tree, and the arrival of the clock at the flip-flops](images/clock_skew.svg)
 
+*Fig. 1. (a) Principle of the clock tree. Our design has ten buffers for 140 flip-flops and the RAM. (b) Arrival times of the clock in the slow corner.*
+
 ## Build it
 
 ```tcl
@@ -104,6 +106,8 @@ The tightest path in our design is a familiar one, from `s1` to `s2` in the rece
 The hold time is negative here, which is normal for some flip-flops and helps us. The sum gives 0.157, and the rest is rounding.
 
 ![The race between the new data and the clock](images/hold_race.svg)
+
+*Fig. 2. Hold check from `s1` to `s2` with the numbers of the finished layout, in nanoseconds. The old data must stay until the end of the hatched time, which is the hold time and the uncertainty.*
 
 If the slack were negative, `optDesign -hold` would put delay cells into the path. In [guide 8](08_experiments.md) you force it to do that.
 

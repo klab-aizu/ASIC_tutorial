@@ -72,6 +72,8 @@ That adds up to 14. A constant never changes, so it can't arrive too late.
 
 ![Checked paths, the false path, and the constant inputs](images/path_types.svg)
 
+*Fig. 1. The paths of the 195 setup checks. Solid: 181 checked paths. Dashed: the false path from `rxd`. Dotted: 13 constant inputs of the RAM.*
+
 ## Break it
 
 Now see what a serious mistake looks like. Remove the clock:

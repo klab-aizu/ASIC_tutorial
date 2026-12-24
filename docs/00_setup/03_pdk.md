@@ -48,6 +48,8 @@ Each folder describes the same 428 cells, but for another tool:
 
 ![One cell, six files, and the tools that read them](images/pdk_files.svg)
 
+*Fig. 1. The same cell is described in six files, one for each purpose.*
+
 | Folder | What it says about a cell | Who reads it |
 |---|---|---|
 | `lib` | delay, power, size | Genus, Innovus, PrimeTime |
@@ -68,6 +70,8 @@ ls $PDK/libs.ref/sky130_fd_sc_hd/lib
 There are 18 files, all for the same cells. A chip gets faster or slower with the quality of the wafer, the temperature and the supply voltage. One combination of the three is a corner, and the name tells you which:
 
 ![The three corners we use](images/corners.svg)
+
+*Fig. 2. The three corners in the temperature-voltage plane. From the upper left to the lower right every cell gets slower.*
 
 `sky130_fd_sc_hd__ss_100C_1v60.lib` is slow transistors, 100 °C, 1.60 V.
 

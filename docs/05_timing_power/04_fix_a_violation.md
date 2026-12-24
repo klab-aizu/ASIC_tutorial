@@ -63,6 +63,8 @@ The last one is a buffer that Innovus added. It drives 24 cells, and 0.94 ns is 
 
 ![The delays along the slowest path](images/failing_path.svg)
 
+*Fig. 1. Delays along the slowest path at 6.4 ns, in nanoseconds. All 23 failing paths go through the first six cells. The shaded cell is only a buffer.*
+
 ## Try it before you do it
 
 PrimeTime can replace a cell in memory and calculate the timing again at once:
@@ -137,6 +139,8 @@ SLACK ss_100C_1v60 setup 0.090331 hold 0.594391
 PrimeTime predicted 0.092 ns, and the real layout has 0.090 ns. Hold is still fine. For a real chip you would now also repeat DRC, LVS and the gate-level simulation, because the layout has changed.
 
 ![The steps of this lab](images/eco_loop.svg)
+
+*Fig. 2. The steps of the repair, with the worst setup slack after each. The value of step 2 is a prediction, because the wires do not move in PrimeTime.*
 
 ## Exercises
 

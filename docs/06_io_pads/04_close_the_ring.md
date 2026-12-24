@@ -87,6 +87,8 @@ The piece between the gaps has the top left corner and the pads `rxd`, `clk` and
 
 ![A ring with one gap and with two](images/ring_break.svg)
 
+*Fig. 1. One supply rail in the ring. (a) With one gap all pads are still connected. (b) With two gaps the part with `rxd`, `clk` and `rst_n` (dashed) has no supply.*
+
 </details>
 
 ## Problems you may meet in your own chip

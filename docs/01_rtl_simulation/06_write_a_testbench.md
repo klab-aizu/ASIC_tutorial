@@ -6,6 +6,8 @@ A small module deserves its own test. Here you can make the bits 10 clock cycles
 
 ![The parts of a testbench](images/testbench.svg)
 
+*Fig. 1. Structure of a testbench that checks itself. The dashed box is the module `tb_uart_tx`, which has no ports.*
+
 ## Step 1: make it move
 
 A testbench is a module without ports. It creates the clock, connects the design and drives its inputs. Save this as `work/sim_tx/tb_uart_tx.v`:

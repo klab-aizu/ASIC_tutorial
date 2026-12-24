@@ -10,7 +10,11 @@ A clock gate stops the edge itself. An AND gate alone would not be safe: if the 
 
 ![The same register with a multiplexer and with a clock gate](images/clock_gate.svg)
 
+*Fig. 1. A register that keeps its value (a) with a multiplexer, where the clock runs in every cycle, and (b) with a clock gate, which is a latch and an AND gate in one cell.*
+
 ![An AND gate alone makes short pulses, the clock gate does not](images/gate_glitch.svg)
+
+*Fig. 2. The enable signal changes while the clock is high. An AND gate alone makes two short pulses (circles). The clock gate gives one complete pulse.*
 
 ## Step 1: let Genus do it
 
@@ -65,6 +69,8 @@ both        8.788   0.159    118.8      3.9        4.2      9.6    136.4
 The line `normal` only appears if you have done the [last guide](05_power.md).
 
 ![Power of the four versions](images/power_results.svg)
+
+*Fig. 3. Power of the four versions, from the table above.*
 
 Remember the warning about the RAM library when you read the RAM column. A real unselected RAM uses less than 968 µW, so the real saving is smaller. The saving in the clock column doesn't depend on that.
 

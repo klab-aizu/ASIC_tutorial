@@ -4,9 +4,13 @@ After this guide you know what the chip does, and you can predict what its signa
 
 ![The receiver and the transmitter on the left, the controller in the middle, the RAM on the right](images/block_diagram.svg)
 
+*Fig. 1. Block diagram of the chip.*
+
 To store a word, the PC sends the letter `W`, an address and four data bytes, and the chip answers `K`. To read it, the PC sends `R` and the address, and the chip returns the four bytes. The answer to an unknown command or a damaged byte is `?`.
 
 ![The bytes of a write and a read, in both directions](images/protocol.svg)
+
+*Fig. 2. Bytes on the serial line: (a) writing `DEADBEEF` to address `00`, (b) reading it back.*
 
 There are 256 words, so one byte is enough for the address. Data goes lowest byte first: `DEADBEEF` travels as `EF BE AD DE`.
 
@@ -18,6 +22,8 @@ The line rests at 1. A byte starts with a 0 (the start bit), then come the eight
 
 ![The letter W on the serial line](images/uart_byte.svg)
 
+*Fig. 3. The letter `W` (57 hexadecimal, 01010111 binary) on the serial line. The start bit is 0, the lowest data bit follows first, and the stop bit is 1. One bit lasts 434 clock cycles.*
+
 Read the data bits from right to left and you get `01010111` again.
 
 ## Serial timing
@@ -25,6 +31,8 @@ Read the data bits from right to left and you get `01010111` again.
 The clock is 50 MHz and the line runs at 115200 baud, so one bit lasts 434 clock cycles. When the receiver sees the line drop, it waits half a bit to reach the middle of the start bit, then samples every 434 cycles. The PC's clock is never exactly the same as ours. Sampling in the middle of each bit leaves some margin for the difference.
 
 ![The receiver samples in the middle of each bit](images/sampling.svg)
+
+*Fig. 4. The receiver waits half a bit after the falling edge and then samples every 434 clock cycles, always in the middle of a bit.*
 
 `rxd` comes from outside the chip and can change right on our clock edge, so it first passes through two flip-flops, `s1` and `s2`.
 
@@ -48,6 +56,8 @@ The RAM takes the address on the rising clock edge but puts the data out after t
 In `mem_ctrl.v` an access takes three states. `ACCESS` pulls chip select low. The RAM sees that on the clock edge at the end of `WAIT`, and `CAPTURE` stores the data.
 
 ![A read from the RAM, edge by edge](images/ram_timing.svg)
+
+*Fig. 5. A read from the RAM. (1) The controller pulls `ram_csb` low. (2) The RAM takes the address. (3) After the falling edge it puts the data out. (4) The controller stores the data. The hatched output is unknown.*
 
 ## Exercises
 

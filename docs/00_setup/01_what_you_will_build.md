@@ -12,6 +12,8 @@ The logic has fewer than 500 cells, so each tool finishes in seconds or minutes.
 
 ![The steps from Verilog to the checked layout, with the tool for each](images/flow.svg)
 
+*Fig. 1. Design flow of this tutorial. The boxes on the left are the design, the boxes on the right are checks. If a check fails, you go back and change the design.*
+
 The name of the whole process is RTL to GDSII. RTL is the kind of Verilog you write, and GDSII is the file format a factory wants.
 
 | Chapter | You start with | You get | Time for the tools |

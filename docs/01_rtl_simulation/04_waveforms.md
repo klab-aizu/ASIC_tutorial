@@ -21,6 +21,8 @@ wave zoom full
 
 ![The eight states of mem_ctrl](images/fsm.svg)
 
+*Fig. 1. States of the controller. The shaded states last one clock cycle each and access the RAM. A damaged byte leads from every state to `SEND`, which is not drawn.*
+
 Keep this drawing next to the waveform.
 
 ![One write and one read](images/write_read.png)

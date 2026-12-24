@@ -66,6 +66,8 @@ The two pads take 81% of the time. A faster core wouldn't help this path.
 
 ![The path from the clock pin to txd](images/chip_path.svg)
 
+*Fig. 1. The path from the clock pin to `txd`, in nanoseconds. The two shaded parts are pads and take 9.43 ns, or 81%.*
+
 The clock pad delays the clock of all registers by the same amount, so the paths between them keep their slack. The path from the RAM is an exception. It starts at the falling edge, which takes 2.48 ns through the pad, and ends at the rising edge, which takes 2.18 ns. It loses these 0.30 ns, and its slack is 7.53 ns.
 
 Innovus reports 3.734 ns for the same path. The library has different delays for each drive mode. PrimeTime uses the mode we tied the pad to, and Innovus takes the slowest of all modes. The rest of the path agrees to within 0.03 ns.

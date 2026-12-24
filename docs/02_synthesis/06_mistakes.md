@@ -15,6 +15,8 @@ Reports are in work/syn_mistakes
 
 ![Three mistakes and the circuits they make](images/mistakes.svg)
 
+*Fig. 1. The circuits behind three mistakes: (a) a latch that stores `y` when `sel` is 3, (b) two drivers on one net, (c) an input that nobody drives.*
+
 Each of them has a section below.
 
 ## 1. A latch you didn't ask for

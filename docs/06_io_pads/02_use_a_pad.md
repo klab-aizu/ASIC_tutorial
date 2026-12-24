@@ -41,6 +41,8 @@ OE_N = 0: the chip drives the pad
 
 ![Four of the eight drive modes](images/drive_modes.svg)
 
+*Fig. 1. The output stage in four of the eight drive modes. A switch closes only for the value of `OUT` next to it.*
+
 The second part of the output has the pad as an input:
 
 ```
@@ -75,6 +77,8 @@ Both drive: DM = 110, OUT = 0, and the board sends 1
 The pad has two outputs for this, `TIE_HI_ESD` and `TIE_LO_ESD`. We wire them back to the `_H` pins of the same pad:
 
 ![A tie cell gives 1.8 V, the output of the pad gives 3.3 V](images/tie_loop.svg)
+
+*Fig. 2. Tying a 3.3 V input to 1: (a) wrong, a tie cell gives only 1.8 V, (b) right, with the output that the pad has for this.*
 
 ```verilog
 .ENABLE_H(hi), .HLD_H_N(hi), .ENABLE_VDDA_H(hi), .ENABLE_INP_H(lo), .ENABLE_VSWITCH_H(lo),

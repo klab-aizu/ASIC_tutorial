@@ -13,6 +13,8 @@ So far the design ends at small metal pins on the edge of the core. No wire from
 
 ![The four jobs inside one pad](images/four_jobs.svg)
 
+*Fig. 1. Inside an I/O pad: (1) contact to the package, (2) strong output, (3) level shifters between 3.3 V and 1.8 V, (4) protection against electrostatic discharge.*
+
 ![The GPIO pad, with its bond pad under the upper metal on the left](images/pad_layout.png)
 
 This is `sky130_ef_io__gpiov2_pad_wrapped`, turned on its side. It is 80 x 211 µm. All the logic of our design would fit into it more than twice. The regular rows on the left are the large output transistors and the protection. The lines on the right edge are its connections to the core.
@@ -34,6 +36,8 @@ Why several grounds? When an output switches, a large current flows for a moment
 The chip gets twelve pads: the four signals, two each for `VCCD` and `VSSD`, and one each for `VDDIO`, `VSSIO`, `VDDA` and `VSSA`. The core supply has two of each kind, on opposite sides, so that the current has a shorter way.
 
 ![All cells of the ring](images/ring_map.svg)
+
+*Fig. 2. The pad ring. The signal pads are 80 µm wide, the supply pads 75 µm. `VCCD` is 1.8 V, `VDDIO` and `VDDA` are 3.3 V, and the `VSS` pads are ground. The narrow black cells are the connection cells, and spacers fill the gaps between the cells.*
 
 ## The files
 

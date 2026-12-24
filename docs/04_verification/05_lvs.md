@@ -6,6 +6,8 @@ DRC doesn't know what the circuit is supposed to do. An empty chip passes it. LV
 
 ![Two ways to the same circuit](images/lvs_flow.svg)
 
+*Fig. 1. LVS compares the circuit found in the layout with the netlist.*
+
 ```bash
 scripts/verify/run_lvs.sh
 ```
@@ -74,6 +76,8 @@ Start with the two totals:
 | different | | a cell is missing or extra |
 
 ![Four mistakes, and what they do to the number of nets](images/lvs_mismatch.svg)
+
+*Fig. 2. Typical mistakes in the layout. The netlist in every case is two separate connections. (a) Open: one net more. (b) Short: one net fewer. (c) Swapped wires: the same number of nets. (d) Wrong cell: the same number of nets.*
 
 Then search for `NET mismatches` and look at the few nets below it. Ignore the rest of the report until these are explained.
 

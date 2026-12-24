@@ -10,6 +10,8 @@ After this guide you can measure the power of your design with real activity, ch
 
 ![Three ways for current to flow in an inverter](images/power_kinds.svg)
 
+*Fig. 1. The three kinds of power in an inverter: (a) charging the load, (b) a short current through both transistors while they switch, (c) a small current that never stops.*
+
 The first two depend on how often each wire changes. Genus had to guess that. We can do better, because we have a simulation.
 
 ## Record the activity
@@ -51,6 +53,8 @@ memory                  9.589e-04 3.340e-10 9.516e-06 9.685e-04 (70.25%)
 The flip-flops and the logic that do the work, `register` and `combinational`, take 0.6% together. The rest goes to the clock and the RAM. At 115200 baud, a data wire changes at most once in 434 clock cycles. The clock changes twice in every cycle, whether there is something to do or not.
 
 ![The share of the RAM, the clock, and the rest](images/power_share.svg)
+
+*Fig. 2. Power of the normal design, 1379 µW in total. The RAM and the clock take 99.4% of it. The thin black part on the right is the registers and the logic.*
 
 The `i` behind `clock_network` means that the clock pins of the flip-flops are included. That is most of the 329 µW of internal power.
 

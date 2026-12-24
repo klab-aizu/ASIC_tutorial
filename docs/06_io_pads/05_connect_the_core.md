@@ -20,6 +20,8 @@ Follow one supply from the outside to the inside:
 
 ![The five steps from the bond pad to a cell](images/supply_way.svg)
 
+*Fig. 1. The way of the 1.8 V: (1) bond pad, (2) rail in the pad cell, (3) pin on the inner edge, (4) strap on `met3`, (5) core ring, stripes and rails.*
+
 Our own step here is number 4. We first tried `sroute`, the command that connected the RAM, and it left most pads open. So `floorplan.tcl` draws the straps itself:
 
 ```tcl

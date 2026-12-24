@@ -1,0 +1,31 @@
+%%% gate_delays
+\node[left] at (0,2.6) {\s{clk}}; \draw (0,2.6)--(1.6,2.6); \draw (1.6,2.35)--(1.6,2.85)--(2.05,2.6)--cycle; \draw (2.05,2.6)--(4.6,2.6)|-(5,2.3); \dff{a}{5}{2}{\s{s1}} \draw[->] (a-q)--(7.8,2.9); \node[above] at (3.3,2.6) {\s{s1_CLK}}; \node[above] at (6.9,2.9) {\s{s1_Q}};
+\foreach \n/\y in {clk/.8,s1_CLK/.1,s1_Q/-.6} \node[left] at (0,\y+.2) {\s{\n}};
+\draw[wide] (0,.8)--(1,.8)--(1,1.2)--(10,1.2); \draw[wide] (0,.1)--(2.65,.1)--(2.65,.5)--(10,.5); \draw[wide] (0,-.2)--(7.73,-.2)--(7.73,-.6)--(10,-.6);
+\foreach \x in {1,2.65,7.73} \draw[ext] (\x,1.3)--(\x,-1.1); \draw[dim] (1,-.95)--node[below] {0.275\,ns} (2.65,-.95); \draw[dim] (2.65,-.95)--node[below] {0.847\,ns} (7.73,-.95);
+%%% setup_window
+\foreach \n/\y in {D/1.4,CLK/.7,Q/0} \node[left] at (0,\y+.2) {\s{\n}}; \fill[pattern=north east lines,pattern color=black!40] (2.48,-.1) rectangle (8,1.95);
+\draw[wide] (0,1.8)--(3.76,1.8)--(3.76,1.4)--(11,1.4); \draw[wide] (0,.7)--(8,.7)--(8,1.1)--(11,1.1); \draw[wide] (0,0)--(8.7,0); \bus[fill=black!15]{8.7}{11}{0}{X}
+\draw[ext] (2.48,2)--(2.48,-.95); \draw[ext] (3.76,1.4)--(3.76,-.45); \draw[ext] (8,2)--(8,-.95); \draw[dim] (3.76,-.35)--node[fill=white,inner sep=1pt] {212\,ps} (8,-.35); \draw[dim] (2.48,-.85)--node[below] {setup time, 276\,ps} (8,-.85);
+%%% transistor
+\draw[fill=black!12] (0,.6) rectangle (5,2.4); \draw[hat] (2.2,0) rectangle (2.8,3); \foreach \x in {.7,3.9} \foreach \y in {.95,1.7} \draw[fill=white] (\x,\y) rectangle ++(.35,.35); \draw[ext] (-.5,1.5)--(5.5,1.5); \draw[->] (3.4,2.85) node[right] {poly (gate)}--(2.8,2.85); \draw[->] (-.3,2.75) node[above,xshift=4mm] {diffusion}--(.4,2.2); \node at (1.5,1.2) {source}; \node at (3.35,1.2) {drain}; \node[sub] at (2.5,-.6) {(a)};
+\begin{scope}[xshift=7.6cm] \draw (0,0) rectangle (6,1.4); \draw[fill=black!12] (.4,.95) rectangle (2.7,1.4); \draw[fill=black!12] (3.3,.95) rectangle (5.6,1.4); \node at (1.5,1.17) {source}; \node at (4.5,1.17) {drain}; \node at (3,.4) {silicon}; \fill (2.7,1.4) rectangle (3.3,1.48); \draw[hat] (2.7,1.48) rectangle (3.3,1.95); \foreach \x in {1.2,4.45} {\draw[fill=black!75] (\x,1.4) rectangle ++(.3,.75); \draw[fill=black!25] (\x-.3,2.15) rectangle ++(.9,.25);} \node[left] at (.85,2.27) {\s{li1}}; \draw[->] (3.7,1.72) node[right,inner sep=1pt] {gate}--(3.3,1.72); \draw[->] (2.3,1.72) node[left,inner sep=1pt] {oxide}--(2.72,1.45); \draw[dim] (2.7,2.6)--node[above] {0.15\um} (3.3,2.6); \draw[ext] (2.7,1.95)--(2.7,2.7); \draw[ext] (3.3,1.95)--(3.3,2.7); \node[sub] at (3,-.6) {(b)}; \end{scope}
+%%% nor2_circuit
+\node[pmos,emptycircle] (p1) at (0,2.6) {}; \node[pmos,emptycircle] (p2) at (0,1.2) {}; \node[nmos] (n1) at (-1,-.5) {}; \node[nmos] (n2) at (1,-.5) {};
+\draw (p1.S)--++(0,.1) coordinate (v); \draw[wide] ($(v)+(-.5,0)$)--($(v)+(.5,0)$) node[right] {\s{VPWR}}; \draw (p1.D)--(p2.S); \draw (p2.D)--(0,.35); \draw (n1.D)|-(1,.35)-|(n2.D); \draw (0,.35)--(2,.35) node[right] {\s{Y}}; \fill (0,.35) circle (1.2pt); \fill (1,.35) circle (1.2pt);
+\draw (n1.S)--++(0,-.1) coordinate (g); \draw (n2.S)--++(0,-.1) coordinate (h); \draw[wide] ($(g)+(-.4,0)$)--($(h)+(.4,0)$) node[right] {\s{VGND}};
+\foreach \n/\t in {p1/A,p2/B,n1/A,n2/B} \node[left] at (\n.G) {\s{\t}}; \draw[->] (1.2,1.9) node[right] {\texttt{a\_109\_297\#}}--(.08,1.9);
+\begin{scope}[xshift=5.2cm,yshift=.3cm] \foreach \r/\a/\b/\y in {4/A/B/Y,3/0/0/1,2/0/1/0,1/1/0/0,0/1/1/0} \foreach \v [count=\c from 0] in {\a,\b,\y} \node at (\c*.7,\r*.45) {\texttt{\v}}; \draw (-.35,1.58)--(1.75,1.58); \draw (-.35,2.05)--(1.75,2.05); \draw (-.35,-.22)--(1.75,-.22); \draw[line width=.3pt] (1.05,-.22)--(1.05,2.05); \end{scope}
+%%% drc_rules
+\draw[fill=black!20] (.7,0) rectangle (1.2,2); \draw[dim] (.7,2.25)--node[above] {0.14} (1.2,2.25); \node[sub] at (.95,-.4) {(a) \s{met2}};
+\draw[fill=black!20] (3.2,0) rectangle (3.7,2); \draw[fill=black!20] (4.4,0) rectangle (4.9,2); \draw[dim] (3.7,1)--node[above] {0.30} (4.4,1); \node[sub] at (4.05,-.4) {(b) \s{met3}};
+\draw[fill=black!20] (6.7,.4) rectangle (8.5,1.7); \draw[fill=black!75] (7.2,.7) rectangle (8,1.4); \draw[dim] (6.7,1.95)--node[above] {0.085} (7.2,1.95); \draw[ext] (6.7,1.7)--(6.7,2.05); \draw[ext] (7.2,1.4)--(7.2,2.05); \draw[ext] (8.5,.4)--(8.85,.4); \draw[ext] (8,.7)--(8.85,.7); \draw[<->,line width=.35pt] (8.7,.4)--(8.7,.7); \node[right] at (8.85,.55) {0.04}; \node[sub] at (7.6,-.4) {(c) \s{met2} and \s{via2}};
+\draw[fill=black!20] (10.4,.8) rectangle (11.4,1.2); \node[above] at (10.9,1.2) {0.0676\um$^2$}; \node[sub] at (10.9,-.4) {(d) \s{met2}};
+\draw[ext] (12.8,0) rectangle (13.6,2); \draw[ext] (14.6,0) rectangle (15.4,2); \draw[dim] (13.6,1)--node[above] {1.27} (14.6,1); \node[sub] at (14.1,-.4) {(e) N-well};
+%%% lvs_flow
+\node[blk] (l) at (0,0) {Layout\\(\s{.gds})}; \node[gblk,minimum width=30mm] (m) at (4.2,0) {Extraction of devices\\and nets (Magic)}; \node[blk] (c) at (8.4,0) {Circuit\\(\s{.spice})}; \node[blk] (n) at (0,-1.6) {Netlist with\\power pins (\s{.v})}; \node[gblk] (g) at (8.4,-1.6) {Comparison\\(Netgen)}; \node[right] (r) at (10.8,-1.6) {match or mismatch}; \draw[->] (l)--(m); \draw[->] (m)--(c); \draw[->] (c)--(g); \draw[->] (n)--(g); \draw[->] (g)--(r);
+%%% lvs_mismatch
+\foreach \i/\l/\t in {0/a/open,1/b/short,2/c/swapped,3/d/wrong cell} {\begin{scope}[xshift=\i*4.1cm]
+\foreach \y in {0,1} \node[blk,minimum width=9mm,minimum height=6mm] at (0,\y) {RAM}; \foreach \y in {0,1} {\ifnum\i=3 \ifnum\y=1 \node[gblk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{nor2}}; \else \node[blk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{or2}};\fi\else \node[blk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{or2}};\fi}
+\ifcase\i \draw (.46,1)--(1,1) (1.6,1)--(2.12,1) (.46,0)--(2.12,0);\or \draw (.46,1)--(2.12,1) (.46,0)--(2.12,0); \draw[wide] (1.3,0)--(1.3,1); \fill (1.3,0) circle (1.4pt) (1.3,1) circle (1.4pt);\or \draw (.46,1)--(.8,1)--(1.8,0)--(2.12,0); \draw (.46,0)--(.8,0)--(1.8,1)--(2.12,1);\or \draw (.46,1)--(2.12,1) (.46,0)--(2.12,0);\fi
+\node[sub] at (1.3,-.75) {(\l) \t}; \end{scope}}

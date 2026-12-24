@@ -29,6 +29,8 @@ Two transistors, one NMOS to ground and one PMOS to the supply. This is the whol
 
 ![The two transistors of the inverter, and how it switches](images/inverter.svg)
 
+*Fig. 1. (a) Circuit of the inverter. (b) The delay is measured between the 50% points of both edges. The input transition is the duration of the input edge. A larger load makes the output edge slower.*
+
 When `A` goes down, the PMOS conducts and pulls `Y` up. The other way round, the NMOS pulls it down. The delay is the time between the two edges, measured at half the supply voltage.
 
 ## LEF: the box and the pins

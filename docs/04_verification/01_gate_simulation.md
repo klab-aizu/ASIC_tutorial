@@ -32,6 +32,8 @@ grep -m1 -A12 "dfrtp_1" work/pnr/out/uart_sram.sdf
 
 ![The delays between the clock pin and the output of s1](images/gate_delays.svg)
 
+*Fig. 1. The way from the clock pin to the output of `s1`, and its delays.*
+
 ## See the delays
 
 ```bash
@@ -89,6 +91,8 @@ grep -m1 -A1 "setup" work/sim_gate/sim.log
 Read it from left to right. `D` changed at 349744.554 ns. The clock came at 349744.766 ns, only 212 ps later. The flip-flop needs 276 ps.
 
 ![The setup window of the flip-flop, and the moment D changed](images/setup_window.svg)
+
+*Fig. 2. The setup violation. `D` changes 212 ps before the clock edge, inside the setup time of 276 ps (hatched). The model sets `Q` to X.*
 
 ![D changes too late, and Q becomes unknown](images/setup_violation.png)
 

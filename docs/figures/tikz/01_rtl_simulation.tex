@@ -1,0 +1,67 @@
+%%% block_diagram
+\node[blk,minimum height=18mm,minimum width=14mm] (pc) at (0,0) {PC};
+\node[blk] (rx) at (4,.6) {Receiver\\\s{uart_rx}}; \node[blk] (tx) at (4,-.6) {Transmitter\\\s{uart_tx}};
+\node[blk,minimum height=20mm,minimum width=26mm] (mc) at (8.2,0) {Controller\\\s{mem_ctrl}}; \node[blk,minimum height=20mm,minimum width=24mm] (ram) at (12.4,0) {SRAM\\$256\times32$ bits};
+\draw[->] (pc.east|-rx)--node[above] {\s{rxd}} (rx); \draw[->] (tx)--node[above] {\s{txd}} (pc.east|-tx);
+\foreach \y/\a/\b/\t in {.6/rx/mc/8,.6/mc/ram/32} {\draw[->,wide] (\a.east|-0,\y)--node[above=2pt] {\t} node {$/$} (\b.west|-0,\y);}
+\foreach \y/\a/\b/\t in {-.6/mc/tx/8,-.6/ram/mc/32} {\draw[->,wide] (\a.west|-0,\y)--node[above=2pt] {\t} node {$/$} (\b.east|-0,\y);}
+\draw[ext] (2.3,-1.35) rectangle (14.1,1.6); \node[anchor=north east] at (14.1,1.6) {\s{uart_sram}};
+%%% protocol
+\foreach \yy/\p/\r/\l in {0/{57/0,00/1,EF/2,BE/3,AD/4,DE/5}/{4B/6}/(a),-2.7/{52/0,00/1}/{EF/2,BE/3,AD/4,DE/5}/(b)} {
+\node[left] at (-.1,\yy+.2) {\s{rxd}}; \node[left] at (-.1,\yy-.5) {\s{txd}}; \node[left] at (-1.4,\yy-.15) {\l};
+\draw (0,\yy+.2)--(11.2,\yy+.2); \draw (0,\yy-.5)--(11.2,\yy-.5);
+\foreach \t/\i in \p {\bus[fill=white]{\i*1.5+.1}{\i*1.5+1.6}{\yy}{\t}} \foreach \t/\i in \r {\bus[fill=black!12]{\i*1.5+.1}{\i*1.5+1.6}{\yy-.7}{\t}} }
+\foreach \x/\t in {.85/\s{W},2.35/address,9.85/\s{K}} \node[sm] at (\x,.62) {\t};
+\draw[decorate,decoration={brace,amplitude=3pt}] (3.15,.5)--node[above=2pt,sm] {data, lowest byte first} (9.05,.5);
+\foreach \x/\t in {.85/\s{R},2.35/address} \node[sm] at (\x,-2.08) {\t};
+\draw[decorate,decoration={brace,amplitude=3pt,mirror}] (3.15,-3.5)--node[below=2pt,sm] {data} (9.05,-3.5);
+\draw[->] (9.8,-3.8)--node[below] {time} (11.2,-3.8);
+%%% uart_byte
+\node[left] at (-1,.2) {\s{rxd}};
+\wv[wide]{-1}{0}{1}{1}{1}\wv[wide]{0}{0}{1.25}{1}{0,1,1,1,0,1,0,1,0,1}\draw[wide] (12.5,.4)--(13.4,.4);
+\foreach \n [count=\i from 0] in {start,bit 0,bit 1,bit 2,bit 3,bit 4,bit 5,bit 6,bit 7,stop} {\node[sm] at (\i*1.25+.625,.75) {\n}; \draw[ext,black!55] (\i*1.25,-.12)--(\i*1.25,.95); }
+\draw[ext,black!55] (12.5,-.12)--(12.5,.95);
+\foreach \b [count=\i from 0] in {0,1,1,1,0,1,0,1,0,1} \node at (\i*1.25+.625,-.5) {\b};
+\draw[ext] (1.25,0)--(1.25,-1.05); \draw[ext] (2.5,0)--(2.5,-1.05); \draw[dim] (1.25,-.95)--node[below] {434} (2.5,-.95);
+%%% sampling
+\node[left] at (-.8,.2) {\s{rxd}}; \draw[wide] (-.8,.4)--(0,.4); \wv[wide]{0}{0}{1.25}{1}{0,1,1,1,0,1,0,1,0,1}
+\foreach \n/\b [count=\i from 0] in {start/0,bit 0/1,bit 1/1,bit 2/1,bit 3/0,bit 4/1,bit 5/0,bit 6/1,bit 7/0,stop/1} {\node[sm] at (\i*1.25+.625,.75) {\n}; \draw[ext,black!55] (\i*1.25,-.12)--(\i*1.25,.95); \draw[->] (\i*1.25+.625,-.75)--(\i*1.25+.625,-.12); \node at (\i*1.25+.625,-.95) {\b};}
+\draw[ext] (0,0)--(0,-1.55); \foreach \x in {.625,1.875,3.125} \draw[ext] (\x,-1.15)--(\x,-1.55);
+\draw[dim] (0,-1.5)--node[below=1pt] {217} (.625,-1.5); \draw[dim] (.625,-1.5)--node[below] {434} (1.875,-1.5); \draw[dim] (1.875,-1.5)--node[below] {434} (3.125,-1.5); \node[right] at (3.3,-1.5) {clock cycles};
+%%% ram_timing
+\foreach \n/\y in {clk/0,state/-.75,ram_csb/-1.5,ram_addr/-2.25,ram_dout/-3} \node[left] at (-.1,\y+.2) {\s{\n}};
+\clk[wide]{0}{0}{5}{2.4}
+\foreach \a/\b/\t in {0/2.4/ACCESS,2.4/4.8/WAIT,4.8/7.2/CAPTURE,7.2/12/SEND} {\bus{\a}{\b}{-.75}{\s{\t}}}
+\wv[wide]{0}{-1.5}{2.4}{1}{1,0,1,1,1} \bus{0}{12}{-2.25}{address}
+\draw[hat] (0,-3) rectangle (6.4,-2.6); \bus[fill=white]{6.4}{7.45}{-3}{data} \draw[hat] (7.45,-3) rectangle (12,-2.6);
+\foreach \x/\n in {2.4/1,4.8/2,6/3,7.2/4} {\draw[ext] (\x,-3.25)--(\x,.65); \node[cir] at (\x,.85) {\n};}
+%%% sim_steps
+\node[blk] (a) at (0,0) {Verilog files}; \node[blk] (b) at (4,0) {Library\\\s{work}}; \node[blk] (c) at (8,0) {Loaded design}; \node[blk] (d) at (12,0) {Waveforms,\\messages};
+\foreach \x/\y/\t/\e in {a/b/vlog/syntax errors,b/c/vsim/{missing modules,\\wrong ports},c/d/run/wrong function} \draw[->] (\x)--node[above] {\s{\t}} node[below=4mm,sm] {\e} (\y);
+%%% events
+\node[blk] (e) at (0,0) {Take the next event\\from the list}; \node[blk] (u) at (4.6,0) {Change the signal}; \node[blk] (r) at (9.2,0) {Run every block\\that depends on it};
+\node[draw,diamond,aspect=2.4,align=center,inner sep=1pt] (q) at (9.2,-2) {New change at\\the same time?};
+\draw[->] (e)--(u); \draw[->] (u)--(r); \draw[->] (r)--(q); \draw[->] (q.west)-|node[pos=.25,above] {yes} (u.south); \draw[->] (q.south)--++(0,-.35)-|node[pos=.25,above] {no: go to the next time} (e.south);
+%%% race
+\foreach \xx/\n/\va/\vb/\vc/\l in {0/a/1/1/1/{(a) \s{=}},7.4/b/1/0/0/{(b) \s{<=}}} {
+\foreach \v [count=\i from 0] in {\va,\vb,\vc} {\pgfmathtruncatemacro\k{\i+1} \ifnum\v=1 \def\st{gblk}\else\def\st{blk}\fi
+ \node[\st,minimum width=9mm,minimum height=9mm] (\n\i) at (\xx+1.7*\i,0) {\v}; \node[above] at (\xx+1.7*\i,.45) {$\n_\k$};}
+\draw[->] (\xx-1.4,0) node[left] {$d$}--(\n0); \draw[->] (\n0)--(\n1); \draw[->] (\n1)--(\n2); \node[sub] at (\xx+1.7,-.95) {\l};}
+%%% fsm
+\foreach \n/\x/\y/\k in {IDLE/0/0/st,ADDR/3/0/st,WDATA/5.4/1.4/st,ACCESS/7.8/0/gst,WAIT/10.3/0/gst,CAPTURE/12.8/0/gst,SEND/10.3/-1.7/st,SENDING/5.4/-1.7/st} \node[\k] (\n) at (\x,\y) {\n};
+\draw[->] (IDLE)--node[above] {\s{W}, \s{R}} (ADDR); \draw[->] (ADDR)--node[above left] {\s{W}} (WDATA); \draw[->] (ADDR)--node[above] {\s{R}} (ACCESS); \draw[->] (WDATA)--node[above right] {4 bytes} (ACCESS);
+\draw[->] (ACCESS)--(WAIT); \draw[->] (WAIT)--(CAPTURE); \draw[->] (CAPTURE)|-(SEND);
+\draw[->] ([yshift=1.2mm]SEND.west)--node[above] {start a byte} ([yshift=1.2mm]SENDING.east); \draw[->] ([yshift=-1.2mm]SENDING.east)--node[below] {more bytes} ([yshift=-1.2mm]SEND.west);
+\draw[->] (SENDING)-|node[pos=.25,above] {last byte sent} ([xshift=2mm]IDLE.south); \draw[->] ([xshift=-2mm]IDLE.south)|-node[pos=.75,above] {unknown command} (5,-2.9)-|(SEND.south);
+%%% sampling_bug
+\node[left] at (-.6,.2) {\s{rxd}}; \draw[wide] (-.6,.4)--(0,.4); \wv[wide]{0}{0}{1.25}{1}{0,1,1,1,0,1,0,1,0,1}
+\foreach \n [count=\i from 0] in {start,bit 0,bit 1,bit 2,bit 3,bit 4,bit 5,bit 6,bit 7,stop} {\node[sm] at (\i*1.25+.625,.75) {\n}; \draw[ext,black!55] (\i*1.25,-2.4)--(\i*1.25,.95);}
+\foreach \b [count=\i from 1] in {1,1,1,0,1,0,1,0,1} {\draw[->] (\i*1.25+.625,-.75)--++(0,.6); \node at (\i*1.25+.625,-.95) {\b};}
+\foreach \b [count=\i from 1] in {0,1,1,1,0,1,0,1,0} {\draw[->] (\i*1.25-.04,-2)--++(0,.6); \node[fill=white,inner sep=1pt] at (\i*1.25-.04,-2.2) {\b};}
+\node[left] at (-.2,-.6) {(a)}; \node[left] at (-.2,-1.85) {(b)};
+%%% testbench
+\node[blk] (s) at (0,0) {Stimulus}; \node[gblk] (d) at (4.6,0) {Design under test\\\s{uart_tx}}; \node[blk] (c) at (9.2,0) {Compare}; \node[blk] (m) at (4.6,-1.7) {Expected bits\\0, \s{c[0]}\,\ldots\,\s{c[7]}, 1};
+\draw[->] (s)--node[above] {\s{tx_start}} node[below] {\s{tx_data}} (d); \draw[->] (d)--node[above] {\s{txd}} node[below] {\s{tx_busy}} (c); \draw[->] (s)|-node[pos=.75,above] {byte \s{c}} (m); \draw[->] (m)-|(c); \draw[->] (c)--(11.6,0) node[right] {PASS or FAIL};
+\draw[ext] (-1.6,-2.4) rectangle (10.8,.9);
+%%% mutation
+\foreach \y/\a/\b in {0/Correct design/PASS,-1.3/Design with one bug/FAIL} {\node[blk,minimum width=36mm] (d) at (0,\y) {\a}; \node[gblk] (t) at (4.8,\y) {Your test}; \draw[->] (d)--(t); \draw[->] (t)--(7.4,\y) node[right] {\b};}

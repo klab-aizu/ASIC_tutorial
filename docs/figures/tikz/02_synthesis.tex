@@ -1,0 +1,62 @@
+%%% inputs_outputs
+\node[gblk,minimum height=14mm,minimum width=26mm] (g) at (5.4,-1.2) {Synthesis\\(Genus)};
+\foreach \y/\t in {0/{Verilog (\s{.v})},-.8/{Cell library (\s{.lib})},-1.6/{Cell outlines (\s{.lef})},-2.4/{Constraints (\s{.sdc})}} {\node[blk,minimum width=36mm,minimum height=6mm] (n) at (0,\y) {\t}; \draw (n.east)--(2.8,\y)--(2.8,-1.2);}
+\draw[->] (2.8,-1.2)--(g); \node[blk,minimum width=34mm,minimum height=6mm] (o) at (10.4,-.8) {Netlist (\s{.v})}; \node[blk,minimum width=34mm,minimum height=6mm] (p) at (10.4,-1.6) {Reports}; \draw[->] (g.east)--(7.6,-1.2)|-(o); \draw[->] (7.6,-1.2)|-(p);
+%%% setup_hold
+\dff{a}{2}{2.4}{}\dff{b}{9.6}{2.4}{}\node[blk,minimum width=30mm] (l) at (6.3,3.3) {logic};
+\draw[->] (a-q)--(l); \draw[->] (l)--(b-d); \draw (.6,2) node[left] {\s{clk}}--(9.1,2)|-(b-c); \draw (1.5,2)|-(a-c); \fill (1.5,2) circle (1.2pt);
+\node[left] at (0,.6) {\s{clk}}; \draw[wide] (0,.4)--(1.5,.4)--(1.5,.8)--(4.25,.8)--(4.25,.4)--(7,.4)--(7,.8)--(9.75,.8)--(9.75,.4)--(11.4,.4);
+\node[left] at (0,-.4) {\s{D}}; \bus{0}{4.9}{-.6}{old data}\bus{4.9}{11.4}{-.6}{} \node at (9.4,-.4) {new data};
+\draw[hat] (6.1,-.6) rectangle (7,-.2); \draw[hatb] (7,-.6) rectangle (7.45,-.2);
+\draw[ext] (1.5,1.2)--(1.5,-2.2); \draw[ext] (7,1.2)--(7,-2.2); \draw[ext] (4.9,-.6)--(4.9,-1.4); \draw[ext] (6.1,-.6)--(6.1,-1.4); \draw[ext] (7.45,-.6)--(7.45,-1.4);
+\node[above] at (1.5,1.2) {launch edge}; \node[above] at (7,1.2) {capture edge};
+\draw[dim] (1.5,-1.25)--node[below] {path delay} (4.9,-1.25); \draw[dim] (4.9,-1.25)--node[below] {slack} (6.1,-1.25); \draw[dim] (6.1,-1.25)--node[below] {setup} (7,-1.25); \draw[<-,line width=.35pt] (7.45,-1.25)--(7.9,-1.25) node[right] {hold};
+\draw[dim] (1.5,-2.1)--node[below] {clock period} (7,-2.1);
+%%% io_delay
+\foreach \xx/\l in {0/(a),7.6/(b)} \draw[ext] (\xx+1.7,-.5) rectangle (\xx+6.1,1.9);
+\dff{a}{0}{0}{}\dff{b}{4.4}{0}{}\node[blk,minimum width=11mm,minimum height=6mm] (l) at (3,.9) {logic}; \draw (a-q)--(l); \draw[->] (l)--(b-d); \draw[fill=white] (1.7,.9) circle (1.6pt); \node[above left] at (1.7,.9) {\s{rxd}}; \node[anchor=north east] at (6.1,1.9) {our chip}; \node[anchor=south] at (.5,1.25) {other chip};
+\draw[hat] (1,-1.1) rectangle (1.7,-.8); \draw (1.7,-1.1) rectangle (4.4,-.8); \node[anchor=north west] at (.2,-1.15) {\s{input_delay}}; \node[below] at (3.2,-1.1) {our logic}; \node[sub] at (2.9,-1.9) {(a) input};
+\begin{scope}[xshift=7.6cm]\dff{c}{2.2}{0}{}\dff{d}{7}{0}{}\node[blk,minimum width=11mm,minimum height=6mm] (m) at (4.6,.9) {logic}; \draw (c-q)--(m); \draw[->] (m)--(d-d); \draw[fill=white] (6.1,.9) circle (1.6pt); \node[above right] at (6.1,.9) {\s{txd}}; \node[anchor=north west] at (1.7,1.9) {our chip}; \node[anchor=south] at (7.5,1.25) {other chip};
+\draw (3.2,-1.1) rectangle (6.1,-.8); \draw[hat] (6.1,-1.1) rectangle (7,-.8); \node[below] at (4.5,-1.1) {our logic}; \node[anchor=north] at (6.9,-1.1) {\s{output_delay}}; \node[sub] at (4.6,-1.9) {(b) output};\end{scope}
+%%% synchronizer
+\dff{a}{1.4}{1.9}{\s{s1}}\dff{b}{4.4}{1.9}{\s{s2}} \draw[->] (.4,2.8) node[left] {\s{rxd}}--(a-d); \draw[->] (a-q)--(b-d); \draw[->] (b-q)--(6.6,2.8) node[right] {to the logic}; \draw (.4,1.5) node[left] {\s{clk}}--(3.9,1.5)|-(b-c); \draw (.9,1.5)|-(a-c); \fill (.9,1.5) circle (1.2pt);
+\foreach \n/\y in {clk/.2,rxd/-.5,s1/-1.2,s2/-1.9} \node[left] at (0,\y+.2) {\s{\n}};
+\draw[wide] (0,.2)--(1,.2); \clk[wide]{1}{.2}{4}{2.4}
+\draw[wide] (0,-.5)--(3.35,-.5)--(3.45,-.1)--(10.6,-.1); \draw[wide] (0,-1.2)--(3.5,-1.2); \draw[wide] (3.5,-1.2) .. controls (3.8,-.95) and (4.1,-1.1) .. (4.4,-1) .. controls (4.7,-.95) and (4.7,-.8) .. (5,-.8)--(10.6,-.8);
+\draw[wide] (0,-1.9)--(5.9,-1.9)--(5.9,-1.5)--(10.6,-1.5); \draw[ext] (3.4,-2.1)--(3.4,.8); \draw[ext] (5.8,-2.1)--(5.8,.8); \draw[<-] (4.2,-1.12)--(4.5,-1.45) node[right,inner sep=1pt] {undefined};
+%%% stages
+\foreach \x/\n/\c in {0/elaborate/568,4.4/syn_generic/526,8.8/syn_map/450,13.2/syn_opt/448} {\draw (\x,0) rectangle (\x+3.5,2.3); \node[above] at (\x+1.75,2.3) {\s{\n}}; \node[below] at (\x+1.75,0) {\c\ instances};}
+\foreach \x in {3.5,7.9,12.3} \draw[->] (\x+.1,1.15)--(\x+.8,1.15);
+\node[blk,minimum width=7mm,minimum height=5mm] (e) at (.7,1.65) {$=$}; \node[blk,minimum width=7mm,minimum height=5mm] (f) at (.7,.65) {$+1$}; \draw (1.7,1.8)--(1.7,.5)--(2.05,.75)--(2.05,1.55)--cycle; \draw (e.east)--++(.3,0)|-(1.7,1.4); \draw (f.east)--++(.3,0)|-(1.7,.9); \draw[fill=white] (2.6,.8) rectangle (3.1,1.5); \node at (2.85,1.15) {FF}; \draw (2.05,1.15)--(2.6,1.15);
+\begin{scope}[transform shape=false]
+\node[and port] (a1) at (5.5,1.65) {}; \node[or port] (o1) at (5.5,.65) {}; \node[and port] (a2) at (6.8,1.15) {}; \draw (a1.out)|-(a2.in 1); \draw (o1.out)|-(a2.in 2); \draw[fill=white] (7.2,.8) rectangle (7.7,1.5); \node at (7.45,1.15) {FF}; \draw (a2.out)--(7.2,1.15);
+\node[nand port] (a1) at (9.9,1.65) {}; \node[nor port] (o1) at (9.9,.65) {}; \node[or port] (a2) at (11.2,1.15) {}; \draw (a1.out)|-(a2.in 1); \draw (o1.out)|-(a2.in 2); \draw[fill=white] (11.6,.8) rectangle (12.1,1.5); \node[sm] at (11.85,1.15) {\s{dfr}}; \draw (a2.out)--(11.6,1.15); \node[sm] at (9.55,2.08) {\s{nand2_1}}; \node[sm] at (9.55,.2) {\s{nor2_1}};
+\node[nand port] (a1) at (14.3,1.65) {}; \node[nor port] (o1) at (14.3,.65) {}; \node[or port] (a2) at (15.6,1.15) {}; \draw (a1.out)|-(a2.in 1); \draw (o1.out)|-(a2.in 2); \draw[fill=white] (16,.8) rectangle (16.5,1.5); \node[sm] at (16.25,1.15) {\s{dfr}}; \draw (a2.out)--(16,1.15); \node[sm] at (13.95,2.08) {\s{nand2_1}}; \node[sm] at (13.95,.2) {\s{nor2_2}};
+\end{scope}
+%%% path_timeline
+\node[left] at (0,1.2) {\s{clk}}; \draw[wide] (0,1.4)--(6.5,1.4)--(6.5,1)--(13,1)--(13,1.4);
+\draw[fill=black!15] (6.5,0) rectangle (7.54,.5); \draw (7.54,0) rectangle (12.64,.5); \draw[hat] (12.64,0) rectangle (13,.5); \node at (10.1,.25) {slack 7856}; \node[left] at (0,.25) {(a)};
+\draw[ext] (0,1)--(0,-.25); \draw[ext] (6.5,1)--(6.5,0); \draw[ext] (13,1)--(13,-.25); \node[below] at (0,-.2) {0}; \node[left] at (6.45,.25) {RAM starts at 10\,000}; \node[below] at (13,-.2) {20\,000}; \node[right,align=left] at (13.05,.3) {setup 298,\\uncertainty 250};
+\draw[ext] (6.5,0)--(.6,-1.4); \draw[ext] (7.54,0)--(12.4,-1.4);
+\foreach \x/\w/\t/\n/\f in {0/344/344/RAM/black!15,344/453/453/or2_0/white,797/435/435/a22o_1/white,1232/227/227/mux2i_1/white,1459/137/137/nor2_1/white} {\draw[fill=\f] ({.6+\x*.007394},-2) rectangle ({.6+(\x+\w)*.007394},-1.4); \node at ({.6+(\x+\w/2)*.007394},-1.7) {\t}; \node[below] at ({.6+(\x+\w/2)*.007394},-2) {\s{\n}};}
+\node[left] at (0,-1.7) {(b)}; \draw[dim] (.6,-2.75)--node[below] {1596} (12.4,-2.75);
+%%% interpolate
+\draw[->] (0,0)--(8.6,0) node[right] {load (pF)}; \draw[->] (0,0)--(0,3.6) node[above] {input transition (ns)};
+\foreach \x/\t in {1.5/0.00133,5.955/0.0031,7/0.00353} {\draw (\x,.06)--(\x,-.06); } \node[below] at (1.5,-.06) {0.00133}; \node[below] at (5.6,-.06) {0.0031}; \node[below] at (7.3,-.06) {0.00353};
+\foreach \y/\t in {.8/0.2236,1.2/0.243,2.9/0.6300} \draw (.06,\y)--(-.06,\y) node[left] {\t};
+\draw[line width=.35pt] (1.5,.8) rectangle (7,2.9); \draw[ext] (5.11,0) -- (5.11,0); \draw[ext] (5.955,0)--(5.955,2.9); \draw[ext] (0,1.2)--(5.955,1.2);
+\foreach \x/\y/\t/\a in {1.5/.8/0.1119/north west,7/.8/0.1373/north west,1.5/2.9/0.1944/south,7/2.9/0.2435/south} {\fill (\x,\y) circle (1.8pt); \node[anchor=\a,inner sep=4pt] at (\x,\y+0) {\t};}
+\foreach \y/\t/\a in {.8/0.1325/north east,2.9/0.2342/south} {\draw[fill=white] (5.955,\y) circle (1.8pt); \node[anchor=\a,inner sep=4pt] at (5.955,\y) {\t};}
+\draw[fill=black] (5.875,1.12) rectangle (6.035,1.28); \draw[<-] (6.12,1.24)--(7.4,1.7) node[right] {\textbf{0.1374} ns};
+%%% area_speed
+\begin{axis}[ybar,width=10cm,height=5cm,bar width=9mm,ymin=0,ymax=9500,ylabel={Cell area (\textmu m$^2$)},xlabel={Clock period (ns)},symbolic x coords={20,6,4,3,2.5},xtick={20,6,4,3,2.5},enlarge x limits=.14,tick label style={font=\footnotesize},label style={font=\footnotesize},ymajorgrids,grid style={line width=.2pt,black!30},scaled y ticks=false,yticklabel style={/pgf/number format/.cd,fixed,1000 sep={\,}},tick align=inside]
+\addplot[draw=black,fill=black!12,bar shift=0pt] coordinates {(20,6028) (6,6052) (4,5837) (3,6352)}; \addplot[draw=black,pattern=north east lines,bar shift=0pt] coordinates {(2.5,8092)};
+\foreach \x/\y/\t in {20/6028/+7.856,6/6052/+0.490,4/5837/+0.002,3/6352/+0.003,2.5/8092/$-$0.244} {\edef\z{\noexpand\node[above,sm] at (axis cs:\x,\y) {\t\,ns};}\z}
+\end{axis}
+%%% pipeline
+\dff{a}{0}{1.9}{}\dff{b}{9}{1.9}{}\node[blk,minimum width=50mm] (l) at (5,2.8) {logic}; \draw[->] (a-q)--(l); \draw[->] (l)--(b-d); \draw[dim] (1,1.95)--node[below] {one period} (9,1.95); \node[left] at (-.3,2.5) {(a)};
+\dff{c}{0}{-.6}{}\dff{d}{4.5}{-.6}{}\dff{e}{9}{-.6}{}\node[blk,minimum width=18mm] (m) at (2.75,.3) {first half}; \node[blk,minimum width=18mm] (n) at (7.25,.3) {second half}; \draw[->] (c-q)--(m); \draw[->] (m)--(d-d); \draw[->] (d-q)--(n); \draw[->] (n)--(e-d); \draw[dim] (1,-.5)--node[below] {one period} (4.5,-.5); \draw[dim] (5.5,-.5)--node[below] {one period} (9,-.5); \node[left] at (-.3,0) {(b)};
+%%% mistakes
+\draw (0,2.2)--(0,-.2)--(.55,.25)--(.55,1.75)--cycle; \foreach \y/\t in {1.75/a,1.25/b,.75/c} \draw (-.5,\y) node[left] {\s{\t}}--(0,\y); \draw[ext] (-.5,.25) node[left] {?}--(0,.25); \draw (.28,.03)--(.28,-.5) node[below] {\s{sel}}; \draw[fill=black!12] (1.3,.5) rectangle (2.4,1.5); \node at (1.85,1) {latch}; \draw[->] (.55,1)--(1.3,1); \draw (2.4,1)--(2.9,1) node[right] {\s{y}}; \node[sub] at (1.2,-1.2) {(a)};
+\draw (5.6,1.2)--(5.6,1.9)--(6.2,1.55)--cycle; \draw (5.6,.1)--(5.6,.8)--(6.2,.45)--cycle; \draw (5.1,1.55) node[left] {\s{a} $=1$}--(5.6,1.55); \draw (5.1,.45) node[left] {\s{b} $=0$}--(5.6,.45); \draw[wide] (6.2,1.55)--(7,1.55)--(7,.45)--(6.2,.45); \draw[wide] (7,1)--(7.6,1) node[right] {\s{z}}; \draw[->] (7.25,1.5)--(7.25,1.15); \fill (7,1) circle (1.4pt); \node[right] at (7.25,1.55) {conflict}; \node[sub] at (6.3,-1.2) {(b)};
+\node[and port,scale=1.3] (g) at (12.2,1) {}; \draw (g.in 1)--++(-.3,0) coordinate (u); \draw[fill=white] (u) circle (1.6pt); \node[left] at ($(u)+(-.05,0)$) {\s{unused}}; \draw (g.in 2)--++(-.3,0) node[left] {\s{a}}; \draw (g.out)--++(.3,0) node[right] {\s{w}}; \node[sub] at (11.6,-1.2) {(c)};

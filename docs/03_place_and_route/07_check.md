@@ -69,6 +69,8 @@ So you always need both: DRC finds what touches and shouldn't, and connectivity 
 
 ![An open and a short, and which check finds them](images/open_short.svg)
 
+*Fig. 1. (a) Open: a part of a wire is missing. No distance rule is broken, so DRC finds nothing, but the connectivity check does. (b) Short: an extra shape joins two nets. DRC finds it.*
+
 Leave Innovus without saving:
 
 ```tcl

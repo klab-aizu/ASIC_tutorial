@@ -78,6 +78,8 @@ So also ask the opposite question: would the test notice a mistake? This script 
 
 ![Break the design, run the test, and expect it to fail](images/mutation.svg)
 
+*Fig. 1. A good test passes with the correct design and fails with a bug. If it passes with a bug, the test has a hole.*
+
 ```bash
 scripts/sim/run_mutation.sh
 ```

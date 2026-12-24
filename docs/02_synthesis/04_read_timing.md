@@ -36,6 +36,8 @@ The launch is at 10000 and not at 0, because the RAM puts its data out after the
 
 ![The path inside the clock cycle, and the delay of each cell](images/path_timeline.svg)
 
+*Fig. 1. (a) The slowest path inside the clock cycle. (b) The delay of each cell on the path. All times are in picoseconds.*
+
 ## The path
 
 ```
@@ -91,6 +93,8 @@ Then go down between the rows to 0.243. That is (0.243 - 0.2236) / (0.6300 - 0.2
 - 0.1325 + 0.048 x 0.1017 = 0.1374 ns
 
 ![The four table entries and the two steps between them](images/interpolate.svg)
+
+*Fig. 2. Interpolation in the delay table: first along both rows to the load of 0.0031 pF, then between the rows. The distance in the second step is drawn larger than it is.*
 
 Genus says 137 ps. The other gates on the path work the same way. Innovus and PrimeTime read the same tables, but they use the real wires.
 

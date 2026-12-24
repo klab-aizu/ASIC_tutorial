@@ -125,6 +125,8 @@ This step repairs what is left: paths that are too slow, outputs with too much l
 
 ![The circuit after each stage](images/stages.svg)
 
+*Fig. 1. The circuit after each command of Genus, with the number of instances.*
+
 ## 7. Save the result
 
 ```tcl

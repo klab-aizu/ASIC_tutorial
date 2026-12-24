@@ -75,6 +75,8 @@ Do this in every new terminal. `source` runs the file in your current shell, so 
 
 ![site.sh and env.sh prepare the terminal for the tools](images/environment.svg)
 
+*Fig. 1. `site.sh` holds the settings of your lab, `env.sh` is the same for everybody. Together they set the variables that the scripts use.*
+
 | Variable | Points to |
 |---|---|
 | `TUT_ROOT` | this repository |

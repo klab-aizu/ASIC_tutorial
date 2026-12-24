@@ -6,6 +6,8 @@ Synthesis gave us a list of cells and the wires between them. Place and route de
 
 ![The six steps of place and route](images/steps.svg)
 
+*Fig. 1. The layout after each step: (a) import, where the cells have no place yet, (b) floorplan with the RAM, (c) power grid, (d) placed cells, (e) clock tree, (f) all wires.*
+
 1. import the design (this guide)
 2. [floorplan](02_floorplan.md): the size of the chip and the place of the RAM
 3. [power](03_power.md): metal that brings the supply to every cell
@@ -85,6 +87,8 @@ The directions alternate. A wire that has to turn a corner changes to the next l
 
 ![The metal layers from the side and from above](images/metal_stack.svg)
 
+*Fig. 2. (a) Cross-section of the wiring, not to scale. (b) Preferred directions: `met1`, `met3` and `met5` run horizontally, `met2` and `met4` vertically.*
+
 The pitch is the distance between two neighbouring wires. The low layers are fine and hold many wires. The high layers are thick and wide, so they have a low resistance and are good for power.
 
 ## Rows and sites
@@ -92,6 +96,8 @@ The pitch is the distance between two neighbouring wires. The low layers are fin
 Cells can't go anywhere they like. The core is filled with rows, 2.72 um high, and each row is divided into sites, 0.46 um wide. Every standard cell is one row high and a whole number of sites wide. This is why the supply rails of neighbouring cells meet.
 
 ![Three rows with cells of different widths](images/rows_sites.svg)
+
+*Fig. 3. Part of the core. Every cell is one row high and a whole number of sites wide. Every second row is upside down, so two rows share one supply rail.*
 
 Check it with the NOR gate from the synthesis chapter:
 

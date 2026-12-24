@@ -12,6 +12,8 @@ The router works in two passes. Global routing decides roughly which way each wi
 
 ![Global routing and detailed routing](images/routing_steps.svg)
 
+*Fig. 1. (a) Global routing chooses the tiles for a net. (b) Detailed routing draws the wires on the tracks: horizontal on `met1`, vertical on `met2`, black squares are vias.*
+
 ![Finished layout](images/routed.png)
 
 ![Routed cells below the RAM](images/routed_zoom.png)
@@ -55,6 +57,8 @@ With the vias it is roughly 30 ohm. Innovus extracts a capacitance of 5.7 fF for
 
 ![The wire of ram_dout[6], and the resistor and capacitor that stand for it](images/wire_rc.svg)
 
+*Fig. 2. The wire of `ram_dout[6]`: (a) its parts, (b) the model for the timing analysis.*
+
 So does the wire not matter? It does, through its capacitance. The cell that drives the wire has to charge it, and you know from the [delay table](../02_synthesis/04_read_timing.md) that more load means more delay. In a small block, wires slow down the cells that drive them. Only on wires of a millimetre or more does the resistance become important, and then you add buffers along the way.
 
 ## Antennas
@@ -64,6 +68,8 @@ During manufacturing, a wire is etched while its upper layers don't exist yet. I
 The router avoids this by changing to a higher layer near the gate, or by adding a diode that lets the charge flow off. We allowed it to add diodes. This design didn't need any.
 
 ![How charge reaches a gate, and two ways to prevent it](images/antenna.svg)
+
+*Fig. 3. (a) During the etching of `met2`, charge from the long wire flows through the thin gate oxide. (b) With a bridge on `met3`, which is made later, the long part is not connected to the gate yet. (c) A diode leads the charge into the silicon.*
 
 ## Finish
 

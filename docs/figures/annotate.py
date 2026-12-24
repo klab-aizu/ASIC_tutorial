@@ -3,8 +3,8 @@ Reads docs/figures/raw/<chapter>_<name>.png, writes docs/<chapter folder>/images
 To translate the pictures, change the texts in A and run it again."""
 import glob, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); EDGE = (234, 88, 12); FILL = (255, 251, 220); INK = (31, 41, 55)
-FONTS = [os.environ.get('LABEL_FONT', ''), 'segoeuib.ttf', 'DejaVuSans-Bold.ttf', '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf']
+HERE = os.path.dirname(os.path.abspath(__file__)); EDGE = INK = (0, 0, 0); FILL = (255, 255, 255)
+FONTS = [os.environ.get('LABEL_FONT', ''), 'times.ttf', 'LiberationSerif-Regular.ttf', 'DejaVuSerif.ttf', '/usr/share/fonts/dejavu/DejaVuSerif.ttf']
 
 def font(size):
     for f in FONTS:
@@ -16,10 +16,10 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 A = {
- '00_inverters': [('n', 250, 45, 'VPWR', (215, 92)), ('n', 250, 488, 'VGND', (215, 432)), ('n', 250, 200, 'PMOS', (150, 200)), ('n', 250, 340, 'NMOS', (150, 345)), ('n', 860, 45, 'gates (red)', (610, 150), (690, 150))],
+ '00_inverters': [('n', 250, 45, 'VPWR', (215, 92)), ('n', 250, 488, 'VGND', (215, 432)), ('n', 250, 200, 'PMOS', (150, 200)), ('n', 250, 340, 'NMOS', (150, 345)), ('n', 860, 45, 'gates', (610, 150), (690, 150))],
  '01_breakpoint': [('n', 740, 429, 'the simulation stops at this line', (545, 429))],
  '01_bug_byte': [('b', 268, 98, 912, 153), ('n', 560, 330, 'compare these signals with the correct run', (560, 158))],
- '01_coverage': [('n', 480, 180, 'red: never taken', (402, 236)), ('n', 110, 300, 'black: taken', (220, 250))],
+ '01_coverage': [('n', 480, 180, 'never taken', (402, 236)), ('n', 110, 300, 'taken', (220, 250))],
  '01_first_byte': [('h', 271, 325, 300, 'start'), ('h', 325, 752, 340, '8 data bits, lowest bit first'), ('h', 752, 806, 300, 'stop'), ('v', 271, 80, 345), ('v', 325, 80, 345), ('v', 752, 80, 345), ('v', 806, 80, 345), ('n', 690, 235, 'the byte is ready', (780, 132))],
  '01_memory': [('n', 330, 110, 'the word we wrote', (120, 38)), ('n', 600, 300, 'x: never written', (600, 215))],
  '01_modelsim_loaded': [('n', 170, 480, '1. modules', (100, 300)), ('n', 475, 380, '2. signals of the\nselected module', (420, 260)), ('n', 475, 660, '3. processes', (420, 560)), ('n', 1110, 480, '4. waveforms'), ('n', 1110, 858, '5. Transcript: commands and messages')],
@@ -38,8 +38,8 @@ A = {
  '03_floorplan': [('n', 250, 803, 'chip edge', (250, 773)), ('n', 180, 580, 'pins', (76, 480)), ('n', 414, 590, 'data pins of the RAM', (414, 664)), ('n', 640, 270, 'halo', (748, 300)), ('n', 600, 715, 'cell rows'), ('n', 430, 380, 'RAM')],
  '03_one_net': [('n', 590, 330, 'RAM pin', (438, 350)), ('n', 590, 420, 'met4', (436, 430)), ('n', 590, 490, 'met3', (432, 486)), ('n', 590, 590, 'met2, down to the gate', (426, 570))],
  '03_placed': [('n', 700, 400, 'RAM pins', (560, 471)), ('n', 640, 640, 'cells', (470, 545)), ('n', 250, 640, 'too many wires here', (434, 497))],
- '03_placed_ctrl': [('n', 760, 640, 'white: the controller', (560, 540)), ('n', 200, 700, 'other cells', (255, 590)), ('n', 150, 130, 'pins of the chip', (46, 216))],
- '03_placed_tx': [('n', 640, 700, 'white: the transmitter', (440, 606))],
+ '03_placed_ctrl': [('n', 760, 640, 'the controller', (560, 540)), ('n', 200, 700, 'other cells', (255, 590)), ('n', 150, 130, 'pins of the chip', (46, 216))],
+ '03_placed_tx': [('n', 640, 700, 'the transmitter', (440, 606))],
  '03_power': [('n', 600, 250, 'ring', (690, 174)), ('n', 480, 330, 'met5 stripe', (330, 398)), ('n', 260, 640, 'met1 rail', (115, 562)), ('n', 640, 610, 'met4 stripe', (484, 668))],
  '03_routed': [('n', 560, 610, 'most wires are here', (360, 680)), ('n', 210, 560, 'pins', (74, 480))],
  '03_routed_zoom': [('n', 640, 340, 'met4 stripe, VGND', (426, 440)), ('n', 180, 330, 'via to met5', (198, 434)), ('n', 640, 140, 'edge of the RAM', (430, 174))],
@@ -56,7 +56,7 @@ A = {
  '04_setup_violation': [('n', 480, 200, '1. D changes', (603, 94)), ('n', 560, 260, '2. clock edge', (613, 113)), ('n', 740, 210, '3. Q is unknown', (650, 130))],
  '05_endpoints': [('n', 1220, 110, 'how many fail, worst slack, total', (1375, 176)), ('n', 800, 760, 'one line for each endpoint', (325, 690)), ('n', 1080, 800, 'opens the path', (1080, 880))],
  '05_gated_clock': [('n', 330, 240, '1. csb goes low', (483, 74)), ('n', 420, 310, '2. gate changes', (485, 112)), ('n', 620, 250, '3. one clock pulse', (556, 134)), ('n', 730, 310, '4. data comes out', (590, 170))],
- '05_path_inspector': [('n', 600, 250, 'red: too late', (770, 86)), ('n', 640, 640, 'share of each cell', (592, 515)), ('n', 370, 700, 'slack', (200, 750))],
+ '05_path_inspector': [('n', 600, 250, 'too late', (770, 86)), ('n', 640, 640, 'share of each cell', (592, 515)), ('n', 370, 700, 'slack', (200, 750))],
  '05_path_schematic': [('n', 351, 40, 'start', (351, 100)), ('n', 1000, 60, 'the slow buffer', (1000, 135)), ('n', 1431, 60, 'end', (1431, 150)), ('n', 700, 270, 'clock', (700, 221))],
  '06_chip_gds': [('n', 400, 379, 'rxd', (240, 379)), ('n', 400, 645, 'clk', (240, 645)), ('n', 400, 812, 'rst_n', (240, 812)), ('n', 407, 230, 'VSSA', (407, 170)), ('n', 592, 230, 'VCCD', (592, 170)), ('n', 894, 230, 'VSSD', (894, 170)), ('n', 960, 380, 'VDDA', (1110, 380)), ('n', 960, 645, 'txd', (1110, 645)), ('n', 960, 814, 'VSSIO', (1110, 814)), ('n', 404, 960, 'VCCD', (404, 1020)), ('n', 709, 960, 'VSSD', (709, 1020)), ('n', 892, 960, 'VDDIO', (892, 1020))],
  '06_clk_pad': [('n', 330, 690, 'edge of the clock pad', (164, 560)), ('n', 330, 240, 'wires to the pad', (180, 340)), ('n', 560, 480, 'ring of the core', (338, 540))],
@@ -70,27 +70,34 @@ A = {
  '06_straps': [('n', 700, 380, 'strap on met3', (448, 330)), ('n', 700, 130, 'vias to the ring', (430, 168)), ('n', 700, 640, 'pin of the pad', (446, 662))],
 }
 
-def arrow(d, a, b, w):
-    d.line([a, b], fill=(255, 255, 255), width=w + 3); d.line([a, b], fill=EDGE, width=w)
+def colours(im, pts):
+    """(line, edge): white on a dark background, black on a light one"""
+    W, H = im.size; v = sorted(sum(im.getpixel((min(max(int(x), 0), W - 1), min(max(int(y), 0), H - 1)))) for x, y in pts)
+    return (FILL, EDGE) if v[len(v) // 2] < 380 else (EDGE, FILL)
+
+def arrow(im, d, a, b, w):
+    c, e = colours(im, [(a[0] + (b[0] - a[0]) * k / 40., a[1] + (b[1] - a[1]) * k / 40.) for k in range(41)])
+    d.line([a, b], fill=e, width=w + 2); d.line([a, b], fill=c, width=w)
     t = math.atan2(b[1] - a[1], b[0] - a[0]); n = 5 * w
-    d.polygon([b] + [(b[0] - n * math.cos(t + s), b[1] - n * math.sin(t + s)) for s in (.42, -.42)], fill=EDGE, outline=(255, 255, 255))
+    d.polygon([b] + [(b[0] - n * math.cos(t + s), b[1] - n * math.sin(t + s)) for s in (.42, -.42)], fill=c, outline=e)
 
 def label(d, x, y, text, f, W, H):
     x1, y1, x2, y2 = d.multiline_textbbox((0, 0), text, font=f, align='center'); w, h = x2 - x1, y2 - y1; p = f.size * .4
     x = min(max(x, w / 2 + p + 3), W - w / 2 - p - 3); y = min(max(y, h / 2 + p + 3), H - h / 2 - p - 3)
-    d.rounded_rectangle((x - w / 2 - p, y - h / 2 - p, x + w / 2 + p, y + h / 2 + p), radius=5, fill=FILL, outline=EDGE, width=2)
+    d.rectangle([int(v) for v in (x - w / 2 - p, y - h / 2 - p, x + w / 2 + p, y + h / 2 + p)], fill=FILL, outline=EDGE, width=2)
     d.multiline_text((x - w / 2 - x1, y - h / 2 - y1), text, font=f, fill=INK, align='center')
 
 def draw(name, items, out):
-    im = Image.open(os.path.join(HERE, 'raw', name + '.png')).convert('RGB'); W, H = im.size; d = ImageDraw.Draw(im); f = font(max(15, int(W * .0165))); w = max(2, W // 500)
+    im = Image.open(os.path.join(HERE, 'raw', name + '.png')).convert('RGB'); W, H = im.size; d = ImageDraw.Draw(im); f = font(max(15, int(W * .0185))); w = max(2, W // 500)
     for i in items:
         if i[0] == 'v':
-            for y in range(i[2], i[3], 10): d.line([(i[1], y), (i[1], min(y + 5, i[3]))], fill=EDGE, width=2)
-        if i[0] == 'b': d.rectangle(i[1:5], outline=EDGE, width=w + 1)
+            c, e = colours(im, [(i[1] + 4, y) for y in range(i[2], i[3], 8)])
+            for y in range(i[2], i[3], 10): d.line([(i[1], y), (i[1], min(y + 6, i[3]))], fill=c, width=2)
+        if i[0] == 'b': d.rectangle((i[1] - 2, i[2] - 2, i[3] + 2, i[4] + 2), outline=FILL, width=w + 5); d.rectangle(i[1:5], outline=EDGE, width=w + 1)
         if i[0] == 'h':
-            m = (i[1] + i[2]) / 2.; arrow(d, (m, i[3]), (i[1], i[3]), w); arrow(d, (m, i[3]), (i[2], i[3]), w)
+            m = (i[1] + i[2]) / 2.; arrow(im, d, (m, i[3]), (i[1], i[3]), w); arrow(im, d, (m, i[3]), (i[2], i[3]), w)
         if i[0] == 'n':
-            for t in i[4:]: arrow(d, (i[1], i[2]), t, w)
+            for t in i[4:]: arrow(im, d, (i[1], i[2]), t, w)
     for i in items:
         if i[0] == 'n': label(d, i[1], i[2], i[3], f, W, H)
         if i[0] == 'h': label(d, (i[1] + i[2]) / 2., i[3] + f.size * 1.5, i[4], f, W, H)

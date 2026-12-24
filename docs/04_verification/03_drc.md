@@ -18,6 +18,8 @@ The factory prints the shapes with light and etches them. The result is never ex
 
 ![The five rules as drawings](images/drc_rules.svg)
 
+*Fig. 1. Five design rules, with lengths in micrometres: (a) width, (b) distance, (c) enclosure of a via, (d) area, (e) distance of N-wells.*
+
 A layout that breaks a rule isn't certain to fail. But the factory promises nothing for it, and usually won't accept it.
 
 The full list is in the [SKY130 documentation](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html). Rules have names such as `met2.1`, and the tools print these names.

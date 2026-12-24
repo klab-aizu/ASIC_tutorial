@@ -38,6 +38,8 @@ These are our results:
 
 ![The normal layout and four of the experiments, with slack and wire length](images/experiments.svg)
 
+*Fig. 1. Floorplans of the experiments with their setup slack and the total length of the wires. The black squares are the data pins of the RAM, and the hatched areas are the cells.*
+
 The drawing has only the experiments with another floorplan.
 
 ## A RAM that looks the wrong way
