@@ -5,6 +5,7 @@ All pictures in the guides come from the scripts in this folder.
 | File | What it makes |
 |---|---|
 | `make.py` | all diagrams, as SVG. The drawings are TikZ code in `tikz/`, one file for each folder in `docs/`, and `tikz/style.tex` has the common style. |
+| `digit_layers.py` | the digit in all layers of the network (session 24), from the model. Needs Pillow. |
 | `annotate.py` | the labels on the screenshots. The screenshots without labels are in `raw/`. |
 
 The diagrams are black and white, so they can be printed. `make.py` needs TeX Live (pdflatex with TikZ, circuitikz, pgfplots and newtx) and `pdftocairo`.

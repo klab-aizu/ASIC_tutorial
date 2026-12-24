@@ -46,7 +46,7 @@ SYN=yosys scripts/synth.sh labs/02_combinational/alu.sv
 
 ## What is missing
 
-Sessions 17 to 19 measure power and look at paths with PrimeTime, and there is no free replacement for it in this course. The scripts `power.sh` and `timing.sh` need Genus, ModelSim and PrimeTime. Everything else in these sessions works, and the guides print our numbers, so you can follow the comparisons.
+Sessions 17 to 19 and 27 measure power or look at paths with PrimeTime, and there is no free replacement for it in this course. The scripts `power.sh` and `timing.sh` need Genus, ModelSim and PrimeTime. Everything else in these sessions works, and the guides print our numbers, so you can follow the comparisons.
 
 ## What is different
 

@@ -13,8 +13,8 @@ for guide in sorted(glob.glob('docs/*/*.md')):
         old = io.open(path, encoding='utf8').read() if os.path.exists(path) else ''; first = False
         limit = re.search(r'// budget:.*? ([\d.]+) um2, .* limit ([\d.]+) ns', old)
         if limit: budget.setdefault(limit.group(2), []).append(path); code = limit.group(0) + '\n' + code
-        needs = re.search(r'^// needs:.*', old, flags=re.M)
-        if needs and needs.group(0) not in code: code = needs.group(0) + '\n' + code
+        for needs in re.findall(r'^// needs:.*', old, flags=re.M):
+            if needs not in code: code = needs + '\n' + code
         with io.open(W + '/' + path, 'w', encoding='utf8', newline='\n') as f: f.write(code)
         script = 'grade_tb.sh' if os.path.basename(path).startswith('tb_') else 'sim.sh'      # a testbench has to find all bugs
         for when, cwd, e in (('before', ROOT, dict(env, TUT_ROOT=ROOT.replace('\\', '/'))), ('after', W, env)):

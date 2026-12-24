@@ -15,3 +15,5 @@ fv/
 *.cmd[0-9]*
 *.log[0-9]*
 *.out
+__pycache__/
+my.txt

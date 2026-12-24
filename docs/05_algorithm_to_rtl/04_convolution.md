@@ -339,4 +339,4 @@ We got 4219 square microns and 4.93 ns. If you like, connect it to `window3` and
 
 </details>
 
-Next comes part F: a small neural network that reads handwritten digits.
+Next: [session 24, a network that reads digits](../06_accelerator/01_network.md)

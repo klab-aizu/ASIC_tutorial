@@ -56,9 +56,15 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 22. [Matrix multiplication](docs/05_algorithm_to_rtl/03_matrix.md): one multiplier, four, and a systolic array
 23. [Image convolution](docs/05_algorithm_to_rtl/04_convolution.md): process a picture while it streams through
 
+**Part F: the accelerator**
+
+24. [A network that reads digits](docs/06_accelerator/01_network.md): what a neural network calculates, and how many bits it needs
+25. [The architecture](docs/06_accelerator/02_architecture.md): from a time limit to a plan with blocks
+26. [The complete chip](docs/06_accelerator/03_chip.md): connect the blocks, read your own digits, find four bugs
+27. [Make it better](docs/06_accelerator/04_better.md): balance, bursts, smaller numbers, and energy
+
 **In preparation**
 
-- Part F, the accelerator: a small neural network that reads handwritten digits
 - Part G, hand-off: constraints, full synthesis, gate-level simulation
 
 After part G you can take the result to the [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) and turn it into a layout.
