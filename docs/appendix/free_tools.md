@@ -7,7 +7,7 @@ All labs also work without a commercial licence. Icarus Verilog simulates, GTKWa
 If you have [conda](https://docs.conda.io), this needs no admin rights. It also works on old systems such as CentOS 7:
 
 ```bash
-conda create -y -p ~/WORKSPACE/free_tools -c litex-hub -c conda-forge --override-channels yosys iverilog
+conda create -y -p ~/WORKSPACE/free_tools -c litex-hub -c conda-forge --override-channels yosys iverilog gtkwave
 ```
 
 Add this line to `scripts/setup/site.sh`:

@@ -47,9 +47,12 @@ The number before the `'` says how many bits. The letter says how it's written: 
 | `~a` | NOT, turns every bit around | `11110011` |
 | `a + b` | plus | 22 |
 | `a > b`, `a == b` | compare, the result is one bit | 1, 0 |
+| `!x`, `x && y`, `x \|\| y` | not, and, or for conditions, the result is one bit | |
 | `{a, b}` | put the bits side by side | |
 
-You find all this in `labs/00_basics/tb_bits.sv`. It's a testbench without a design, only a place to try things. Open the file next to this text and run it:
+`&` and `&&` are easy to mix up. `a & b` works on each pair of bits and gives eight bits here. `x && y` asks a question about two whole signals: are both of them not 0? Use it between conditions, as in `if (a > 5 && b > 5)`. In the same way, `~` inverts every bit, and `!` turns true into false.
+
+You find most of this in `labs/00_basics/tb_bits.sv`. It's a testbench without a design, only a place to try things. Open the file next to this text and run it:
 
 ```bash
 scripts/sim.sh labs/00_basics/tb_bits.sv

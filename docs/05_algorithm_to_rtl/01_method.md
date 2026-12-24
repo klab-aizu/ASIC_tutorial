@@ -137,6 +137,8 @@ stats_slow: 100 blocks in 1615 cycles
 RESULT: PASS
 ```
 
+(The cycles are for the first 100 blocks, which come at full speed. Later there are random pauses.)
+
 The results have to be equal in each bit. "Nearly the same" isn't good enough, because then you'd have to decide for each difference if it's a rounding or a bug. This is why the model should round in exactly the same way as the hardware.
 
 If you want to see the file, print its first three lines:

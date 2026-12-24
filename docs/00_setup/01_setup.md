@@ -90,6 +90,7 @@ Hints and solutions are folded away under each exercise. Open the solution when 
 |---|---|
 | `Run: source scripts/setup/env.sh` | a new terminal, load the settings again |
 | `There is no testbench ...` | the design is not made for simulation alone. Look for a `tb_` file in the folder. |
+| `zstd not found` | `get_pdk.sh` needs this program to unpack the cells. Install it with `conda install zstd` or your package manager. |
 | `Synthesis failed` | read the first line with `Error` in `work/synth/run_0.log` |
 | a message about a licence | all licences are in use, or `site.sh` points to the wrong server |
 | `Another synthesis is still running` | wait for it, or look for a forgotten Genus window |

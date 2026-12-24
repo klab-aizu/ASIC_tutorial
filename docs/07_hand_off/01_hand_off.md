@@ -486,7 +486,7 @@ When the chips come back from the factory, some of them are broken. A test on a 
 
 *Fig. 6. `self_test` sits next to the digit reader, sends pixels to it, and looks at the results.*
 
-**What to build:** after `start`, the block sends four "pictures" with 196 pixels each. The pixels are made by a shift register with feedback, like `lfsr8` in session 7. They look like noise, but they are the same each time, so a healthy chip always gives the same four results. The parameter `EXPECT` holds these results. For our chip they are 5, 5, 2 and 2, which makes `16'h5522`.
+**What to build:** after `start`, the block sends four "pictures" with 196 pixels each. The pixels are made by a shift register with feedback: it's the shift register of session 7, but its new bit is calculated from some of the old ones. This is called an LFSR. The numbers look like noise, but they are the same each time, so a healthy chip always gives the same four results. The parameter `EXPECT` holds these results. For our chip they are 5, 5, 2 and 2, which makes `16'h5522`.
 
 | Pixel | 0 | 1 | 2 | 3 | 4 | 5 | ... |
 |---|---|---|---|---|---|---|---|
@@ -654,7 +654,7 @@ For the next design, take these questions with you:
 
 Some ideas:
 
-- **Make the layout.** Our [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) takes a netlist and an SDC file through place and route. Do it once with its own example. Then try it with your `reader.v` and `reader.sdc` from `work/hand_off/cold`. The digit reader has no RAM, so you can leave out the steps for it, but you'll have to choose the size of the chip and the places of the pins yourself.
+- **Make the layout.** The [backend course](https://github.com/klab-aizu/ASIC_tutorial/tree/backend-in-depth) starts where this one ends. It teaches floorplan, clock tree, routing, DRC and LVS from the beginning, and its final project is the layout of this digit reader, from the same `reader.v` and `reader.sdc` that you have in `work/hand_off/cold`.
 - **Take another algorithm** and go through the seven steps of [session 20](../05_algorithm_to_rtl/01_method.md): a filter from your own field, a checksum, a sorting problem. Begin with something that fits on one page of Python.
 - **Give the accelerator a processor.** Small open RISC-V cores exist. Connect the digit reader to one of them, with a register for each of its signals. Then software can send the pictures.
 - **Read other people's RTL.** You know enough to follow it. Ask of each block what it stores, what limits its speed, and what the author gave up for it.

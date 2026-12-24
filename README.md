@@ -69,7 +69,7 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 
 28. [The hand-off](docs/07_hand_off/01_hand_off.md): constraints, the full synthesis, four corners, and a simulation of the finished gates
 
-After the last session you can take the result to the [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) and turn it into a layout.
+After the last session you can go on with the [backend course](https://github.com/klab-aizu/ASIC_tutorial/tree/backend-in-depth). There you turn the digit reader into a layout.
 
 ## Quick start
 

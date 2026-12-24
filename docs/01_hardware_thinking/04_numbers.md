@@ -48,7 +48,7 @@ scripts/sim.sh labs/04_numbers/average.sv
 
 *Fig. 1. 200 + 100 needs nine bits. With eight, 44 is left, and half of that is 22.*
 
-SystemVerilog calculates an expression with the width of the widest signal in it, including the one on the left of the `=`. In the first line everything has eight bits, so the addition has eight bits too, and the carry is gone before the shift. The second line works by luck: a plain `2` counts as a 32-bit number, which makes the whole expression 32 bits wide.
+SystemVerilog calculates an expression with the width of the widest signal in it, including the one on the left of the `=`. In the first line everything has eight bits, so the addition has eight bits too, and the carry is gone before the shift. The second line works by luck: a plain `2` counts as a 32-bit number, which makes the whole expression 32 bits wide. (The `1` in the first line has 32 bits too, but it doesn't help. The number behind a shift only says how far to shift, and it doesn't count for the width.)
 
 Don't rely on luck. Give the sum a signal of its own with the right width, as in `y3`, or widen one input with a cast, as in `y4`.
 

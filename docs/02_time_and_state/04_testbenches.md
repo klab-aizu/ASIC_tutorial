@@ -32,7 +32,7 @@ function int model(input int x);
 endfunction
 ```
 
-The model says what the right answer is. It uses `int` for everything, so it can't overflow, and it divides where the design drops two bits. It should be so simple that you can see that it's right. If model and design contain the same clever trick, they also contain the same mistake.
+A `function` works like one in C: you call it with a value and get a value back, and no simulated time passes. The model says what the right answer is. It uses `int` for everything, so it can't overflow, and it divides where the design drops two bits. It should be so simple that you can see that it's right. If model and design contain the same clever trick, they also contain the same mistake.
 
 ## When to look
 
@@ -54,6 +54,8 @@ task send(input logic [7:0] x);
   in_valid = 0;  in = $urandom;            // rubbish that must be ignored
 endtask
 ```
+
+A `task` is like a function, but it may wait. `@(negedge clk)` waits until the next falling edge. So each call of `send` takes one clock cycle.
 
 Three details here are worth copying:
 
@@ -241,7 +243,7 @@ Does your test go all the way from 200 down to 0 and back up, one car at a time?
 <details>
 <summary>Solution</summary>
 
-The model is the specification, line by line, and the checks run in every cycle:
+The model is the specification, line by line, and the checks run in every cycle. (`updown dut (.*);` connects every pin to the signal with the same name.)
 
 ```systemverilog
 // labs/09_testbenches/ex/tb_updown.sv

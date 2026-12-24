@@ -129,7 +129,14 @@ git add labs/00_basics/ex/stairs.sv
 git commit -m "Basics 5: stairs"
 ```
 
-This keeps the file in your own branch `my-work`, only on your computer. If you break something later and want the last saved version back:
+If Git answers `Please tell me who you are`, it wants a name for your commits. Give it one, once per computer, and repeat the commit:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+The commit keeps the file in your own branch `my-work`, only on your computer. If you break something later and want the last saved version back:
 
 ```bash
 git checkout labs/00_basics/ex/stairs.sv

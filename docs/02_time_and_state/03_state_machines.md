@@ -216,7 +216,7 @@ For the code, take `traffic.sv` as a model. You don't need the timer.
 
 ![State diagram for 1011](images/find_states.svg)
 
-*Fig. 5. A wrong bit doesn't always send you back to the start.*
+*Fig. 4. A wrong bit doesn't always send you back to the start.*
 
 ```systemverilog
 // labs/08_state_machines/ex/find_1011.sv
@@ -255,7 +255,7 @@ For a small machine you can put the next state directly into the `always_ff`, as
 
 ![A frame on the serial line](images/uart_frame.svg)
 
-*Fig. 4. The line is 1 at rest. A start bit of 0, eight data bits with the lowest first, then a stop bit of 1.*
+*Fig. 5. The line is 1 at rest. A start bit of 0, eight data bits with the lowest first, then a stop bit of 1.*
 
 The rules:
 
@@ -276,7 +276,7 @@ This is the first design with everything in it: a state, two counters and a shif
 scripts/sim.sh labs/08_state_machines/ex/uart_tx.sv
 ```
 
-If it fails, look at the waves. Add `gui` to the command, click on the tab `Wave`, press `f`, and zoom in on the first frame. Compare it with Fig. 4.
+If it fails, look at the waves. Add `gui` to the command, click on the tab `Wave`, press `f`, and zoom in on the first frame. Compare it with Fig. 5.
 
 **Done when** the last line is `RESULT: PASS`. The test sends 50 bytes.
 
@@ -305,7 +305,7 @@ In an `always_ff`, after the reset:
 <details>
 <summary>Solution</summary>
 
-One bit called `busy` is enough as a state. The rest is counting:
+One bit called `busy` is enough as a state. The rest is counting. (`'1` is a short way to write "all bits are 1", whatever the width.)
 
 ```systemverilog
 // labs/08_state_machines/ex/uart_tx.sv
