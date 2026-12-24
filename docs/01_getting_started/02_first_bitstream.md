@@ -209,6 +209,26 @@ The bitstream has the same size for every design on this chip, for one LED or fo
 
 You take both files to the board in session 3.
 
+## Prepare an LED
+
+The KV260 has a few LEDs, but none of them is connected to the FPGA part. DS35 and DS36 belong to the processors, and DS34 only shows that a design has been loaded. So you need an LED of your own for the Pmod. This is a small job to do by yourself before session 3.
+
+You can take a finished Pmod module with LEDs and plug it into J2. Or you connect one LED with a resistor and three wires:
+
+![An LED with a resistor between pin 1 and pin 5 of the Pmod](images/led.svg)
+
+*Fig. 6. From pin 1 through the resistor and the LED to ground, which is pin 5.*
+
+1. Find pin 1 of J2. Pmod connectors have a mark for it on the board. If you look into the connector, the standard puts pin 1 at the top right, and pins 5 and 6 on the left.
+2. Check it with a multimeter before you connect anything. Switch the board on and measure between pin 6 and pin 5. You must see 3.3 V. If you don't, you are at the wrong end.
+3. Switch the board off and pull out the power cable.
+4. Connect pin 1 to the resistor, the resistor to the long leg of the LED, and the short leg to pin 5 (ground).
+5. Look at it once more. Pin 6 with its 3.3 V is next to pin 5, and the two must never touch.
+
+> **Why the resistor?** An LED takes as much current as it can get, and that can damage it and the pin of the chip. With 330 ohm and a red LED (about 2 V) it is (3.3 - 2) / 330, which is about 4 mA. That is enough to see the light. Don't use less than 330 ohm.
+
+For the walking light in exercise 3 you need the same thing four times, at the pins 1 to 4. All four can share the ground pin.
+
 ## When something goes wrong
 
 | You see | Reason | What to do |
