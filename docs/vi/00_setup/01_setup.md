@@ -1,4 +1,4 @@
-<!-- en: d351529 -->
+<!-- en: f80bd4f -->
 # Cài đặt và làm quen
 
 Xong bài này, bạn có thể mô phỏng hoặc tổng hợp một thiết kế chỉ bằng một lệnh.
@@ -91,6 +91,7 @@ Gợi ý và lời giải được gập lại bên dưới từng bài tập. B
 |---|---|
 | `Run: source scripts/setup/env.sh` | bạn đang ở terminal mới, hãy nạp lại thiết lập |
 | `There is no testbench ...` | thiết kế này không dùng để mô phỏng riêng, hãy tìm file `tb_` trong cùng thư mục |
+| `zstd not found` | `get_pdk.sh` cần chương trình này để giải nén thư viện cell. Bạn cài bằng `conda install zstd` hoặc bằng trình quản lý gói của máy. |
 | `Synthesis failed` | đọc dòng `Error` đầu tiên trong `work/synth/run_0.log` |
 | một thông báo về license | license đã bị dùng hết, hoặc `site.sh` trỏ sai server |
 | `Another synthesis is still running` | chờ lần chạy kia xong, hoặc xem có cửa sổ Genus nào quên đóng không |

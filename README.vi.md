@@ -1,4 +1,4 @@
-<!-- en: 223d47d -->
+<!-- en: f80bd4f -->
 # Thiết kế RTL: từ cổng đầu tiên đến một accelerator
 
 [English](README.md)
@@ -72,7 +72,7 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 28. [Bàn giao](docs/vi/07_hand_off/01_hand_off.md): constraint, tổng hợp đầy đủ, bốn corner, và mô phỏng các cổng cuối cùng
 
-Sau bài cuối, bạn có thể đem kết quả sang [tutorial SKY130](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) và biến nó thành layout.
+Sau bài cuối, bạn có thể học tiếp [khóa backend](https://github.com/klab-aizu/ASIC_tutorial/tree/backend-in-depth) (tiếng Anh). Ở đó bạn biến mạch đọc chữ số thành layout.
 
 ## Bắt đầu nhanh
 

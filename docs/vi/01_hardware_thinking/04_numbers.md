@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: f80bd4f -->
 # Bài 4: biểu diễn số
 
 Học xong bài này, bạn biết chọn độ rộng cho từng tín hiệu, làm việc được với số âm và số lẻ, và nhận ra những lỗi sinh ra khi chọn sai.
@@ -49,7 +49,7 @@ scripts/sim.sh labs/04_numbers/average.sv
 
 *Hình 1. 200 + 100 cần chín bit. Khi chỉ có tám bit thì còn lại 44, chia đôi thành 22.*
 
-SystemVerilog tính một biểu thức theo độ rộng của tín hiệu rộng nhất trong đó, kể cả tín hiệu bên trái dấu `=`. Ở dòng đầu, mọi thứ đều là tám bit nên phép cộng cũng chỉ có tám bit, và bit nhớ đã mất trước khi dịch. Dòng thứ hai đúng là nhờ may: số `2` viết trơn được tính là số 32 bit, kéo cả biểu thức lên thành 32 bit.
+SystemVerilog tính một biểu thức theo độ rộng của tín hiệu rộng nhất trong đó, kể cả tín hiệu bên trái dấu `=`. Ở dòng đầu, mọi thứ đều là tám bit nên phép cộng cũng chỉ có tám bit, và bit nhớ đã mất trước khi dịch. Dòng thứ hai đúng là nhờ may: số `2` viết trơn được tính là số 32 bit, kéo cả biểu thức lên thành 32 bit. (Số `1` ở dòng đầu cũng có 32 bit nhưng không giúp được gì. Số đứng sau phép dịch chỉ cho biết dịch bao xa, không được tính vào độ rộng.)
 
 Đừng trông chờ vào may mắn. Bạn hãy đặt một tín hiệu riêng cho tổng với độ rộng đúng như ở `y3`, hoặc nới rộng một đầu vào bằng phép ép kiểu như ở `y4`.
 

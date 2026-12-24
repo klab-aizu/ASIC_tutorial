@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: f80bd4f -->
 # Bài 8: máy trạng thái
 
 Học xong bài này, bạn biến được một đoạn mô tả bằng lời thành sơ đồ trạng thái, rồi biến sơ đồ đó thành code.
@@ -217,7 +217,7 @@ Về code, bạn lấy `traffic.sv` làm mẫu. Ở đây không cần bộ đ�
 
 ![Sơ đồ trạng thái cho 1011](../../02_time_and_state/images/find_states.svg)
 
-*Hình 5. Gặp bit sai không phải lúc nào cũng phải quay về đầu.*
+*Hình 4. Gặp bit sai không phải lúc nào cũng phải quay về đầu.*
 
 ```systemverilog
 // labs/08_state_machines/ex/find_1011.sv
@@ -256,7 +256,7 @@ Với máy nhỏ, bạn có thể viết thẳng trạng thái kế tiếp trong
 
 ![Một khung trên đường nối tiếp](../../02_time_and_state/images/uart_frame.svg)
 
-*Hình 4. Khi nghỉ, đường dây bằng 1. Một khung gồm start bit bằng 0, tám bit dữ liệu với bit thấp nhất đi trước, rồi stop bit bằng 1.*
+*Hình 5. Khi nghỉ, đường dây bằng 1. Một khung gồm start bit bằng 0, tám bit dữ liệu với bit thấp nhất đi trước, rồi stop bit bằng 1.*
 
 Các quy tắc:
 
@@ -277,7 +277,7 @@ Các quy tắc:
 scripts/sim.sh labs/08_state_machines/ex/uart_tx.sv
 ```
 
-Nếu chưa đúng, bạn xem dạng sóng: thêm `gui` vào lệnh, bấm tab `Wave`, nhấn `f`, rồi phóng to khung đầu tiên và so với Hình 4.
+Nếu chưa đúng, bạn xem dạng sóng: thêm `gui` vào lệnh, bấm tab `Wave`, nhấn `f`, rồi phóng to khung đầu tiên và so với Hình 5.
 
 **Hoàn thành khi** dòng cuối cùng là `RESULT: PASS`. Testbench gửi 50 byte.
 
@@ -306,7 +306,7 @@ Trong một khối `always_ff`, sau phần reset:
 <details>
 <summary>Lời giải</summary>
 
-Trạng thái chỉ cần một bit là `busy`. Phần còn lại là đếm:
+Trạng thái chỉ cần một bit là `busy`. Phần còn lại là đếm. (`'1` là cách viết ngắn của "mọi bit đều bằng 1", bất kể độ rộng.)
 
 ```systemverilog
 // labs/08_state_machines/ex/uart_tx.sv

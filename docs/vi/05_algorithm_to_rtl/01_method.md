@@ -1,4 +1,4 @@
-<!-- en: 2afa0bf -->
+<!-- en: f80bd4f -->
 # Bài 20: từ thuật toán đến RTL
 
 Học xong bài này, bạn có một phương pháp để biến công thức hoặc chương trình thành mạch, và biết ở mỗi bước phải quyết định những gì.
@@ -137,6 +137,8 @@ stats:      100 blocks in 1702 cycles
 stats_slow: 100 blocks in 1615 cycles
 RESULT: PASS
 ```
+
+(Số chu kỳ ở đây tính cho 100 khối đầu tiên, được gửi hết tốc độ. Sau đó testbench chèn những quãng nghỉ ngẫu nhiên.)
 
 Kết quả phải giống nhau từng bit một. "Gần giống" là chưa đủ, vì khi đó với mỗi chỗ lệch bạn lại phải phân xử xem là do làm tròn hay do lỗi. Đó là lý do mô hình nên làm tròn đúng y như phần cứng.
 

@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: f80bd4f -->
 # Cơ bản 3: ngôn ngữ, từng phần nhỏ
 
 SystemVerilog có rất nhiều thứ, nhưng vài bài đầu chỉ dùng đến khoảng mười. Bài này giới thiệu từng thứ một, mỗi thứ kèm một file nhỏ để bạn chạy thử.
@@ -48,9 +48,12 @@ Số đứng trước dấu `'` là số bit. Chữ cái theo sau cho biết cá
 | `~a` | NOT, đảo ngược mọi bit | `11110011` |
 | `a + b` | cộng | 22 |
 | `a > b`, `a == b` | so sánh, kết quả là một bit | 1, 0 |
+| `!x`, `x && y`, `x \|\| y` | không, và, hoặc cho điều kiện, kết quả là một bit | |
 | `{a, b}` | ghép các bit lại cạnh nhau | |
 
-Tất cả những phép này đều có trong `labs/00_basics/tb_bits.sv`. Đây là một testbench không kèm thiết kế nào, chỉ là chỗ để thử nghiệm. Bạn mở file đó bên cạnh bài đọc rồi chạy:
+`&` và `&&` rất dễ nhầm. `a & b` làm việc trên từng cặp bit, nên ở đây cho kết quả tám bit. `x && y` là một câu hỏi về hai tín hiệu nguyên vẹn: cả hai có khác 0 không? Bạn dùng nó để nối các điều kiện, như trong `if (a > 5 && b > 5)`. Tương tự, `~` đảo từng bit, còn `!` đổi đúng thành sai.
+
+Phần lớn những phép này có trong `labs/00_basics/tb_bits.sv`. Đây là một testbench không kèm thiết kế nào, chỉ là chỗ để thử nghiệm. Bạn mở file đó bên cạnh bài đọc rồi chạy:
 
 ```bash
 scripts/sim.sh labs/00_basics/tb_bits.sv

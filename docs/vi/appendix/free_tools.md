@@ -1,4 +1,4 @@
-<!-- en: 1dd4a9e -->
+<!-- en: f80bd4f -->
 # Dùng công cụ miễn phí: Icarus Verilog và Yosys
 
 Các bài thực hành vẫn làm được khi không có license thương mại. Icarus Verilog dùng để mô phỏng, GTKWave để xem dạng sóng, Yosys để tổng hợp. Khi không tìm thấy ModelSim hoặc Genus, `sim.sh` và `synth.sh` tự chuyển sang các công cụ này, nên lệnh trong bài học vẫn giữ nguyên.
@@ -8,7 +8,7 @@ Các bài thực hành vẫn làm được khi không có license thương mại
 Nếu bạn đã có [conda](https://docs.conda.io) thì không cần quyền admin. Cách này chạy được cả trên những hệ thống cũ như CentOS 7:
 
 ```bash
-conda create -y -p ~/WORKSPACE/free_tools -c litex-hub -c conda-forge --override-channels yosys iverilog
+conda create -y -p ~/WORKSPACE/free_tools -c litex-hub -c conda-forge --override-channels yosys iverilog gtkwave
 ```
 
 Thêm dòng sau vào `scripts/setup/site.sh`:

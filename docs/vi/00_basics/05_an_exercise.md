@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: f80bd4f -->
 # Cơ bản 5: cách làm một bài tập
 
 Trong bài này, ta sẽ cùng làm trọn một bài tập từ đầu đến cuối. Mọi bài tập khác trong khóa học đều theo cùng một kiểu.
@@ -130,7 +130,14 @@ git add labs/00_basics/ex/stairs.sv
 git commit -m "Basics 5: stairs"
 ```
 
-Hai lệnh này lưu file vào branch `my-work` của riêng bạn, chỉ nằm trên máy bạn. Sau này nếu lỡ làm hỏng và muốn quay về bản đã lưu gần nhất, bạn dùng:
+Nếu Git trả lời `Please tell me who you are` thì nó đang cần một cái tên để ghi vào commit. Bạn khai báo một lần cho mỗi máy, rồi commit lại:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+Commit lưu file vào branch `my-work` của riêng bạn, chỉ nằm trên máy bạn. Sau này nếu lỡ làm hỏng và muốn quay về bản đã lưu gần nhất, bạn dùng:
 
 ```bash
 git checkout labs/00_basics/ex/stairs.sv

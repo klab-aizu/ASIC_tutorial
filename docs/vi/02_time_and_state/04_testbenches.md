@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: f80bd4f -->
 # Bài 9: testbench
 
 Học xong bài này, bạn viết được testbench tự tìm ra lỗi, và biết cách đánh giá một testbench có đủ tốt hay không.
@@ -33,7 +33,7 @@ function int model(input int x);
 endfunction
 ```
 
-Mô hình cho biết đáp án đúng là gì. Nó dùng `int` cho mọi thứ nên không thể tràn, và dùng phép chia ở chỗ mà thiết kế bỏ đi hai bit. Mô hình phải đơn giản đến mức nhìn vào là thấy đúng. Nếu mô hình và thiết kế cùng dùng một mẹo khéo léo, chúng cũng sẽ cùng mắc một lỗi.
+`function` hoạt động như hàm trong C: bạn đưa vào một giá trị và nhận về một giá trị, thời gian mô phỏng không trôi. Mô hình cho biết đáp án đúng là gì. Nó dùng `int` cho mọi thứ nên không thể tràn, và dùng phép chia ở chỗ mà thiết kế bỏ đi hai bit. Mô hình phải đơn giản đến mức nhìn vào là thấy đúng. Nếu mô hình và thiết kế cùng dùng một mẹo khéo léo, chúng cũng sẽ cùng mắc một lỗi.
 
 ## Nhìn vào lúc nào
 
@@ -55,6 +55,8 @@ task send(input logic [7:0] x);
   in_valid = 0;  in = $urandom;            // rubbish that must be ignored
 endtask
 ```
+
+`task` giống như hàm, nhưng được phép chờ. `@(negedge clk)` chờ tới cạnh xuống kế tiếp. Vì vậy mỗi lần gọi `send` mất đúng một chu kỳ clock.
 
 Có ba chi tiết ở đây bạn nên bắt chước:
 
@@ -242,7 +244,7 @@ Bài kiểm tra của bạn có đi hết từ 200 xuống 0 rồi quay lên, t�
 <details>
 <summary>Lời giải</summary>
 
-Mô hình chính là bản đặc tả viết lại từng dòng, và chu kỳ nào cũng được kiểm tra:
+Mô hình chính là bản đặc tả viết lại từng dòng, và chu kỳ nào cũng được kiểm tra. (`updown dut (.*);` nối mỗi chân với tín hiệu cùng tên.)
 
 ```systemverilog
 // labs/09_testbenches/ex/tb_updown.sv

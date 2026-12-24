@@ -1,4 +1,4 @@
-<!-- en: 7008d74 -->
+<!-- en: f80bd4f -->
 # Bài 28: bàn giao
 
 Học xong bài này, bạn viết được constraint cho một con chip, chạy được quy trình tổng hợp đầy đủ, kiểm tra các cổng ở bốn corner, và mô phỏng chúng với độ trễ thật. Khi đó, thiết kế đã sẵn sàng cho những người làm layout.
@@ -487,7 +487,7 @@ Khi chip từ nhà máy về, vài con bị hỏng. Kiểm tra bằng máy thì 
 
 *Hình 6. `self_test` nằm cạnh mạch đọc chữ số, gửi điểm ảnh cho nó và xem kết quả.*
 
-**Yêu cầu:** sau `start`, khối này gửi bốn "bức ảnh", mỗi ảnh 196 điểm. Các điểm ảnh được tạo bằng một thanh ghi dịch có hồi tiếp, giống `lfsr8` ở bài 7. Chúng trông như nhiễu, nhưng lần nào cũng y như nhau, nên một con chip lành lặn luôn cho cùng bốn kết quả. Parameter `EXPECT` chứa các kết quả này. Với con chip của ta, chúng là 5, 5, 2 và 2, viết thành `16'h5522`.
+**Yêu cầu:** sau `start`, khối này gửi bốn "bức ảnh", mỗi ảnh 196 điểm. Các điểm ảnh được tạo bằng một thanh ghi dịch có hồi tiếp: vẫn là thanh ghi dịch ở bài 7, nhưng bit mới được tính từ vài bit cũ. Mạch này gọi là LFSR. Các số trông như nhiễu, nhưng lần nào cũng y như nhau, nên một con chip lành lặn luôn cho cùng bốn kết quả. Parameter `EXPECT` chứa các kết quả này. Với con chip của ta, chúng là 5, 5, 2 và 2, viết thành `16'h5522`.
 
 | Điểm ảnh | 0 | 1 | 2 | 3 | 4 | 5 | ... |
 |---|---|---|---|---|---|---|---|
@@ -655,7 +655,7 @@ Với thiết kế tiếp theo, bạn hãy mang theo những câu hỏi này:
 
 Vài gợi ý:
 
-- **Làm layout.** [Tutorial SKY130](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) của chúng tôi đưa một netlist và một file SDC đi qua bước place and route. Bạn làm một lần với ví dụ có sẵn trong đó, rồi thử với `reader.v` và `reader.sdc` của mình trong `work/hand_off/cold`. Mạch đọc chữ số không có RAM nên bạn bỏ qua được các bước dành cho RAM, nhưng phải tự chọn kích thước chip và vị trí các chân.
+- **Làm layout.** [Khóa backend](https://github.com/klab-aizu/ASIC_tutorial/tree/backend-in-depth) (tiếng Anh) bắt đầu đúng ở chỗ khóa này dừng lại. Khóa đó dạy từ đầu về floorplan, cây clock, routing, DRC và LVS, và dự án cuối chính là layout của mạch đọc chữ số này, làm từ đúng hai file `reader.v` và `reader.sdc` mà bạn có trong `work/hand_off/cold`.
 - **Lấy một thuật toán khác** và đi qua bảy bước của [bài 20](../05_algorithm_to_rtl/01_method.md): một bộ lọc trong lĩnh vực của bạn, một mã kiểm tra (checksum), hay một bài toán sắp xếp. Bạn nên bắt đầu với thứ gì đó viết vừa một trang Python.
 - **Cho accelerator một bộ xử lý.** Có những lõi RISC-V nhỏ với mã nguồn mở. Bạn nối mạch đọc chữ số với một lõi như vậy, mỗi tín hiệu ứng với một thanh ghi. Khi đó phần mềm có thể gửi ảnh vào.
 - **Đọc RTL của người khác.** Bạn đã biết đủ để theo được. Với mỗi khối, hãy hỏi xem nó lưu gì, điều gì giới hạn tốc độ của nó, và tác giả đã chấp nhận hy sinh những gì để có được điều đó.
