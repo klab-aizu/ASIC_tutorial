@@ -1,5 +1,7 @@
 # RTL design: from the first gate to an accelerator
 
+[Tiếng Việt](README.vi.md)
+
 A course in digital design for people who can program a little and have never designed a circuit. At the end you take an algorithm, decide how the hardware should look, write it in SystemVerilog, prove that it works, and synthesize it.
 
 The first five guides teach the language and the tools from zero. After that, every design gets a price in square microns and nanoseconds, and most sessions ask you to guess it first. This is how you learn to see the circuit behind the code.
@@ -84,6 +86,6 @@ The designs and exercises are in `labs/`, the guides in `docs/`. The tools write
 
 ## Contributing
 
-`python3 scripts/lib/test_solutions.py --synth` runs all solutions of the guides through their testbenches and budgets. Run it after every change. [docs/figures](docs/figures/README.md) explains how the pictures are made.
+`python3 scripts/lib/test_solutions.py --synth` runs all solutions of the guides through their testbenches and budgets. Run it after every change. `python3 scripts/lib/check_translation.py` lists the Vietnamese guides in `docs/vi/` that no longer match the English ones. [docs/figures](docs/figures/README.md) explains how the pictures are made.
 
 This repository is public. Keep PDK files, tool logs and licence settings out of it, and check `git status` before you commit.
