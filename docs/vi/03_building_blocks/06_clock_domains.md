@@ -350,4 +350,4 @@ Mỗi từ phải đi rồi về nên cách này chậm: trong bài kiểm tra c
 
 </details>
 
-Tiếp theo: [Bài 17, throughput, latency, diện tích và công suất](../../04_trade_offs/01_trade_offs.md), bài đầu tiên của phần D
+Tiếp theo: [Bài 17, throughput, latency, diện tích và công suất](../04_trade_offs/01_trade_offs.md), bài đầu tiên của phần D

@@ -50,9 +50,9 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần D: cân nhắc và đánh đổi**
 
-17. [Throughput, latency, diện tích và công suất](docs/04_trade_offs/01_trade_offs.md): bốn con số cho mọi thiết kế, và cách đo (tiếng Anh)
-18. [Pipeline](docs/04_trade_offs/02_pipelining.md): clock nhanh hơn, và cái giá phải trả (tiếng Anh)
-19. [Một bộ lọc, bốn cách làm](docs/04_trade_offs/03_filter.md): cùng một công thức, bốn mạch khác nhau (tiếng Anh)
+17. [Throughput, latency, diện tích và công suất](docs/vi/04_trade_offs/01_trade_offs.md): bốn con số cho mọi thiết kế, và cách đo
+18. [Pipeline](docs/vi/04_trade_offs/02_pipelining.md): clock nhanh hơn, và cái giá phải trả
+19. [Một bộ lọc, bốn cách làm](docs/vi/04_trade_offs/03_filter.md): cùng một công thức, bốn mạch khác nhau
 
 **Phần E: từ thuật toán đến RTL**
 
