@@ -382,4 +382,4 @@ Một cách tốt khác là dùng lớp dense có năm bộ nhân, mỗi giá tr
 
 </details>
 
-Tiếp theo: [Bài 28, bàn giao](../../07_hand_off/01_hand_off.md)
+Tiếp theo: [Bài 28, bàn giao](../07_hand_off/01_hand_off.md)

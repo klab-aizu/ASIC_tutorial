@@ -9,7 +9,7 @@ Năm bài đầu hướng dẫn ngôn ngữ và công cụ từ con số không.
 
 Khóa học dùng ModelSim và Genus cùng thư viện cell mã nguồn mở SKY130. Từ bài 17 có thêm PrimeTime để phân tích timing và công suất. Nếu không có license, bạn có thể dùng [bộ công cụ miễn phí](docs/vi/appendix/free_tools.md) gồm Icarus Verilog và Yosys, với cùng các lệnh như trong bài.
 
-**Bản tiếng Việt đang được dịch.** Những bài ghi (tiếng Anh) là chưa dịch, link sẽ dẫn đến bản gốc. Code, thông báo của công cụ và chữ trong hình được giữ nguyên tiếng Anh. Gặp thuật ngữ lạ, bạn có thể tra trong [bảng thuật ngữ](docs/vi/GLOSSARY.md).
+Code, thông báo của công cụ và chữ trong hình được giữ nguyên tiếng Anh. Gặp thuật ngữ lạ, bạn có thể tra trong [bảng thuật ngữ](docs/vi/GLOSSARY.md).
 
 ## Các bài học
 
@@ -70,7 +70,7 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần G: bàn giao**
 
-28. [Bàn giao](docs/07_hand_off/01_hand_off.md): constraint, tổng hợp đầy đủ, bốn corner, và mô phỏng các cổng cuối cùng (tiếng Anh)
+28. [Bàn giao](docs/vi/07_hand_off/01_hand_off.md): constraint, tổng hợp đầy đủ, bốn corner, và mô phỏng các cổng cuối cùng
 
 Sau bài cuối, bạn có thể đem kết quả sang [tutorial SKY130](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) và biến nó thành layout.
 
