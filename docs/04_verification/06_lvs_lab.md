@@ -132,8 +132,8 @@ Not yet. This table shows where the design stands:
 | timing in Innovus | done |
 | gate-level simulation | passes |
 | DRC and LVS | clean, without the inside of the RAM |
-| timing in a second tool, power | [next chapter](../05_timing_power/01_primetime.md) |
-| I/O pads | [last chapter](../06_io_pads/01_pads.md) |
+| timing in a second tool, power | [next chapter](../05_timing_power/01_first_session.md) |
+| I/O pads | [last chapter](../06_io_pads/01_what_a_pad_does.md) |
 | seal ring, metal fill, metal density | not covered here |
 
 The seal ring protects the edge of the chip when it is cut from the wafer. Metal fill puts dummy shapes into empty areas, because the factory needs a similar amount of metal everywhere. They usually come at the very end, and often the factory adds them.
@@ -151,4 +151,4 @@ The seal ring protects the edge of the chip when it is cut from the wafer. Metal
 
 </details>
 
-Next: [timing with PrimeTime](../05_timing_power/01_primetime.md)
+Next: [timing with PrimeTime](../05_timing_power/01_first_session.md)

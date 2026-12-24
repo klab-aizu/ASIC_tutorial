@@ -113,7 +113,7 @@ If you find thousands of flip-flops, Genus has probably built a memory out of th
 
 `report_design_rules` checks that no edge is too slow and no output drives too much. All three lines should say `no violations`.
 
-`report_power` gives 1.33 mW, 73% of it in the RAM. Genus guesses how often the signals switch, so only use this to compare two versions of the design. The [power guide](../05_timing_power/02_power.md) uses real activity from a simulation.
+`report_power` gives 1.33 mW, 73% of it in the RAM. Genus guesses how often the signals switch, so only use this to compare two versions of the design. The [power guide](../05_timing_power/05_power.md) uses real activity from a simulation.
 
 ## Exercises
 

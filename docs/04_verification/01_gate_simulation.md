@@ -113,14 +113,14 @@ A simulation only covers the paths your testbench uses, and only one corner. The
 
 ## Exercises
 
-1. The timing report said that this path has 7.800 ns of slack with a period of 20 ns. The path only has half a period, from the falling edge to the next rising edge. Down to which clock period should it work?
+1. The timing report said that this path has 7.800 ns of slack with a period of 20 ns. The path only has half a period, from the falling edge to the next rising edge. Down to which clock period should this path work?
 2. The simulation already fails at 9 ns. Why so much earlier? Compare the delay of the RAM in the [timing report](../02_synthesis/04_read_timing.md) with the one in the waveform.
 3. Try to find the exact limit in the simulation. Is it where you expect it?
 
 <details>
 <summary>Answers</summary>
 
-1. Half a period can shrink from 10 ns to 10 - 7.8 = 2.2 ns, so the period could go down to 4.4 ns.
+1. Half a period can shrink from 10 ns to 10 - 7.8 = 2.2 ns, so for this path the period could go down to 4.4 ns. Other paths give up earlier, at about 6.5 ns. The [timing chapter](../05_timing_power/04_fix_a_violation.md) finds them.
 2. The timing library gives the RAM about 0.37 ns, and its Verilog model has a fixed 3 ns. The difference is 2.63 ns. The model is a simple one and doesn't know the real speed.
 3. In 2.2 ns there are 0.25 ns of clock uncertainty, which the simulation doesn't have. So half a period needs 2.2 - 0.25 + 2.63 = 4.58 ns, and the limit should be about 9.16 ns. We get violations at 9.1 ns and none at 9.2 ns.
 
