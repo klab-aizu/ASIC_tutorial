@@ -16,7 +16,7 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 # session -> folder in docs
-PART = {'01': '01', '02': '01', '03': '01'}
+PART = {'01': '01', '02': '01', '03': '01', '04': '01'}
 
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
@@ -53,6 +53,19 @@ A = {
  '02_wrapper': [],
  '02_bit_done': [],
  '02_implemented': [('n', 480, 560, 'the clock has 10 ns, and 7.589 ns are left', (655, 617)), ('n', 740, 250, 'the processor system is in use', (890, 372)), ('n', 1180, 300, 'our circuit', (957, 318)), ('n', 1080, 750, 'read this line first', (725, 709))],
+ '04_save_as': [('n', 480, 105, 'the new name', (190, 138))],
+ '04_catalog': [('n', 930, 20, '1. open the IP Catalog', (735, 44)), ('n', 330, 143, '2. type vio', (590, 143)), ('n', 330, 262, '3. double-click', (595, 262))],
+ '04_vio_general': [('n', 560, 470, 'two of each', (440, 292), (440, 326))],
+ '04_vio_in': [('n', 400, 250, '8 bits for total, 1 bit for led', (485, 165), (485, 195))],
+ '04_vio_out': [('n', 330, 250, '1 bit for btn, 4 bits for step', (400, 165), (400, 195)), ('n', 650, 260, 'step starts with 1', (610, 196))],
+ '04_top': [('n', 380, 165, 'bold means: this is the top', (120, 100))],
+ '04_open_hw': [],
+ '04_sleep': [('n', 660, 235, 'first the sleep, then the design', (535, 145), (250, 212))],
+ '04_open_target': [('n', 400, 170, '1. Open target', (225, 52)), ('n', 560, 205, '2. Auto Connect', (735, 78))],
+ '04_add_probes': [('n', 240, 262, 'click this line for all four', (75, 172))],
+ '04_btn_menu': [('n', 180, 380, '1. right button on btn', (75, 185)), ('n', 180, 300, '2. choose this', (375, 250))],
+ '04_led': [],
+ '04_total': [('n', 560, 60, 'it changes twice in a second', (172, 132)), ('n', 560, 135, '1 + 1 + 1 + 5', (178, 157)), ('n', 560, 195, 'press here', (180, 180))],
  '03_new_menu': [('n', 620, 50, '1. click New', (836, 80)), ('n', 560, 215, '2. then Folder', (752, 184))],
  '03_rename': [('n', 330, 240, '1. tick the new folder', (36, 300)), ('n', 200, 200, '2. click Rename', (30, 92))],
  '03_files': [('n', 370, 196, 'the same name in front of .bit and .hwh', (102, 184), (102, 207))],

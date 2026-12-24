@@ -289,4 +289,4 @@ Only one of the two is loaded at any time. A new bitstream replaces the whole FP
 - Once it is loaded, the circuit runs without Python.
 - You may make the clock slower. For a faster clock, Vivado has to check the timing again.
 
-In session 4 you look into the running circuit from your computer, with buttons and LEDs on the screen.
+In [session 4](04_vio.md) you look into the running circuit from your computer, with buttons and LEDs on the screen.
