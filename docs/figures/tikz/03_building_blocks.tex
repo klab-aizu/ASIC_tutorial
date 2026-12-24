@@ -1,0 +1,78 @@
+%%% two_halves
+\node[blk,minimum width=36mm,minimum height=16mm,align=center] (c) at (0,2.4) {\textbf{controller}\\a state machine}; \node[blk,minimum width=36mm,minimum height=16mm,align=center] (d) at (0,0) {\textbf{datapath}\\registers and arithmetic};
+\draw[->] ([xshift=-9mm]c.south)--node[left,sm,align=right] {orders:\\\s{load}, \s{sub_x}, \s{sub_y}}([xshift=-9mm]d.north); \draw[->] ([xshift=9mm]d.north)--node[right,sm,align=left] {answers:\\\s{equal}, \s{x_larger}}([xshift=9mm]c.south);
+\draw[->] (-4.4,2.4) node[left] {\s{start}}--(c); \draw[->] (c)--(4.4,2.4) node[right] {\s{busy}, \s{done}}; \draw[->] (-4.4,0) node[left] {\s{a}, \s{b}}--(d); \draw[->] (d)--(4.4,0) node[right] {\s{result}};
+
+%%% gcd_datapath
+\foreach \n/\y/\i in {x/2.6/a,y/0/b} {\mux{m\n}{0}{\y}{.7} \node[reg] (r\n) at (2.4,\y) {\n}; \draw[->] (m\n-y)--(r\n); \draw[->] (-1,\y+.35) node[left] {\s{\i}}--(m\n-a); \draw (r\n.south) ++(-.12,0)--++(.12,.16)--++(.12,-.16);}
+\node[draw,minimum height=7mm] (sx) at (5.8,2.6) {\s{x - y}}; \node[draw,minimum height=7mm] (sy) at (5.8,0) {\s{y - x}}; \node[draw,minimum height=7mm] (cmp) at (5.8,1.3) {\s{==}\quad\s{>}};
+\draw[->] (rx.east)--(sx.west); \draw[->] (ry.east)--(sy.west); \fill (3.7,2.6) circle (1.1pt) (4.2,0) circle (1.1pt); \draw[->] (3.7,2.6)|-([yshift=1.5mm]cmp.west); \draw[->] (4.2,0)|-([yshift=-1.5mm]cmp.west); \fill (3.7,1.45) circle (1.1pt) (4.2,1.15) circle (1.1pt);
+\draw[->] (3.7,1.45)|-([yshift=1.5mm]sy.west); \draw[->] (4.2,1.15)|-([yshift=-1.5mm]sx.west);
+\draw[->] (sx.east)--++(.5,0)|-(-.7,3.7)|-(mx-b); \draw[->] (sy.east)--++(.5,0)|-(-.7,-1)|-(my-b); \draw[->] (cmp.east)--++(1.3,0) node[right,sm] {to the controller};
+
+%%% gcd_states
+\node[st] (i) at (0,0) {IDLE}; \node[st] (r) at (4.2,0) {RUN}; \node[st] (f) at (8.4,0) {FINISH}; \draw[->] (i)--node[above,sm] {\s{start}: load}(r); \draw[->] (r)--node[above,sm] {\s{equal}}(f); \draw[->] (f) to[out=215,in=325] node[below,sm] {always}(i); \draw[->] (r) to[out=120,in=60,looseness=6] node[above,sm] {not equal: subtract}(r); \draw[->] (-1.8,0) node[left] {reset}--(i); \node[sm] at (8.4,.6) {\s{done} = 1};
+
+%%% mul_steps
+\draw[fill=black!12] (0,0) rectangle (4,.7) node[midway] {sum so far}; \draw (4,0) rectangle (8,.7) node[midway] {what is left of \s{b}}; \draw (7.5,0)--(7.5,.7); \node[sm] at (7.75,-.3) {\s{p[0]}}; \node[sm] at (2,-.3) {\s{p[31:16]}}; \node[sm] at (5.5,-.3) {\s{p[15:1]}};
+\node[reg] (m) at (-1.6,2) {m}; \node[add] (a) at (2,2) {$+$}; \draw[->] (m)--node[above,sm] {if \s{p[0]} is 1}(a); \draw[->] (1.6,.7)--(1.6,1.65); \draw[->] (2.3,1.72)--(2.3,.7) ; \node[sm,anchor=west] at (2.4,1.2) {17 bits, one place to the right}; \draw[->,wide] (8.2,.35)--(9.2,.35) node[right,sm,align=left] {shift one place\\in every step};
+
+%%% link
+\node[blk,minimum height=17mm,minimum width=20mm] (s) at (0,0) {sender}; \node[blk,minimum height=17mm,minimum width=20mm] (r) at (6,0) {receiver}; \draw[->,wide] ([yshift=5.5mm]s.east)--node[above] {\s{data}}([yshift=5.5mm]r.west); \draw[->] (s)--node[above] {\s{valid}}node[below,sm] {}(r); \draw[->] ([yshift=-5.5mm]r.west)--node[above] {\s{ready}}([yshift=-5.5mm]s.east);
+
+%%% valid_ready
+\foreach \y/\n in {3/clk,2.1/valid,1.2/ready,.3/data} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\clk{0}{3}{8}{1.3}
+\draw (0,2.1)--(1.5,2.1)--(1.5,2.5)--(5.4,2.5)--(5.4,2.1)--(6.7,2.1)--(6.7,2.5)--(8,2.5)--(8,2.1)--(10.4,2.1); \draw (0,1.2)--(2.8,1.2)--(2.8,1.6)--(9.3,1.6)--(9.3,1.2)--(10.4,1.2);
+\bus{0}{1.5}{.3}{} \bus{1.5}{4.1}{.3}{A} \bus{4.1}{5.4}{.3}{B} \bus{5.4}{6.7}{.3}{} \bus{6.7}{8}{.3}{C} \bus{8}{10.4}{.3}{}
+\foreach \x/\k in {1.3/1,2.6/2,3.9/3,5.2/4,6.5/5,7.8/6,9.1/7} {\draw[ext] (\x,.1)--(\x,3.6); \node[sm] at (\x,3.8) {\k};} \foreach \x in {3.9,5.2,7.8} \node[sm] at (\x,-.15) {moves};
+
+%%% two_places
+\node[reg,minimum width=20mm] (o) at (4.6,0) {\s{out_data}}; \node[reg,minimum width=20mm] (e) at (1,-1.5) {\s{extra}}; \mux{m}{2.6}{0}{.7} \draw[->] (-1.4,.35) node[left] {\s{in_data}}--(m-a); \fill (-.6,.35) circle (1.1pt); \draw[->] (-.6,.35)|-(e.west); \draw[->] (e.east)-|(2.3,-.35)--(m-b); \draw[->] (m-y)--(o); \draw[->] (o)--++(2,0) node[right] {\s{out_data}}; \node[sm] at (1,-2.15) {used only when the receiver stops};
+
+%%% join
+\node[blk,minimum height=20mm,minimum width=22mm] (j) at (0,0) {\s{join2}}; \draw[->] (-3.4,.75) node[left] {\s{a_valid}, \s{a_data}}--([yshift=7.5mm]j.west); \draw[<-] (-3.4,.35) node[left] {\s{a_ready}}--([yshift=3.5mm]j.west); \draw[->] (-3.4,-.35) node[left] {\s{b_valid}, \s{b_data}}--([yshift=-3.5mm]j.west); \draw[<-] (-3.4,-.75) node[left] {\s{b_ready}}--([yshift=-7.5mm]j.west); \draw[->] ([yshift=3mm]j.east)--(3.4,.3) node[right] {\s{out_valid}, \s{out_data}}; \draw[<-] ([yshift=-3mm]j.east)--(3.4,-.3) node[right] {\s{out_ready}};
+
+%%% fifo_ring
+\foreach \k/\t in {0/,1/,2/A,3/B,4/C,5/,6/,7/} {\draw (\k*1.1,0) rectangle ++(1.1,.8); \node at (\k*1.1+.55,.4) {\t}; \node[sm] at (\k*1.1+.55,-.25) {\k};} \draw[fill=black!12] (2.2,0) rectangle ++(1.1,.8) (3.3,0) rectangle ++(1.1,.8) (4.4,0) rectangle ++(1.1,.8); \node at (2.75,.4) {A}; \node at (3.85,.4) {B}; \node at (4.95,.4) {C};
+\draw[->] (2.75,1.6) node[above] {\s{rd}}--(2.75,.85); \draw[->] (6.05,1.6) node[above] {\s{wr}}--(6.05,.85); \draw[->] (8.8,.4)--(9.3,.4)|-(-.5,-.75)|-(0,.4); \node[sm] at (4.4,-1) {after place 7 comes place 0};
+
+%%% burst
+\draw[->] (0,0)--(10.4,0) node[right,sm] {cycle}; \draw[->] (0,0)--(0,3) node[above,sm] {items inside}; \foreach \k in {0,1} {\draw (\k*4.8,0)--(\k*4.8+2.4,2.4)--(\k*4.8+4.8,0);} \draw[ext] (0,2.4)--(10,2.4); \node[sm,anchor=east] at (-.1,2.4) {8}; \foreach \x/\t in {2.4/16,4.8/32,7.2/48,9.6/64} {\draw (\x,.06)--(\x,-.06) node[below,sm] {\t};} \node[sm,rotate=45] at (.95,1.35) {+1 in, -1/2 out}; \node[sm,rotate=-45] at (3.9,1.3) {only out};
+
+%%% ram_wave
+\foreach \y/\n in {3/clk,2.1/{en, read},1.2/addr,.3/rdata} \node[anchor=east] at (-.15,\y+.2) {\s{\n}}; \clk{0}{3}{5}{2} \draw (0,2.1)--(1.3,2.1)--(1.3,2.5)--(5.3,2.5)--(5.3,2.1)--(10,2.1); \bus{0}{1.3}{1.2}{} \bus{1.3}{3.3}{1.2}{3} \bus{3.3}{5.3}{1.2}{4} \bus{5.3}{10}{1.2}{} \bus{0}{2.2}{.3}{} \bus{2.2}{4.2}{.3}{\s{mem[3]}} \bus{4.2}{10}{.3}{\s{mem[4]}} \foreach \x in {2,4} \draw[ext] (\x,.1)--(\x,3.6); \draw[->] (2.35,1.15)--(2.8,.75); \draw[->] (4.35,1.15)--(4.8,.75);
+
+%%% ram_delay
+\node[blk,minimum width=22mm] (c) at (0,1.2) {address\\counter}; \node[gblk,minimum width=24mm,minimum height=12mm] (m) at (4,1.2) {memory}; \node[add] (a) at (7.4,1.2) {$+$}; \node[reg] (s) at (9.6,1.2) {sum}; \draw[->] (c)--node[above] {\s{raddr}}(m); \draw[->] (m)--node[above] {\s{rdata}}(a); \draw[->] (a)--(s); \draw[->] (s.east)--++(.4,0)|-(7.4,2.3)--(a.north);
+\node[reg] (v) at (4,-.6) {}; \node[sm] at (4,-1.15) {the same delay}; \draw[->] (c.south)|-node[near end,above] {\s{reading}}(v); \draw[->] (v)-|node[near start,above] {\s{valid}}(s.south);
+
+%%% circle_buffer
+\foreach \k/\t in {0/{$x_{64}$},1/{$x_{65}$},2/{$x_{2}$},3/{$x_{3}$},4/{$\cdots$},5/{$x_{63}$}} \draw (\k*1.4,0) rectangle ++(1.4,.8) node[midway] {\t}; \draw[->] (3.5,1.7) node[above] {\s{place}}--(3.5,.85); \draw[->] (3.2,-.8) node[below,sm] {1. read the old one}--(3.2,-.05); \node[sm] at (5.7,-1.02) {2. write $x_{66}$ here}; \draw[->] (4.7,-.75)--(3.8,-.05);
+
+%%% arbiter
+\foreach \k/\y in {0/2.1,1/.7,2/-.7,3/-2.1} {\node[blk,minimum width=18mm] (c\k) at (0,\y) {client \k};} \node[blk,minimum width=22mm,minimum height=14mm] (a) at (5,0) {arbiter}; \node[gblk,minimum width=26mm,minimum height=12mm,align=center] (r) at (9.4,0) {one memory,\\bus or multiplier}; \foreach \k/\o in {0/5,1/1.7,2/-1.7,3/-5} \draw[<->] (c\k.east)--(3,{\o/10})--([yshift=\o mm]a.west); \draw[->] (a)--(r); \node[sm] at (2.2,-2.6) {\s{req} there, \s{grant} back};
+
+%%% turns
+\foreach \r/\n/\w in {1.4/{fixed}/{0,0,0,0,0,0,0,0},0/{round robin}/{0,1,2,3,0,1,2,3}} {\node[anchor=east,sm] at (-.2,\r+.3) {\n}; \foreach \v [count=\k from 0] in \w \draw (\k*1.1,\r) rectangle ++(1.1,.6) node[midway] {\v};} \node[sm] at (4.4,-.4) {who gets the grant in each cycle, if all four ask};
+
+%%% rr_mask
+\foreach \y/\n/\w in {3/{\s{req}}/{1,0,1,1},2/{\s{mask}, last winner was 1}/{1,1,0,0},1/{\s{req & mask}}/{1,0,0,0},0/{\s{grant}}/{1,0,0,0}} {} 
+\foreach \y/\a/\b/\c/\d in {3/1/0/1/1,2/1/1/0/0,1/1/0/0/0,0/1/0/0/0} {\foreach \v/\x in {\a/0,\b/1,\c/2,\d/3} \draw (\x,\y*.8) rectangle ++(1,.6) node[midway] {\v};} \foreach \x/\t in {0/3,1/2,2/1,3/0} \node[sm] at (\x+.5,3.25) {\t};
+\node[anchor=west,sm] at (4.2,2.7) {\s{req}: 3, 1 and 0 ask}; \node[anchor=west,sm] at (4.2,1.9) {\s{mask}: the last winner was 1, so 0 and 1 are out}; \node[anchor=west,sm] at (4.2,1.1) {\s{high}: who asks and is above the last winner}; \node[anchor=west,sm] at (4.2,.3) {\s{grant}: the lowest 1 of this row};
+
+%%% metastable
+\foreach \y/\n in {2/clk,1/d,0/q} \node[anchor=east] at (-.15,\y+.2) {\s{\n}}; \draw (0,2)--(3,2)--(3,2.4)--(5.5,2.4)--(5.5,2)--(8,2)--(8,2.4)--(9.5,2.4); \draw (0,1)--(2.95,1)--(3.05,1.4)--(9.5,1.4); \draw (0,0)--(3.2,0) .. controls (3.4,.2) and (3.6,.2) .. (4.6,.2); \draw (4.6,.2) .. controls (5,.2) .. (5.2,.4)--(9.5,.4); \draw[densely dashed] (4.6,.2) .. controls (5,.2) .. (5.2,0)--(9.5,0); \draw[ext] (3,-.3)--(3,2.7) (8,-.3)--(8,2.7); \node[sm] at (4.1,-.35) {neither 0 nor 1}; \node[sm] at (6.8,.62) {either this}; \node[sm] at (6.8,-.25) {or this};
+
+%%% two_flops
+\dff{a}{0}{0}{\s{data_a}} \dff{b}{4.2}{0}{\s{first}} \dff{c}{7}{0}{\s{out}} \draw[->] (a-q)--(b-d); \draw[->] (b-q)--(c-d); \draw[->] (c-q)--++(.8,0); \draw (a-d)--++(-.5,0); \draw (a-c)--++(-.3,0)--++(0,-.8) node[below] {\s{clk_a}}; \draw (b-c)--++(-.3,0)--++(0,-.6)--(6.5,-.3)|-(c-c); \draw (3.9,-.3)--(3.9,-.55) node[below] {\s{clk_b}}; \draw[ext] (2.7,-1)--(2.7,1.8); \node[sm] at (1,1.7) {clock a}; \node[sm] at (5.6,1.7) {clock b}; \node[sm] at (4.8,-1.25) {may need a while to decide};
+
+%%% skewed_bits
+\foreach \y/\n in {3/{bin[3]},2.2/{bin[2]},1.4/{bin[1]},.6/{bin[0]}} \node[anchor=east] at (-.15,\y+.2) {\s{\n}}; \draw (0,3.4)--(9,3.4); \draw (0,2.6)--(9,2.6); \draw (0,1.4)--(5,1.4)--(5,1.8)--(9,1.8); \draw (0,1)--(3,1)--(3,.6)--(9,.6); \draw[ext] (4,.2)--(4,3.8); \node[sm] at (4,4) {edge of \s{clk_b}}; \node[sm] at (1.3,-.1) {1101 = 13}; \node[sm] at (4,-.1) {1100 = 12}; \node[sm] at (7,-.1) {1110 = 14};
+
+%%% toggle
+\dff{l}{0}{0}{\s{level}} \node[blk,minimum width=18mm] (s) at (4,.9) {\s{sync2}}; \dff{o}{6.6}{0}{\s{old}} \node[draw,minimum height=6mm] (x) at (9.6,1.6) {XOR}; \draw[->] (l-q)--(s.west); \draw[->] (s.east)--(o-d); \fill (5.7,.9) circle (1.1pt); \draw[->] (5.7,.9)|-([yshift=1.2mm]x.west); \draw[->] (o-q)-|(8.6,1.48)--([yshift=-1.2mm]x.west); \draw[->] (x.east)--++(.7,0) node[right] {\s{out}}; \draw (l-d)--++(-.5,0) node[left,sm,align=right] {turns around\\when \s{in} = 1}; \draw[ext] (2.3,-.4)--(2.3,2.3); \node[sm] at (.8,2.1) {clock a}; \node[sm] at (4.2,2.1) {clock b};
+
+%%% async_fifo
+\node[gblk,minimum width=26mm,minimum height=14mm] (m) at (5,2.6) {memory}; \node[blk,minimum width=26mm,align=center] (w) at (0,1) {write pointer,\\full?}; \node[blk,minimum width=26mm,align=center] (r) at (10,1) {read pointer,\\empty?}; \node[blk,minimum width=17mm] (s1) at (6.6,1.2) {\s{sync2}}; \node[blk,minimum width=17mm] (s2) at (3.4,.4) {\s{sync2}};
+\draw[->] ([yshift=2mm]w.east)--node[near start,above,sm] {Gray}(s1.west); \draw[->] (s1.east)--([yshift=2mm]r.west); \draw[->] ([yshift=-6mm]r.west)--++(0,0)--(s2.east); \draw[->] (s2.west)--([yshift=-6mm]w.east); \node[sm] at (7.4,.15) {Gray}; \draw[->] (w.north)|-node[near end,above] {\s{in_data}}(m); \draw[->] (m)-|node[near start,above] {\s{out_data}}(r.north); \draw[ext] (5,-.4)--(5,1.85); \node[sm] at (.2,-.3) {\s{wclk}}; \node[sm] at (9.8,-.3) {\s{rclk}};

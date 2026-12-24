@@ -34,9 +34,17 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 9. [Testbenches](docs/02_time_and_state/04_testbenches.md): models, random tests, and testing the test
 10. [Debugging](docs/02_time_and_state/05_debugging.md): a method, and five bugs to use it on
 
+**Part C: building blocks**
+
+11. [Datapath and controller](docs/03_building_blocks/01_datapath_control.md): from a loop to a circuit
+12. [Handshakes](docs/03_building_blocks/02_handshakes.md): valid and ready, and what they cost
+13. [FIFOs](docs/03_building_blocks/03_fifo.md): queues, and how deep they have to be
+14. [Memories](docs/03_building_blocks/04_memories.md): register files, SRAM, and the late answer
+15. [Arbiters](docs/03_building_blocks/05_arbiters.md): several users, one unit
+16. [Clock domains](docs/03_building_blocks/06_clock_domains.md): how signals get from one clock to another
+
 **In preparation**
 
-- Part C, building blocks: datapath and controller, handshakes, FIFOs, memories, arbiters, clock domains
 - Part D, trade-offs: throughput, latency, area and power, pipelining, one filter built in four ways
 - Part E, from algorithm to RTL: a method, square root, matrix multiplication, image convolution
 - Part F, the accelerator: a small neural network that reads handwritten digits

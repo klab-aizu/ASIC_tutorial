@@ -25,6 +25,10 @@ A = {
  '02_sum_not_cleared': [('n', 330, 262, '1. packet 1: the checksum is right', (490, 214)), ('n', 760, 262, '3. packet 2: wrong', (754, 224)), ('n', 545, 235, '2. sum starts at 152', (560, 168))],
  '02_unknown_sum': [('n', 330, 225, 'sum has no value', (330, 170)), ('n', 640, 262, 'ok has no value either', (610, 222))],
  '02_traffic_wave': [('v', 311, 20, 180), ('v', 325, 60, 180), ('n', 250, 200, '1. a car comes', (309, 178)), ('n', 460, 200, '2. the next edge changes the state', (328, 170)), ('n', 770, 220, '3. the timer starts at 0 in every state', (660, 108))],
+ '03_gcd_wave': [('n', 270, 335, '1. load: 48 and 18 go in', (355, 178)), ('n', 545, 335, '2. y is larger: sub_y is 1', (518, 135)), ('n', 790, 335, '3. equal, so done is 1', (714, 262))],
+ '03_stage_wave': [('n', 320, 408, '1. 1002 is valid, but nobody takes it', (275, 322)), ('n', 690, 408, '2. next comes 1003: 1002 is lost', (637, 358))],
+ '03_fifo_wave': [('n', 330, 290, '1. eight items inside: in_ready is 0', (490, 90)), ('n', 600, 340, '2. nobody writes, rd runs after wr', (610, 160)), ('n', 810, 290, '3. empty', (757, 220))],
+ '03_async_fifo_wave': [('n', 330, 290, '1. the write pointer moves', (272, 123)), ('n', 640, 340, '2. the read side sees it two edges of rclk later', (330, 180))],
 }
 
 def colours(im, pts):

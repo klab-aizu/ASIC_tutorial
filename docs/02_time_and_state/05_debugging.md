@@ -311,4 +311,4 @@ endmodule
 
 </details>
 
-Next comes part C, about building blocks: datapath and controller, handshakes, FIFOs and memories.
+Next: [session 11, datapath and controller](../03_building_blocks/01_datapath_control.md), the first one of part C

@@ -11,11 +11,15 @@ foreach run [split [string trimright $env(SYN_RUNS) ";"] ";"] {
   read_hdl -language sv $files
   if {$par eq "-"} { elaborate $top } else { elaborate $top -parameters [list [split $par =]] }
   set d [get_db designs]
-  # The clock. A design without a pin clk gets one that exists only on paper.
-  if {[llength [get_ports -quiet clk]]} { create_clock -name clk -period $period [get_ports clk]
-  } else { create_clock -name clk -period $period }
-  set in [remove_from_collection [all_inputs] [get_ports -quiet clk]]
-  set_input_delay 0 -clock clk $in; set_output_delay 0 -clock clk [all_outputs]
+  # The clock. A design without a clock pin gets one that exists only on paper.
+  set clocks {}; foreach p {clk clk_a clk_b wclk rclk} { if {[llength [get_ports -quiet $p]]} { lappend clocks $p } }
+  foreach p $clocks { create_clock -name $p -period $period [get_ports $p] }
+  if {![llength $clocks]} { create_clock -name clk -period $period }
+  set in [all_inputs]; foreach p $clocks { set in [remove_from_collection $in [get_ports $p]] }
+  if {[llength $clocks] < 2} { set_input_delay 0 -clock clk $in; set_output_delay 0 -clock clk [all_outputs]
+  } else {                                                   ;# two clocks: only paths within one clock have a limit
+    eval set_clock_groups -asynchronous [join [lmap p $clocks { list -group $p }]]
+  }
   set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 $in; set_load 0.01 [all_outputs]
   syn_generic
   if {$env(SYN_GUI)} { write_hdl -generic > $name/generic.v }
