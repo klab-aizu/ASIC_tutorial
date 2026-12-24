@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="329" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="136" y="58" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">clk</text>
+<text x="136" y="108" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">state</text>
+<text x="136" y="158" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">ram_csb</text>
+<text x="136" y="208" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">ram_addr</text>
+<text x="136" y="258" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">ram_dout</text>
+<polyline points="150,40 218.5,40 221.5,66 288.5,66 291.5,40 358.5,40 361.5,66 428.5,66 431.5,40 498.5,40 501.5,66 568.5,66 571.5,40 638.5,40 641.5,66 708.5,66 711.5,40 778.5,40 781.5,66 850,66" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M150,103 L155,90 L285,90 L290,103 L285,116 L155,116 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="220" y="108" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">ACCESS</text>
+<path d="M290,103 L295,90 L425,90 L430,103 L425,116 L295,116 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="360" y="108" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">WAIT</text>
+<path d="M430,103 L435,90 L565,90 L570,103 L565,116 L435,116 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="500" y="108" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">CAPTURE</text>
+<path d="M570,103 L575,90 L845,90 L850,103 L845,116 L575,116 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="710" y="108" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">SEND</text>
+<polyline points="150,140 288.5,140 291.5,166 428.5,166 431.5,140 850,140" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M150,203 L155,190 L845,190 L850,203 L845,216 L155,216 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="500" y="208" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">address</text>
+<polyline points="150,253 522,253" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="330" y="247" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">x (unknown)</text>
+<path d="M522,253 L527,240 L573,240 L578,253 L573,266 L527,266 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="550" y="258" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">data</text>
+<polyline points="578,253 850,253" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,30 290,282" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="290" cy="20" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="290" y="25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="430,30 430,282" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="430" cy="20" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="430" y="25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">2</text>
+<polyline points="500,30 500,282" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="500" cy="20" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="500" y="25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">3</text>
+<polyline points="570,30 570,282" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="570" cy="20" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="570" y="25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">4</text>
+<circle cx="40" cy="306" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="40" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="58" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">csb goes low</text>
+<circle cx="230" cy="306" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="230" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">2</text>
+<text x="248" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">RAM takes the address</text>
+<circle cx="480" cy="306" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="480" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">3</text>
+<text x="498" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">falling edge: RAM reads</text>
+<circle cx="700" cy="306" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="700" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">4</text>
+<text x="718" y="311" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">controller stores data</text>
+</svg>

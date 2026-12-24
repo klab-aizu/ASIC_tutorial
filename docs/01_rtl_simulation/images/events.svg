@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="259" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="30" y="60" width="210" height="150" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="135" y="48" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">List of events</text>
+<rect x="45" y="75" width="180" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="135" y="96.725" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">20 ns   clk changes</text>
+<rect x="45" y="117" width="180" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="135" y="138.725" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">25 ns   rxd changes</text>
+<rect x="45" y="159" width="180" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="135" y="180.725" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">30 ns   clk changes</text>
+<rect x="330" y="90" width="160" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="410" y="125.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Change</text>
+<text x="410" y="145" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">the signal</text>
+<rect x="590" y="90" width="180" height="80" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="680" y="125.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Run every block</text>
+<text x="680" y="145" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">that uses it</text>
+<polyline points="240,92 290,92 290,130 326,130" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="490,130 586,130" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M680,90 C680,20 410,20 410,86" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="545" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">other signals change, still at the same time</text>
+<path d="M680,170 C680,262 290,268 135,214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="440" y="212" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">nothing left to do: go to the next time in the list</text>
+</svg>

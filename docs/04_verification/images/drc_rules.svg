@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="289" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="96" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Width</text>
+<text x="273" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Distance</text>
+<polyline points="185,16 185,274" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="450" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Metal around a via</text>
+<polyline points="362,16 362,274" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="627" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Area</text>
+<polyline points="539,16 539,274" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="804" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">N-well distance</text>
+<polyline points="716,16 716,274" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="70" y="60" width="44" height="130" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<polyline points="70,208 114,208" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="92" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">met2: 0.14</text>
+<text x="96" y="254" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">too thin: it breaks</text>
+<rect x="215" y="60" width="40" height="130" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="295" y="60" width="40" height="130" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<polyline points="255,208 295,208" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="275" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">met3: 0.30</text>
+<text x="273" y="254" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">too close: they touch</text>
+<rect x="395" y="80" width="110" height="90" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="424" y="99" width="52" height="52" rx="0" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="450" y="130" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" xml:space="preserve">via</text>
+<polyline points="395,190 424,190" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="409.5" y="208" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0.085</text>
+<polyline points="518,151 518,170" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="526" y="165.5" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve"></text>
+<text x="523" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">0.04</text>
+<text x="450" y="254" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">no margin: it misses</text>
+<rect x="590" y="100" width="70" height="24" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<text x="625" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">met2: 0.0676 um²</text>
+<text x="627" y="254" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">too small: it falls off</text>
+<rect x="728" y="60" width="56" height="130" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="756" y="129.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">n-well</text>
+<rect x="828" y="60" width="56" height="130" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="856" y="129.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">n-well</text>
+<polyline points="784,208 828,208" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="806" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1.27</text>
+<text x="804" y="254" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">too close: current flows</text>
+<text x="888" y="282" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#64748b" text-anchor="end" xml:space="preserve">all lengths in um</text>
+</svg>

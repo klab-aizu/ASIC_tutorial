@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="219" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="12" y="70" width="164" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="94" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">corner</text>
+<rect x="717.2" y="70" width="167.28" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="800.84" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">corner</text>
+<rect x="176" y="70" width="68.06" height="70" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="210.03" y="111.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">?</text>
+<rect x="244.06" y="70" width="61.5" height="70" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="274.81" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VCCD</text>
+<text x="274.81" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">75</text>
+<rect x="305.56" y="70" width="68.06" height="70" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="339.59" y="111.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">?</text>
+<rect x="373.62" y="70" width="16.4" height="70" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="381.82" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve"></text>
+<text x="381.82" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">20</text>
+<rect x="390.02" y="70" width="68.06" height="70" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="424.05" y="111.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">?</text>
+<rect x="458.08" y="70" width="61.5" height="70" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="488.83" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VSSD</text>
+<text x="488.83" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">75</text>
+<rect x="519.58" y="70" width="68.06" height="70" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="553.61" y="111.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">?</text>
+<rect x="587.64" y="70" width="61.5" height="70" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="618.39" y="109.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VDDIO</text>
+<text x="618.39" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">75</text>
+<rect x="649.14" y="70" width="68.06" height="70" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="683.17" y="111.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">?</text>
+<polyline points="176,48 717.2,48" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="446.6" y="41" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">660 um</text>
+<text x="176" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">x = 200</text>
+<text x="717.2" y="160" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">x = 860</text>
+<text x="446.6" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" xml:space="preserve">The five gaps are all the same. How wide is one, and where does each cell start?</text>
+</svg>

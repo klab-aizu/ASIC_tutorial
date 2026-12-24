@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="299" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="40,150 120,150" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="34" y="155" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">clk</text>
+<path d="M120,125 l0,50 l50,-25 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<polyline points="170,150 220,150" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="220,70 220,236" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="220" cy="150" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<polyline points="220,80 300,80" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a4)"/>
+<polyline points="220,226 300,226" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a4)"/>
+<rect x="304" y="40" width="80" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="344" y="78.25" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">s1</text>
+<rect x="304" y="186" width="80" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="344" y="224.25" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">s2</text>
+<path d="M384,60 C440,60 440,206 388,206" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#a3)"/>
+<text x="146" y="112" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">one buffer</text>
+<text x="146" y="196" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="middle" xml:space="preserve">-5% for s1,</text>
+<text x="146" y="212.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="middle" xml:space="preserve">+5% for s2</text>
+<text x="470" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Hold: worst case is an early start at s1</text>
+<text x="470" y="78.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">and a late clock at s2.</text>
+<text x="470" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">But both use the same buffer. It cannot</text>
+<text x="470" y="134.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">be fast and slow in the same moment.</text>
+<rect x="470" y="172" width="165" height="28" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="552.5" y="190.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.165</text>
+<text x="645" y="191" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">no derate</text>
+<rect x="470" y="210" width="141" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="540.5" y="228.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.141</text>
+<text x="621" y="229" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">5%, difference counted twice</text>
+<rect x="470" y="248" width="152" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="546" y="266.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.152</text>
+<text x="632" y="267" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">5%, with the correction</text>
+</svg>

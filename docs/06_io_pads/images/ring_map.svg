@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="459" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="24" y="16" width="457.52" height="423.12" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="110" y="102" width="285.52" height="251.12" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="132.36" y="124.36" width="240.8" height="206.4" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="252.76" y="233.51" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">core</text>
+<rect x="24" y="351.4" width="86" height="87.72" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="67" y="399.46" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">corner</text>
+<rect x="393.8" y="353.12" width="87.72" height="86" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="437.66" y="400.32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">corner</text>
+<rect x="395.52" y="16" width="86" height="87.72" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="438.52" y="64.06" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">corner</text>
+<rect x="24" y="16" width="87.72" height="86" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="67.86" y="63.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">corner</text>
+<rect x="24" y="289.48" width="90.73" height="34.4" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="69.365" y="311.055" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">rst_n</text>
+<rect x="24" y="227.56" width="90.73" height="34.4" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="69.365" y="249.135" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">clk</text>
+<rect x="24" y="191.44" width="85.14" height="8.6" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="24" y="129.52" width="90.73" height="34.4" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="69.365" y="151.095" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">rxd</text>
+<rect x="396.38" y="292.49" width="85.14" height="32.25" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="438.95" y="312.99" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VSSIO</text>
+<rect x="390.79" y="229.71" width="90.73" height="34.4" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="436.155" y="251.285" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">txd</text>
+<rect x="396.38" y="192.73" width="85.14" height="8.6" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="396.38" y="132.1" width="85.14" height="32.25" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="438.95" y="152.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VDDA</text>
+<rect x="145.69" y="353.98" width="32.25" height="85.14" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="161.815" y="400.05" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VCCD</text>
+<rect x="213.63" y="353.98" width="8.6" height="85.14" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="257.92" y="353.98" width="32.25" height="85.14" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="274.045" y="400.05" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VSSD</text>
+<rect x="325.86" y="353.98" width="32.25" height="85.14" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="341.985" y="400.05" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VDDIO</text>
+<rect x="147.41" y="16" width="32.25" height="85.14" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.535" y="62.07" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VSSA</text>
+<rect x="215.35" y="16" width="32.25" height="85.14" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="231.475" y="62.07" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VCCD</text>
+<rect x="283.29" y="16" width="8.6" height="85.14" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="327.58" y="16" width="32.25" height="85.14" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="343.705" y="62.07" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">VSSD</text>
+<rect x="520" y="60" width="30" height="30" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="564" y="72" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">signal pads</text>
+<text x="564" y="91" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">80 um wide, 13 um deeper than the others</text>
+<rect x="520" y="114" width="30" height="30" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="564" y="126" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">supply pads</text>
+<text x="564" y="145" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">VCCD: 1.8 V. VDDIO and VDDA: 3.3 V</text>
+<rect x="520" y="168" width="30" height="30" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="564" y="180" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">ground pads</text>
+<text x="564" y="199" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">VSSD, VSSIO, VSSA</text>
+<rect x="520" y="222" width="30" height="30" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="564" y="234" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">connection cells</text>
+<text x="564" y="253" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">one on each side</text>
+<rect x="520" y="276" width="30" height="30" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="564" y="288" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">corners</text>
+<text x="564" y="307" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">only lead the rails around the bend</text>
+<text x="520" y="356" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">The grey area between the cells is filled with</text>
+<text x="520" y="373.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">spacers, so that the supply rails run around the</text>
+<text x="520" y="391.1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">whole chip.</text>
+</svg>

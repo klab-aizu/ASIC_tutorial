@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="269" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="30" y="90" width="150" height="80" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="105" y="126.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">New terminal</text>
+<text x="105" y="145.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">knows only Linux</text>
+<rect x="260" y="90" width="170" height="80" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="345" y="126.8" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">env.sh</text>
+<text x="345" y="145.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">same for everybody</text>
+<rect x="260" y="200" width="170" height="54" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="345" y="223.8" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">site.sh</text>
+<text x="345" y="242.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">your lab only</text>
+<polyline points="345,200 345,174" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="180,130 256,130" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="218" y="118" font-family="Consolas,Menlo,monospace" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">source</text>
+<polyline points="430,130 470,130 470,53 506,53" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="510" y="25" width="180" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="600" y="57.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">PATH</text>
+<text x="705" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">folders with the programs</text>
+<polyline points="430,130 470,130 470,133 506,133" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="510" y="105" width="180" height="56" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="600" y="137.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">CDS_LIC_FILE, ...</text>
+<text x="705" y="138" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">address of the licence server</text>
+<polyline points="430,130 470,130 470,213 506,213" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="510" y="185" width="180" height="56" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="600" y="217.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">TUT_ROOT, PDK, SC, ...</text>
+<text x="705" y="218" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">folders with our files</text>
+</svg>

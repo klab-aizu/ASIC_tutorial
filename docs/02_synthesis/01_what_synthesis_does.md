@@ -11,6 +11,8 @@ Verilog says how a circuit should behave. Synthesis builds that behaviour out of
 | Cell outlines | `.lef` | the real size of the cells, to estimate wire length |
 | Constraints | `.sdc` | how fast it must run and what is around it |
 
+![Four inputs, a netlist and reports](images/inputs_outputs.svg)
+
 It writes a netlist: a Verilog file that contains only library cells and the wires between them. Compare the two. This is in `mem_ctrl.v`:
 
 ```verilog

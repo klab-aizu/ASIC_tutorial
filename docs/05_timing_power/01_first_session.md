@@ -4,6 +4,8 @@ After this guide you can load a finished layout into PrimeTime by hand, and you 
 
 Innovus has already reported its timing. PrimeTime calculates it again from the files that Innovus wrote. Most teams only trust this second result, because the tool that built the layout should not be the only one to judge it. This is called signoff.
 
+![The files PrimeTime needs, and where they come from](images/files.svg)
+
 ## Convert the libraries
 
 PrimeTime reads libraries in the `.db` format. SKY130 comes with `.lib` files, so Library Compiler has to convert them once. The start script does this if it has to, and then opens an empty session:
@@ -99,6 +101,8 @@ man RC-005
 ```
 
 One of the listed reasons is "incompatible voltage swings", and that is our case. All of these nets go to the RAM. Its library was made for 1.8 V, and it measures the end of a rising edge at 90% of that, which is 1.62 V. In the slow corner our cells run at 1.60 V. Their signals never get to 1.62 V, so PrimeTime can't find the end of the edge.
+
+![A signal that ends at 1.60 V never reaches 1.62 V](images/rc005.svg)
 
 It then uses a simpler value for these wires. They are short, so the error is small. The real solution is a RAM library for the slow corner, and nobody has made one. In the fast corner, with 1.95 V, there isn't a single one of these warnings.
 

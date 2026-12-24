@@ -27,6 +27,10 @@ X1 VPWR A Y VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
 
 Two transistors, one NMOS to ground and one PMOS to the supply. This is the whole inverter. The PMOS is wider, 1 µm instead of 0.65 µm, because it conducts less for the same width.
 
+![The two transistors of the inverter, and how it switches](images/inverter.svg)
+
+When `A` goes down, the PMOS conducts and pulls `Y` up. The other way round, the NMOS pulls it down. The delay is the time between the two edges, measured at half the supply voltage.
+
 ## LEF: the box and the pins
 
 ```bash

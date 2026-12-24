@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="329" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="30" y="35" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Blocking:  a1 = d;  a2 = a1;  a3 = a2;</text>
+<text x="30" y="100" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">d = 1</text>
+<rect x="130" y="68" width="70" height="56" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="165" y="100.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">a1 = 1</text>
+<polyline points="90,96 126,96" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a6)"/>
+<rect x="260" y="68" width="70" height="56" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="295" y="100.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">a2 = 1</text>
+<polyline points="202,96 256,96" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a6)"/>
+<rect x="390" y="68" width="70" height="56" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="425" y="100.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">a3 = 1</text>
+<polyline points="332,96 386,96" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a6)"/>
+<text x="130" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">after the first clock edge</text>
+<text x="540" y="74" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">The lines run one after another.</text>
+<text x="540" y="92.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Each one already sees the new value,</text>
+<text x="540" y="111.7" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">so the 1 falls through all three.</text>
+<text x="30" y="190" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Nonblocking:  b1 &lt;= d;  b2 &lt;= b1;  b3 &lt;= b2;</text>
+<text x="30" y="255" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">d = 1</text>
+<rect x="130" y="223" width="70" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="165" y="255.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">b1 = 1</text>
+<polyline points="90,251 126,251" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a5)"/>
+<rect x="260" y="223" width="70" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="295" y="255.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">b2 = 0</text>
+<polyline points="202,251 256,251" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="390" y="223" width="70" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="425" y="255.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">b3 = 0</text>
+<polyline points="332,251 386,251" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a2)"/>
+<text x="130" y="305" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">after the first clock edge</text>
+<text x="540" y="229" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">All right-hand sides are read first,</text>
+<text x="540" y="247.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">then all registers change together.</text>
+<text x="540" y="266.7" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#1f2937" text-anchor="start" xml:space="preserve">The 1 moves one step per clock edge.</text>
+<polyline points="20,165 880,165" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+</svg>

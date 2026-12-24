@@ -11,6 +11,8 @@ So far the design ends at small metal pins on the edge of the core. No wire from
 3. Level: the core runs at 1.8 V and the board at 3.3 V. The pad translates between them.
 4. Protection: large diodes and clamps lead a static discharge into the supply before it reaches the core.
 
+![The four jobs inside one pad](images/four_jobs.svg)
+
 ![The GPIO pad, with its bond pad under the upper metal on the left](images/pad_layout.png)
 
 This is `sky130_ef_io__gpiov2_pad_wrapped`, turned on its side. It is 80 x 211 µm. All the logic of our design would fit into it more than twice. The regular rows on the left are the large output transistors and the protection. The lines on the right edge are its connections to the core.
@@ -30,6 +32,8 @@ To see it yourself, run the chip flow of this chapter first. Then open the layou
 Why several grounds? When an output switches, a large current flows for a moment through the thin wire to the package. Its voltage jumps. If the inputs used the same ground, they could take this jump for a signal.
 
 The chip gets twelve pads: the four signals, two each for `VCCD` and `VSSD`, and one each for `VDDIO`, `VSSIO`, `VDDA` and `VSSA`. The core supply has two of each kind, on opposite sides, so that the current has a shorter way.
+
+![All cells of the ring](images/ring_map.svg)
 
 ## The files
 

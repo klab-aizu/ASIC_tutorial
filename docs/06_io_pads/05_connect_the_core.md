@@ -18,6 +18,8 @@ Follow one supply from the outside to the inside:
 4. Two wide straps on met3 lead from there to the ring around the core.
 5. From the ring, stripes and rails lead to the cells, as in [the power guide](../03_place_and_route/03_power.md).
 
+![The five steps from the bond pad to a cell](images/supply_way.svg)
+
 Our own step here is number 4. We first tried `sroute`, the command that connected the RAM, and it left most pads open. So `floorplan.tcl` draws the straps itself:
 
 ```tcl

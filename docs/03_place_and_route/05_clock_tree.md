@@ -13,6 +13,8 @@ Two numbers describe the result:
 
 A long insertion delay isn't a problem in itself, because it moves launch and capture by the same amount. Skew matters, since it makes one cycle longer for some paths and shorter for others.
 
+![The clock tree, and the arrival of the clock at the flip-flops](images/clock_skew.svg)
+
 ## Build it
 
 ```tcl
@@ -100,6 +102,8 @@ The tightest path in our design is a familiar one, from `s1` to `s2` in the rece
 | slack | 0.158 |
 
 The hold time is negative here, which is normal for some flip-flops and helps us. The sum gives 0.157, and the rest is rounding.
+
+![The race between the new data and the clock](images/hold_race.svg)
 
 If the slack were negative, `optDesign -hold` would put delay cells into the path. In [guide 8](08_experiments.md) you force it to do that.
 

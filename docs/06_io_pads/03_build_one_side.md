@@ -36,6 +36,8 @@ The numbers are the lower left corner of the pad, then its rotation. In the libr
 | bottom | `R180` |
 | right | `R270` |
 
+![The four rotations](images/rotation.svg)
+
 The core is the large rectangle in the middle.
 
 The `x` of `p_txd` isn't a round number, because the pad is 210.965 µm deep: 1064 - 210.965 = 853.035. The outer edge has to be at the edge of the die.
@@ -55,6 +57,8 @@ fit
 ## Calculate the positions
 
 Between the corners there is space from x = 200 to x = 860, which is 660 µm. It has to hold three supply pads of 75 µm and a connection cell of 20 µm. How much is left, and how large is each gap if all five are the same?
+
+![The bottom side with unknown gaps](images/side_math.svg)
 
 <details>
 <summary>Answer</summary>
@@ -132,6 +136,8 @@ dbGet [dbGet head.libCells.name sky130_ef_io__vccd_lvc_clamped_pad -p].size_y
 ```
 
 A signal pad is 210.965 µm deep and a supply pad 197.965 µm. The 13 µm are extra wiring on the side of the core. If you align the cells at the core, all rails of the signal pad are 13 µm away from those of its neighbour, and a rail may even touch a different one. Align the outer edges.
+
+![Signal pad and supply pad, aligned at the outer and at the inner edge](images/align.svg)
 
 Leave Innovus with `exit`. The next guide uses a script for the whole ring.
 

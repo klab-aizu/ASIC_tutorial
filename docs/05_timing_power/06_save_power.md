@@ -8,6 +8,10 @@ A register that keeps its value still gets a clock edge in every cycle. Usually 
 
 A clock gate stops the edge itself. An AND gate alone would not be safe: if the enable signal changed while the clock is high, the register would see a short extra pulse. So SKY130 has a cell for it, `sky130_fd_sc_hd__dlclkp`. It contains a latch that only lets the enable signal through while the clock is low, and an AND gate behind it.
 
+![The same register with a multiplexer and with a clock gate](images/clock_gate.svg)
+
+![An AND gate alone makes short pulses, the clock gate does not](images/gate_glitch.svg)
+
 ## Step 1: let Genus do it
 
 One extra line before `elaborate` is enough for the registers:
@@ -59,6 +63,8 @@ both        8.788   0.159    118.8      3.9        4.2      9.6    136.4
 ```
 
 The line `normal` only appears if you have done the [last guide](05_power.md).
+
+![Power of the four versions](images/power_results.svg)
 
 Remember the warning about the RAM library when you read the RAM column. A real unselected RAM uses less than 968 µW, so the real saving is smaller. The saving in the clock column doesn't depend on that.
 

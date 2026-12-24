@@ -49,6 +49,8 @@ White crosses at the sides of the RAM mark the ends of the met1 rails, which sto
 
 Metal has a resistance, so the voltage at a cell is lower than at the edge of the chip. A lower voltage makes the cells slower. Is our grid good enough?
 
+![The way of the current, and the voltage on the way](images/power_path.svg)
+
 Start with a case that is worse than reality: the whole current goes through one met5 stripe, from one end to the other.
 
 1. The current is the power divided by the voltage. PrimeTime will later give 1.38 mW, so 1.38 mW / 1.8 V = 0.77 mA.

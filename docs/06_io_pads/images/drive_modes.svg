@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="339" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="110" y="34" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DM = 001</text>
+<text x="110" y="56" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" xml:space="preserve">input only</text>
+<polyline points="70,78 150,78" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="158" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#dc2626" text-anchor="start" xml:space="preserve">3.3 V</text>
+<polyline points="70,250 150,250" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<text x="110" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">off</text>
+<text x="110" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">off</text>
+<polyline points="110,164 170,164" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="170" y="148" width="44" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="192" y="168.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">pad</text>
+<circle cx="110" cy="164" r="4" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+<text x="114" y="284" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">only listens</text>
+<polyline points="230,16 230,324" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<text x="332" y="34" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DM = 010</text>
+<text x="332" y="56" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" xml:space="preserve">pull-up</text>
+<polyline points="292,78 372,78" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="380" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#dc2626" text-anchor="start" xml:space="preserve">3.3 V</text>
+<polyline points="292,250 372,250" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="332,78 332,88 324,92 340,100 324,108 340,116 324,124 332,130 332,164" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="348" y="114" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#ea580c" text-anchor="start" xml:space="preserve">few kohm</text>
+<polyline points="332,164 332,198" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="308" y="198" width="48" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="332" y="222.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">on/off</text>
+<polyline points="332,238 332,250" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="332,164 392,164" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="392" y="148" width="44" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="414" y="168.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">pad</text>
+<circle cx="332" cy="164" r="4" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+<text x="336" y="284" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 0: strong 0</text>
+<text x="336" y="300.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 1: weak 1</text>
+<polyline points="452,16 452,324" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<text x="554" y="34" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DM = 110</text>
+<text x="554" y="56" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" xml:space="preserve">strong</text>
+<polyline points="514,78 594,78" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="602" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#dc2626" text-anchor="start" xml:space="preserve">3.3 V</text>
+<polyline points="514,250 594,250" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="554,78 554,90" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="530" y="90" width="48" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="554" y="114.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">on/off</text>
+<polyline points="554,130 554,164" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="554,164 554,198" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="530" y="198" width="48" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="554" y="222.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">on/off</text>
+<polyline points="554,238 554,250" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="554,164 614,164" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="614" y="148" width="44" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="636" y="168.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">pad</text>
+<circle cx="554" cy="164" r="4" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+<text x="558" y="284" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 0: strong 0</text>
+<text x="558" y="300.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 1: strong 1</text>
+<polyline points="674,16 674,324" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<text x="776" y="34" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DM = 100</text>
+<text x="776" y="56" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" xml:space="preserve">open drain</text>
+<polyline points="736,78 816,78" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="824" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#dc2626" text-anchor="start" xml:space="preserve">3.3 V</text>
+<polyline points="736,250 816,250" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<text x="776" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">off</text>
+<polyline points="776,164 776,198" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="752" y="198" width="48" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="776" y="222.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">on/off</text>
+<polyline points="776,238 776,250" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="776,164 836,164" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<rect x="836" y="148" width="44" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="858" y="168.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">pad</text>
+<circle cx="776" cy="164" r="4" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+<text x="780" y="284" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 0: strong 0</text>
+<text x="780" y="300.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">OUT = 1: nobody drives</text>
+</svg>

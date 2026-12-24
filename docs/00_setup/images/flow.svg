@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="559" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="30" y="30" width="200" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="130" y="54.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Verilog (RTL)</text>
+<text x="130" y="73.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">you write this</text>
+<rect x="30" y="170" width="200" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="130" y="194.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Netlist (.v)</text>
+<text x="130" y="213.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">gates and connections</text>
+<rect x="30" y="310" width="200" height="90" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="130" y="343.35" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Layout (.gds)</text>
+<text x="130" y="361.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">and netlist (.v),</text>
+<text x="130" y="378.75" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">wires (.spef), delays (.sdf)</text>
+<rect x="30" y="480" width="200" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="130" y="510.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Ready for the factory</text>
+<polyline points="130,86 130,166" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="145" y="120" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Synthesis</text>
+<text x="145" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">Genus, chapter 2</text>
+<polyline points="130,226 130,306" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="145" y="260" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Place and route</text>
+<text x="145" y="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">Innovus, chapter 3</text>
+<polyline points="130,400 130,476" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="145" y="444" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">all checks passed</text>
+<rect x="400" y="30" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="54.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">RTL simulation</text>
+<text x="510" y="73.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">ModelSim, chapter 1</text>
+<polyline points="230,58 396,58" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#a3)"/>
+<text x="645" y="54" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Does it do</text>
+<text x="645" y="72.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">the right thing?</text>
+<polyline points="230,355 330,355" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="330,218 330,506" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<rect x="400" y="190" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="214.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Gate-level simulation</text>
+<text x="510" y="233.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">ModelSim, chapter 4</text>
+<polyline points="330,218 396,218" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="645" y="214" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Does it still work</text>
+<text x="645" y="232.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">with real delays?</text>
+<rect x="400" y="262" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="286.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DRC</text>
+<text x="510" y="305.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">Magic, chapter 4</text>
+<polyline points="330,290 396,290" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="645" y="286" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Can the factory</text>
+<text x="645" y="304.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">make these shapes?</text>
+<rect x="400" y="334" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="358.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">LVS</text>
+<text x="510" y="377.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">Magic and Netgen, chapter 4</text>
+<polyline points="330,362 396,362" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="645" y="358" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Do the shapes form</text>
+<text x="645" y="376.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">the right circuit?</text>
+<rect x="400" y="406" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="430.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Timing</text>
+<text x="510" y="449.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">PrimeTime, chapter 5</text>
+<polyline points="330,434 396,434" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="645" y="430" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Is it fast enough,</text>
+<text x="645" y="448.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">in every corner?</text>
+<rect x="400" y="478" width="220" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="510" y="502.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Power</text>
+<text x="510" y="521.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">PrimeTime, chapter 5</text>
+<polyline points="330,506 396,506" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="645" y="502" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">How much does it use?</text>
+<text x="400" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="start" xml:space="preserve">Checks. If one fails, you go back.</text>
+</svg>

@@ -8,14 +8,7 @@ Genus doesn't know that we want 50 MHz, or what is connected to the pins. We tel
 
 A flip-flop copies `D` to `Q` at the rising clock edge. For this to work, `D` must be stable for a short time before the edge (setup) and after it (hold).
 
-```
-clk    __|~~~~~|_____|~~~~~|_____
-         ^           ^
-         launch      capture
-         |--- one period ---|
-
-  first flip-flop -> gates -> second flip-flop
-```
+![Two flip-flops with gates between them, and the clock edges that count](images/setup_hold.svg)
 
 The first flip-flop sends new data at the launch edge. It has to pass the gates and arrive before the capture edge, minus the setup time. What is left over is the slack:
 
@@ -49,6 +42,8 @@ set_load 0.05 [get_ports txd]
 
 A path that starts or ends at a pin is only partly inside our chip. `set_input_delay 4.0` says that the signal arrives 4 ns after the clock edge, because something outside needed that time. `set_output_delay 4.0` says that whatever comes after `txd` needs 4 ns. For the path to `txd`, our side therefore has 20 - 4 - 0.25 = 15.75 ns.
 
+![The input delay and the output delay belong to other chips](images/io_delay.svg)
+
 The other two lines describe the electrical side: a `buf_2` drives our inputs, and `txd` drives 0.05 pF. We chose these numbers for the tutorial. In a real project they come from the board or from the block next to yours.
 
 ## The asynchronous input
@@ -58,6 +53,8 @@ set_false_path -from [get_ports rxd]
 ```
 
 `rxd` comes from a PC with a clock of its own, so it can change at any moment, including the moment our flip-flop samples it. No constraint can prevent this. `uart_rx.v` handles it with two flip-flops in a row (`s1` and `s2`), which gives the first one a full cycle to settle.
+
+![Two flip-flops in a row catch rxd](images/synchronizer.svg)
 
 A setup check on this path means nothing, so we switch it off. Be careful with `set_false_path`: the tools stop looking at the path, and nothing warns you if you excluded the wrong one.
 

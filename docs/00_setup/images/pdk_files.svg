@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="329" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="110" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">One cell</text>
+<text x="365" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Files in libs.ref</text>
+<text x="730" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Tools</text>
+<rect x="40" y="130" width="140" height="80" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="110" y="175.95" font-family="Consolas,Menlo,monospace" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">inv_1</text>
+<polyline points="180,170 215,170 215,70 246,70" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="250" y="48" width="230" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="365" y="66.45" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">verilog</text>
+<text x="365" y="83.65" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">what it does</text>
+<polyline points="180,170 215,170 215,124 246,124" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="250" y="102" width="230" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="365" y="120.45" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">lib</text>
+<text x="365" y="137.65" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">delay, power, size</text>
+<polyline points="180,170 215,170 215,178 246,178" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="250" y="156" width="230" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="365" y="174.45" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">lef, techlef</text>
+<text x="365" y="191.65" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">outline, pins, metal rules</text>
+<polyline points="180,170 215,170 215,232 246,232" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="250" y="210" width="230" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="365" y="228.45" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">gds</text>
+<text x="365" y="245.65" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">all shapes</text>
+<polyline points="180,170 215,170 215,286 246,286" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="250" y="264" width="230" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="365" y="282.45" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">spice</text>
+<text x="365" y="299.65" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">its transistors</text>
+<rect x="650" y="48" width="160" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="75.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">ModelSim</text>
+<rect x="650" y="102" width="160" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="129.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Genus</text>
+<rect x="650" y="156" width="160" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="183.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">PrimeTime</text>
+<rect x="650" y="210" width="160" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="237.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Innovus</text>
+<rect x="650" y="264" width="160" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="291.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Magic, Netgen</text>
+<polyline points="480,70 646,70" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a3)"/>
+<polyline points="480,124 646,124" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a4)"/>
+<polyline points="480,124 646,178" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a4)"/>
+<polyline points="480,124 646,232" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a4)"/>
+<polyline points="480,178 646,232" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a5)"/>
+<polyline points="480,178 646,124" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a5)"/>
+<polyline points="480,232 646,286" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a7)"/>
+<polyline points="480,286 646,286" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a0)"/>
+</svg>

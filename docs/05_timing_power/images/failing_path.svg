@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="239" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="30" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">The slowest path at 6.4 ns: 5.97 ns through the cells</text>
+<rect x="30" y="56" width="198.558" height="56" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="129.279" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">1.41</text>
+<text x="129.279" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">state_reg[1]</text>
+<text x="129.279" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">dfrbp_1</text>
+<rect x="228.558" y="56" width="139.413" height="56" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="298.265" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.99</text>
+<text x="298.265" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">g3683</text>
+<text x="298.265" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">nor2_1</text>
+<rect x="367.972" y="56" width="61.9614" height="56" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="398.952" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.44</text>
+<text x="398.952" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">g3675</text>
+<text x="398.952" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">nand2</text>
+<rect x="429.933" y="56" width="107.024" height="56" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="483.445" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.76</text>
+<text x="483.445" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">g3668</text>
+<text x="483.445" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">or2_2</text>
+<rect x="536.957" y="56" width="104.208" height="56" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="589.061" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.74</text>
+<text x="589.061" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">g3536</text>
+<text x="589.061" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">o21a_1</text>
+<rect x="641.165" y="56" width="132.372" height="56" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="707.351" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.94</text>
+<text x="707.351" y="134" font-family="Consolas,Menlo,monospace" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">FE_OFC43</text>
+<text x="707.351" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">clkbuf_2</text>
+<rect x="773.537" y="56" width="96.4627" height="56" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="821.769" y="89.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">0.69</text>
+<text x="821.769" y="134" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">2 gates</text>
+<text x="821.769" y="153" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve"></text>
+<polyline points="30,172 773.537,172" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="401.769" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">in all 23 failing paths</text>
+<text x="779.537" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">different</text>
+<text x="30" y="224" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">The red cell is only a buffer, and still one of the slowest. That makes it a good place to start.</text>
+</svg>

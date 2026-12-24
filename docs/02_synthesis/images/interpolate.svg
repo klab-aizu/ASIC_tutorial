@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="319" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="330,80 700,80" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="330,250 700,250" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="330,80 330,250" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="700,80 700,250" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="330" cy="80" r="7" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="316" y="72" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#2563eb" text-anchor="end" font-weight="600" xml:space="preserve">0.1119</text>
+<circle cx="700" cy="80" r="7" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="714" y="72" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">0.1373</text>
+<circle cx="330" cy="250" r="7" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="316" y="242" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#2563eb" text-anchor="end" font-weight="600" xml:space="preserve">0.1944</text>
+<circle cx="700" cy="250" r="7" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="714" y="242" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">0.2435</text>
+<polyline points="629.7,80 629.7,250" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="629.7" cy="80" r="6" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<circle cx="629.7" cy="250" r="6" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="619.7" y="68" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#ea580c" text-anchor="end" font-weight="600" xml:space="preserve">0.1325</text>
+<text x="619.7" y="238" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#ea580c" text-anchor="end" font-weight="600" xml:space="preserve">0.2342</text>
+<circle cx="629.7" cy="107.2" r="8" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<text x="613.7" y="121.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#dc2626" text-anchor="end" font-weight="600" xml:space="preserve">our gate: 0.1374 ns</text>
+<text x="330" y="278" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">load 0.00133 pF</text>
+<text x="700" y="278" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">0.00353 pF</text>
+<text x="629.7" y="278" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" xml:space="preserve">0.0031</text>
+<text x="20" y="85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">input transition 0.2236 ns</text>
+<text x="20" y="255" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.6300 ns</text>
+<circle cx="420" cy="48" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="420" y="53" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="438" y="53" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">along each row</text>
+<circle cx="32" cy="305" r="12" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="32" y="310" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">2</text>
+<text x="52" y="310" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">then down between the two orange points, 0.048 of the way (drawn larger here)</text>
+</svg>

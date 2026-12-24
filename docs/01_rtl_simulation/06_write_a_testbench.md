@@ -4,6 +4,8 @@ In this guide you write a testbench for `uart_tx` from an empty file, in three s
 
 A small module deserves its own test. Here you can make the bits 10 clock cycles long, so a byte takes microseconds and you can try many of them.
 
+![The parts of a testbench](images/testbench.svg)
+
 ## Step 1: make it move
 
 A testbench is a module without ports. It creates the clock, connects the design and drives its inputs. Save this as `work/sim_tx/tb_uart_tx.v`:

@@ -13,6 +13,10 @@ LATCHES y_reg
 Reports are in work/syn_mistakes
 ```
 
+![Three mistakes and the circuits they make](images/mistakes.svg)
+
+Each of them has a section below.
+
 ## 1. A latch you didn't ask for
 
 ```verilog

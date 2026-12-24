@@ -19,6 +19,10 @@ view wave
 wave zoom full
 ```
 
+![The eight states of mem_ctrl](images/fsm.svg)
+
+Keep this drawing next to the waveform.
+
 ![One write and one read](images/write_read.png)
 
 This is one write followed by one read. Follow it from left to right:

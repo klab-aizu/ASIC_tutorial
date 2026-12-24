@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="249" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="50" y="90" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">rxd</text>
+<rect x="156" y="56" width="66" height="62" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="0"/>
+<rect x="750" y="56" width="66" height="62" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="0"/>
+<polyline points="90,70 154.5,70 157.5,104 220.5,104 223.5,70 418.5,70 421.5,104 484.5,104 487.5,70 550.5,70 553.5,104 616.5,104 619.5,70 682.5,70 685.5,104 748.5,104 751.5,70 882,70" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="123" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">rest</text>
+<text x="123" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#64748b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="189" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">start</text>
+<text x="189" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#64748b" text-anchor="middle" xml:space="preserve">0</text>
+<text x="255" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 0</text>
+<text x="255" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="321" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 1</text>
+<text x="321" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="387" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 2</text>
+<text x="387" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="453" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 3</text>
+<text x="453" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<text x="519" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 4</text>
+<text x="519" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="585" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 5</text>
+<text x="585" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<text x="651" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 6</text>
+<text x="651" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<text x="717" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">bit 7</text>
+<text x="717" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<text x="783" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">stop</text>
+<text x="783" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#64748b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="849" y="42" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">rest</text>
+<text x="849" y="136" font-family="Consolas,Menlo,monospace" font-size="17" fill="#64748b" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="189" cy="104" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="255" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="321" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="387" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="453" cy="104" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="519" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="585" cy="104" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="651" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="717" cy="104" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="783" cy="70" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<polyline points="288,168 354,168" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="321" y="186" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">434 clock cycles</text>
+<circle cx="486" cy="164" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<text x="498" y="169" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">the receiver looks at the line in the middle of each bit</text>
+<text x="222" y="224" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="start" xml:space="preserve">bit 7 to bit 0:  0101 0111  =  57 hex  =  W</text>
+</svg>

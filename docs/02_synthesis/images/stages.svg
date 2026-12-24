@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="289" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="20" y="24" width="194" height="170" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="117" y="48" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">elaborate</text>
+<text x="117" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">Verilog becomes flip-flops</text>
+<text x="117" y="238.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">and operations</text>
+<text x="117" y="272" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">568 instances</text>
+<polyline points="216,108 238,108" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="242" y="24" width="194" height="170" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="339" y="48" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">syn_generic</text>
+<text x="339" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">the same logic,</text>
+<text x="339" y="238.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">without duplicates</text>
+<text x="339" y="272" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">526 instances</text>
+<polyline points="438,108 460,108" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="464" y="24" width="194" height="170" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="561" y="48" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">syn_map</text>
+<text x="561" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">real cells from</text>
+<text x="561" y="238.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">the library</text>
+<text x="561" y="272" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">450 instances</text>
+<polyline points="660,108 682,108" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<rect x="686" y="24" width="194" height="170" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="783" y="48" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">syn_opt</text>
+<text x="783" y="222" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">other sizes,</text>
+<text x="783" y="238.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">fewer cells</text>
+<text x="783" y="272" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">448 instances</text>
+<rect x="40" y="74" width="60" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="70" y="97.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">==</text>
+<rect x="40" y="134" width="60" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="70" y="157.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">+ 1</text>
+<path d="M125,84 l30,14 v50 l-30,14 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="172" y="100" width="30" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="187" y="125.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">FF</text>
+<polyline points="100,92 112,92 112,108 125,108" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="100,152 112,152 112,138 125,138" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="155,122 172,122" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<path d="M267,76 h26 a20,20 0 0 1 0,40 h-26 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<path d="M267,134 q13.44,20 0,40 q33.6,0 48,-20 q-14.4,-20 -48,-20 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<path d="M334,104 h26 a20,20 0 0 1 0,40 h-26 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="396" y="104" width="30" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="411" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">FF</text>
+<polyline points="313,96 324,96 324,114 334,114" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="315,154 324,154 324,134 334,134" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="380,124 396,124" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<path d="M486,72 h26 a20,20 0 0 1 0,40 h-26 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="537" cy="92" r="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="509" y="126" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">nand2_1</text>
+<path d="M486,134 q13.44,20 0,40 q33.6,0 48,-20 q-14.4,-20 -48,-20 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="539" cy="154" r="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="512" y="188" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">nor2_1</text>
+<path d="M562,98 q13.44,20 0,40 q33.6,0 48,-20 q-14.4,-20 -48,-20 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="582" y="152" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2_0</text>
+<rect x="620" y="97" width="32" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="636" y="121.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">dfr</text>
+<polyline points="542,92 554,92 554,108 568,108" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="546,156 556,156 556,128 568,128" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="610,118 620,118" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<path d="M708,72 h26 a20,20 0 0 1 0,40 h-26 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="759" cy="92" r="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="731" y="126" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">nand2_1</text>
+<path d="M708,134 q15.68,23 0,46 q39.2,0 56,-23 q-16.8,-23 -56,-23 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="769" cy="157" r="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="734" y="190" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#dc2626" text-anchor="middle" xml:space="preserve">nor2_2</text>
+<path d="M784,98 q13.44,20 0,40 q33.6,0 48,-20 q-14.4,-20 -48,-20 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="804" y="152" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2_0</text>
+<rect x="842" y="97" width="32" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="858" y="121.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">dfr</text>
+<polyline points="764,92 776,92 776,108 790,108" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="776,156 778,156 778,128 790,128" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="832,118 842,118" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+</svg>

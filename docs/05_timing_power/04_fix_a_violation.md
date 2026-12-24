@@ -61,6 +61,8 @@ The second report counts how many failing paths go through each cell. Six cells 
 
 The last one is a buffer that Innovus added. It drives 24 cells, and 0.94 ns is a lot for a buffer.
 
+![The delays along the slowest path](images/failing_path.svg)
+
 ## Try it before you do it
 
 PrimeTime can replace a cell in memory and calculate the timing again at once:
@@ -133,6 +135,8 @@ SLACK ss_100C_1v60 setup 0.090331 hold 0.594391
 ```
 
 PrimeTime predicted 0.092 ns, and the real layout has 0.090 ns. Hold is still fine. For a real chip you would now also repeat DRC, LVS and the gate-level simulation, because the layout has changed.
+
+![The steps of this lab](images/eco_loop.svg)
 
 ## Exercises
 

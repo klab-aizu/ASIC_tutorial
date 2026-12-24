@@ -16,6 +16,8 @@ The factory prints the shapes with light and etches them. The result is never ex
 | smallest area | met2: 0.0676 µm² | the small piece can come off during etching |
 | distance between N-wells | 1.27 µm | current can flow from one well to the other |
 
+![The five rules as drawings](images/drc_rules.svg)
+
 A layout that breaks a rule isn't certain to fail. But the factory promises nothing for it, and usually won't accept it.
 
 The full list is in the [SKY130 documentation](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html). Rules have names such as `met2.1`, and the tools print these names.

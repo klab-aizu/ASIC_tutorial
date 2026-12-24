@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="299" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="24" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Write DEADBEEF to address 00</text>
+<text x="24" y="70" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">PC sends</text>
+<rect x="130" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="167" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">W 57</text>
+<rect x="208" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="245" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">00</text>
+<rect x="286" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="323" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">EF</text>
+<rect x="364" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="401" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">BE</text>
+<rect x="442" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="479" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">AD</text>
+<rect x="520" y="48" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="557" y="69.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DE</text>
+<text x="24" y="114" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">chip sends</text>
+<rect x="598" y="92" width="74" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="635" y="113.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">K 4B</text>
+<text x="247" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">address</text>
+<text x="442" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">data, lowest byte first</text>
+<text x="637" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">done</text>
+<polyline points="290,134 590,134" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210,134 282,134" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="24" y="192" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Read address 00</text>
+<text x="24" y="230" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">PC sends</text>
+<rect x="130" y="208" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="167" y="229.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">R 52</text>
+<rect x="208" y="208" width="74" height="34" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="245" y="229.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">00</text>
+<text x="24" y="274" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">chip sends</text>
+<rect x="286" y="252" width="74" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="323" y="273.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">EF</text>
+<rect x="364" y="252" width="74" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="401" y="273.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">BE</text>
+<rect x="442" y="252" width="74" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="479" y="273.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">AD</text>
+<rect x="520" y="252" width="74" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="557" y="273.9" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">DE</text>
+<polyline points="700,270 860,270" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="780" y="292" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">time</text>
+</svg>

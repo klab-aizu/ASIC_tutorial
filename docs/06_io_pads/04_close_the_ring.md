@@ -85,6 +85,8 @@ The piece between the gaps has the top left corner and the pads `rxd`, `clk` and
 
 12 rails run through the ring. The connection cells join `VCCHIB` to `VCCD` and `VSWITCH` to `VDDIO`, so these are 10 nets. Each of them is now in two pieces.
 
+![A ring with one gap and with two](images/ring_break.svg)
+
 </details>
 
 ## Problems you may meet in your own chip

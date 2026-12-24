@@ -123,6 +123,8 @@ This step repairs what is left: paths that are too slow, outputs with too much l
 | `syn_map` | 450 | 140 | yes |
 | `syn_opt` | 448 | 140 | yes |
 
+![The circuit after each stage](images/stages.svg)
+
 ## 7. Save the result
 
 ```tcl

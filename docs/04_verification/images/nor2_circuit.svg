@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="359" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="150,34 330,34" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="342" y="39" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" xml:space="preserve">VPWR</text>
+<polyline points="230,34 230,44" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,44 230,60 218,60 218,88 230,88 230,104" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="211,60 211,88" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="205" cy="74" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<polyline points="200,74 186,74" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,118 230,134 218,134 218,162 230,162 230,178" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="211,134 211,162" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="205" cy="148" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<polyline points="200,148 186,148" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,104 230,118" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,178 230,212" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="230" cy="200" r="4" fill="#1f2937" stroke="#1f2937" stroke-width="1.6"/>
+<polyline points="170,212 310,212" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="170,212 170,228 158,228 158,256 170,256 170,272" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="151,228 151,256" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="151,242 126,242" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="310,212 310,228 298,228 298,256 310,256 310,272" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="291,228 291,256" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="291,242 266,242" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="170,272 170,292" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="310,272 310,292" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,292 350,292" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<text x="362" y="297" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">VGND</text>
+<polyline points="230,200 400,200" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="412" y="205" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Y</text>
+<text x="178" y="79" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">A</text>
+<text x="178" y="153" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">B</text>
+<text x="118" y="247" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">A</text>
+<text x="258" y="247" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">B</text>
+<text x="246" y="78" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">two PMOS in series</text>
+<text x="246" y="114" font-family="Consolas,Menlo,monospace" font-size="12" fill="#7c3aed" text-anchor="start" xml:space="preserve">a_109_297#, no contact</text>
+<text x="230" y="330" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">two NMOS in parallel</text>
+<text x="520" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">Read it like this</text>
+<text x="520" y="90" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Y is 1 only if both PMOS conduct:</text>
+<text x="520" y="108.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">A = 0 and B = 0.</text>
+<text x="520" y="126.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve"></text>
+<text x="520" y="144.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">Y is 0 if one NMOS conducts:</text>
+<text x="520" y="162.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">A = 1 or B = 1.</text>
+<rect x="520" y="212" width="52" height="26" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="546" y="229.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">A</text>
+<rect x="572" y="212" width="52" height="26" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="598" y="229.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">B</text>
+<rect x="624" y="212" width="52" height="26" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="650" y="229.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Y</text>
+<rect x="520" y="238" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="546" y="255.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="572" y="238" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="598" y="255.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="624" y="238" width="52" height="26" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="650" y="255.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="520" y="264" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="546" y="281.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="572" y="264" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="598" y="281.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="624" y="264" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="650" y="281.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="520" y="290" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="546" y="307.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="572" y="290" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="598" y="307.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="624" y="290" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="650" y="307.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="520" y="316" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="546" y="333.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="572" y="316" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="598" y="333.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="624" y="316" width="52" height="26" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="650" y="333.55" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">0</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="239" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="80" y="78" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">rxd</text>
+<polyline points="90,56 130,56 130,90" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="130,90 200.5,90 203.5,56 416.5,56 419.5,90 488.5,90 491.5,56 560.5,56 563.5,90 632.5,90 635.5,56 704.5,56 707.5,90 776.5,90 779.5,56 850,56" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="166" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">start</text>
+<text x="238" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 0</text>
+<text x="310" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 1</text>
+<text x="382" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 2</text>
+<text x="454" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 3</text>
+<text x="526" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 4</text>
+<text x="598" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 5</text>
+<text x="670" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 6</text>
+<text x="742" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">bit 7</text>
+<text x="814" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">stop</text>
+<polyline points="166,150 166,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="166" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<polyline points="238,150 238,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="238" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="310,150 310,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="310" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="382,150 382,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="382" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="454,150 454,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="454" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<polyline points="526,150 526,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="526" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="598,150 598,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="598" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<polyline points="670,150 670,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="670" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="742,150 742,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="742" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">0</text>
+<polyline points="814,150 814,100" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="814" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">1</text>
+<polyline points="130,196 166,196" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="148" y="214" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">217</text>
+<polyline points="166,196 238,196" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="202" y="214" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">434</text>
+<polyline points="238,196 310,196" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="274" y="214" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">434</text>
+<text x="324.4" y="201" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">clock cycles</text>
+</svg>

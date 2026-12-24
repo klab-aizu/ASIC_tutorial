@@ -10,6 +10,8 @@ routeDesign
 
 The router works in two passes. Global routing decides roughly which way each wire goes, tile by tile. Detailed routing then draws the exact shapes on the tracks and repairs violations until none are left. The output in the terminal shows the number of violations after each pass going down to 0.
 
+![Global routing and detailed routing](images/routing_steps.svg)
+
 ![Finished layout](images/routed.png)
 
 ![Routed cells below the RAM](images/routed_zoom.png)
@@ -51,6 +53,8 @@ A wire has a resistance and a capacitance. Calculate both for this one:
 
 With the vias it is roughly 30 ohm. Innovus extracts a capacitance of 5.7 fF for this net. Resistance times capacitance gives 30 ohm x 5.7 fF = 0.17 ps, or 0.00017 ns. That is far below the delay of a single gate.
 
+![The wire of ram_dout[6], and the resistor and capacitor that stand for it](images/wire_rc.svg)
+
 So does the wire not matter? It does, through its capacitance. The cell that drives the wire has to charge it, and you know from the [delay table](../02_synthesis/04_read_timing.md) that more load means more delay. In a small block, wires slow down the cells that drive them. Only on wires of a millimetre or more does the resistance become important, and then you add buffers along the way.
 
 ## Antennas
@@ -58,6 +62,8 @@ So does the wire not matter? It does, through its capacitance. The cell that dri
 During manufacturing, a wire is etched while its upper layers don't exist yet. It can collect charge like an antenna. If it is connected to a transistor gate and to nothing else, the charge can break through the thin gate oxide.
 
 The router avoids this by changing to a higher layer near the gate, or by adding a diode that lets the charge flow off. We allowed it to add diodes. This design didn't need any.
+
+![How charge reaches a gate, and two ways to prevent it](images/antenna.svg)
 
 ## Finish
 

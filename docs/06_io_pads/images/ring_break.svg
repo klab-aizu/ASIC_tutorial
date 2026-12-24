@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="419" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="226" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">One gap: every rail is still one net</text>
+<rect x="40" y="46" width="372.4" height="344.4" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="110" y="116" width="232.4" height="204.4" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="128.2" y="134.2" width="196" height="168" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="319" width="70" height="71.4" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="341" y="320.4" width="71.4" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="342.4" y="46" width="70" height="71.4" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="40" y="46" width="71.4" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="40" y="268.6" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="218.2" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="40" y="188.8" width="69.3" height="7" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="40" y="138.4" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="343.1" y="271.05" width="69.3" height="26.25" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="338.55" y="219.95" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="343.1" y="189.85" width="69.3" height="7" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="343.1" y="140.5" width="69.3" height="26.25" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="139.05" y="321.1" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="194.35" y="321.1" width="7" height="69.3" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="230.4" y="321.1" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="285.7" y="321.1" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="140.45" y="46" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="195.75" y="46" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="251.05" y="46" width="7" height="69.3" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="287.1" y="46" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<polyline points="145,81 377.4,81 377.4,355.4 75,355.4 75,81 135.9,81" fill="none" stroke="#15803d" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="140.45" cy="81" r="13" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="132.4" y="157.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">rxd</text>
+<text x="132.4" y="237.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">clk</text>
+<text x="132.4" y="287.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">rst_n</text>
+<text x="666" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">Two gaps: every rail is in two pieces</text>
+<rect x="480" y="46" width="372.4" height="344.4" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="550" y="116" width="232.4" height="204.4" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="568.2" y="134.2" width="196" height="168" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="480" y="319" width="70" height="71.4" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="781" y="320.4" width="71.4" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="782.4" y="46" width="70" height="71.4" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="480" y="46" width="71.4" height="70" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<rect x="480" y="268.6" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="480" y="218.2" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="480" y="188.8" width="69.3" height="7" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="480" y="138.4" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="783.1" y="271.05" width="69.3" height="26.25" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="778.55" y="219.95" width="73.85" height="28" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="783.1" y="189.85" width="69.3" height="7" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="783.1" y="140.5" width="69.3" height="26.25" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="579.05" y="321.1" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="634.35" y="321.1" width="7" height="69.3" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="670.4" y="321.1" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="725.7" y="321.1" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="580.45" y="46" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="635.75" y="46" width="26.25" height="69.3" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="691.05" y="46" width="7" height="69.3" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="727.1" y="46" width="26.25" height="69.3" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<polyline points="585,81 817.4,81 817.4,355.4 515,355.4 515,320.4" fill="none" stroke="#15803d" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="515,309.9 515,81 575.9,81" fill="none" stroke="#dc2626" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="580.45" cy="81" r="13" fill="none" stroke="#dc2626" stroke-width="3"/>
+<circle cx="515" cy="315.5" r="13" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="572.4" y="157.4" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="600" xml:space="preserve">rxd</text>
+<text x="572.4" y="237.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="600" xml:space="preserve">clk</text>
+<text x="572.4" y="287.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="600" xml:space="preserve">rst_n</text>
+<text x="666" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">no supply pad on</text>
+<text x="666" y="244.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">the red piece</text>
+<text x="226" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">the current takes</text>
+<text x="226" y="244.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">the other way</text>
+</svg>

@@ -54,6 +54,8 @@ Second, will the wires fit? Innovus divides the chip into small tiles, estimates
 reportCongestion -overflow
 ```
 
+![An example: tiles with the number of wires and tracks](images/congestion.svg)
+
 We get an overflow of 0.01%, which is only 3 places on the whole chip. The white marks below the RAM in the pictures show them. This is no problem. With a few percent, routing would get slow and leave errors. Then you would go back to the floorplan and give the cells more room.
 
 Third, is it still fast enough?

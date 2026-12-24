@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="309" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="210" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Without a clock gate</text>
+<text x="680" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">With a clock gate</text>
+<polyline points="440,16 440,294" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<path d="M120,80 l30,14 v56 l-30,14 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="230" y="92" width="64" height="76" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="237" y="117" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">D</text>
+<text x="287" y="117" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">Q</text>
+<path d="M230,143 l10,7 l-10,7" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<text x="262" y="84" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">register</text>
+<polyline points="150,113 226,113" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a3)"/>
+<polyline points="60,104 120,104" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="54" y="109" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">new</text>
+<polyline points="294,113 350,113 350,210 90,210 90,140 120,140" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="222" y="228" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="start" xml:space="preserve">the old value goes around</text>
+<polyline points="135,60 135,87" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="135" y="54" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">enable</text>
+<polyline points="60,262 212,262 212,143 230,143" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="54" y="267" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">clk</text>
+<text x="230" y="267" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="start" xml:space="preserve">an edge in every cycle</text>
+<rect x="760" y="92" width="64" height="76" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="767" y="117" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">D</text>
+<text x="817" y="117" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">Q</text>
+<path d="M760,143 l10,7 l-10,7" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<text x="792" y="84" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">register</text>
+<polyline points="560,113 756,113" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a3)"/>
+<text x="554" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">new</text>
+<rect x="520" y="172" width="190" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="615" y="298" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#64748b" text-anchor="middle" xml:space="preserve">sky130_fd_sc_hd__dlclkp</text>
+<rect x="540" y="186" width="58" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="569" y="210.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">latch</text>
+<path d="M640,206 h24 a22,22 0 0 1 0,44 h-24 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<polyline points="490,206 536,206" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="486" y="198" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" xml:space="preserve">enable</text>
+<polyline points="598,206 618,206 618,218 640,218" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="490,256 612,256 612,238 640,238" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="569,256 569,230" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="484" y="261" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">clk</text>
+<polyline points="686,228 735,228 735,143 760,143" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="742" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="start" xml:space="preserve">edges only</text>
+<text x="742" y="216.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="start" xml:space="preserve">when needed</text>
+</svg>

@@ -67,6 +67,8 @@ zoomBox [expr {$x1-3}] [expr {$y1-3}] [expr {$x2+3}] [expr {$y2+3}]
 
 So you always need both: DRC finds what touches and shouldn't, and connectivity finds what should touch and doesn't.
 
+![An open and a short, and which check finds them](images/open_short.svg)
+
 Leave Innovus without saving:
 
 ```tcl

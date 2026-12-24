@@ -2,15 +2,11 @@
 
 After this guide you know what the chip does, and you can predict what its signals should look like. You need that to judge a simulation.
 
-```
-          +---------+  bytes  +----------+  32-bit words  +-----------+
- rxd ---> | uart_rx | ------> |          | -------------> |  1 KB     |
-          +---------+         | mem_ctrl |                |  SRAM     |
- txd <--- | uart_tx | <------ |          | <------------- |  256 x 32 |
-          +---------+         +----------+                +-----------+
-```
+![The receiver and the transmitter on the left, the controller in the middle, the RAM on the right](images/block_diagram.svg)
 
 To store a word, the PC sends the letter `W`, an address and four data bytes, and the chip answers `K`. To read it, the PC sends `R` and the address, and the chip returns the four bytes. The answer to an unknown command or a damaged byte is `?`.
+
+![The bytes of a write and a read, in both directions](images/protocol.svg)
 
 There are 256 words, so one byte is enough for the address. Data goes lowest byte first: `DEADBEEF` travels as `EF BE AD DE`.
 
@@ -20,17 +16,15 @@ The code is in `design/rtl`. `uart_rx.v` and `uart_tx.v` handle the serial line 
 
 The line rests at 1. A byte starts with a 0 (the start bit), then come the eight data bits with the lowest one first, and a 1 at the end (the stop bit). This is the letter `W`, `57` in hex or `01010111` in binary:
 
-```
-rest  start  1  1  1  0  1  0  1  0  stop
-~~~~~|_____|~~~~~~~~|__|~~|__|~~|__|~~~~~
-            bit 0 ------------> bit 7
-```
+![The letter W on the serial line](images/uart_byte.svg)
 
 Read the data bits from right to left and you get `01010111` again.
 
 ## Serial timing
 
 The clock is 50 MHz and the line runs at 115200 baud, so one bit lasts 434 clock cycles. When the receiver sees the line drop, it waits half a bit to reach the middle of the start bit, then samples every 434 cycles. The PC's clock is never exactly the same as ours. Sampling in the middle of each bit leaves some margin for the difference.
+
+![The receiver samples in the middle of each bit](images/sampling.svg)
 
 `rxd` comes from outside the chip and can change right on our clock edge, so it first passes through two flip-flops, `s1` and `s2`.
 
@@ -52,6 +46,8 @@ On port 0, `csb0` is chip select and `web0` is write enable, both active low. Wi
 The RAM takes the address on the rising clock edge but puts the data out after the falling edge. That leaves the data half a cycle, 10 ns at 50 MHz, to reach the flip-flops in the controller. The timing chapter comes back to this path.
 
 In `mem_ctrl.v` an access takes three states. `ACCESS` pulls chip select low. The RAM sees that on the clock edge at the end of `WAIT`, and `CAPTURE` stores the data.
+
+![A read from the RAM, edge by edge](images/ram_timing.svg)
 
 ## Exercises
 

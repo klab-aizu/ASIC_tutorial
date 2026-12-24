@@ -34,6 +34,8 @@ Do the calculation yourself. The data has to arrive by 20000 - 298 - 250 = 19452
 
 The launch is at 10000 and not at 0, because the RAM puts its data out after the falling edge, in the middle of the cycle. A path like this has only half a period.
 
+![The path inside the clock cycle, and the delay of each cell](images/path_timeline.svg)
+
 ## The path
 
 ```
@@ -87,6 +89,8 @@ First go along each row to a load of 0.0031. That is (0.0031 - 0.00133) / (0.003
 Then go down between the rows to 0.243. That is (0.243 - 0.2236) / (0.6300 - 0.2236) = 0.048 of the way:
 
 - 0.1325 + 0.048 x 0.1017 = 0.1374 ns
+
+![The four table entries and the two steps between them](images/interpolate.svg)
 
 Genus says 137 ps. The other gates on the path work the same way. Innovus and PrimeTime read the same tables, but they use the real wires.
 

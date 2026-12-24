@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="309" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="155" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">The problem</text>
+<rect x="20" y="236" width="270" height="34" rx="0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="155" y="257.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">silicon</text>
+<rect x="50" y="226" width="40" height="8" rx="0" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+<rect x="50" y="206" width="40" height="20" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="70" y="220.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">gate</text>
+<rect x="65" y="150" width="10" height="56" rx="0" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="60" y="130" width="220" height="20" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="170" y="144.375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">long wire on met2</text>
+<text x="150" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="184" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="218" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="252" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="451" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Repair 1: a higher layer</text>
+<rect x="316" y="236" width="270" height="34" rx="0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="451" y="257.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">silicon</text>
+<rect x="346" y="226" width="40" height="8" rx="0" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+<rect x="346" y="206" width="40" height="20" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="366" y="220.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">gate</text>
+<rect x="361" y="150" width="10" height="56" rx="0" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>
+<polyline points="302,40 302,290" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<rect x="356" y="130" width="40" height="20" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="426" y="130" width="150" height="20" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="501" y="144.375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">long wire</text>
+<rect x="380" y="100" width="10" height="30" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
+<rect x="432" y="100" width="10" height="30" rx="0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
+<rect x="372" y="80" width="80" height="20" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="412" y="94.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">met3</text>
+<text x="476" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="504" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="532" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="560" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="747" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Repair 2: a diode</text>
+<rect x="612" y="236" width="270" height="34" rx="0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="747" y="257.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">silicon</text>
+<rect x="642" y="226" width="40" height="8" rx="0" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+<rect x="642" y="206" width="40" height="20" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="662" y="220.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">gate</text>
+<rect x="657" y="150" width="10" height="56" rx="0" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>
+<polyline points="598,40 598,290" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<rect x="652" y="130" width="220" height="20" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="762" y="144.375" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">long wire on met2</text>
+<text x="742" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="776" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="810" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<text x="844" y="118" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">+</text>
+<polyline points="40,190 40,224" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a6)"/>
+<text x="92" y="195" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="start" xml:space="preserve">charge breaks</text>
+<text x="92" y="211.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="start" xml:space="preserve">the thin oxide</text>
+<text x="408" y="192" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">met3 comes later. Until then</text>
+<text x="408" y="207.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">the charge cannot reach the gate.</text>
+<rect x="740" y="218" width="46" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="763" y="230.85" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" xml:space="preserve">diode</text>
+<rect x="758" y="150" width="10" height="68" rx="0" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>
+<polyline points="780,160 780,212" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a5)"/>
+<text x="792" y="190" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15803d" text-anchor="start" xml:space="preserve">charge</text>
+<text x="792" y="206.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15803d" text-anchor="start" xml:space="preserve">flows off</text>
+<text x="155" y="294" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">thin oxide in yellow</text>
+</svg>

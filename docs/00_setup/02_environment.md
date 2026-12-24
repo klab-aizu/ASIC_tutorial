@@ -73,6 +73,8 @@ Do this in every new terminal. `source` runs the file in your current shell, so 
 
 `env.sh` loads your `site.sh` and sets a few variables that all other scripts use:
 
+![site.sh and env.sh prepare the terminal for the tools](images/environment.svg)
+
 | Variable | Points to |
 |---|---|
 | `TUT_ROOT` | this repository |

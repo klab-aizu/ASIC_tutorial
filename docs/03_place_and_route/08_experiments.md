@@ -36,6 +36,10 @@ These are our results:
 | `hold_margin` | 7.817 | -0.000 | 20,223 | 609 | 0 |
 | `fast_clock` | -0.009 | 0.164 | 20,851 | 529 | 0 |
 
+![The normal layout and four of the experiments, with slack and wire length](images/experiments.svg)
+
+The drawing has only the experiments with another floorplan.
+
 ## A RAM that looks the wrong way
 
 In `ram_bottom` the data pins of the RAM point at the edge of the chip, where there is no room for cells. The layout needs 2.5 times as much wire and 100 more cells. 84 of them are buffers for the long wires. The slack drops by almost 2 ns.

@@ -72,7 +72,11 @@ The two blue bars are the supply rails on met1, `VPWR` at the top and `VGND` at 
 
 A transistor is where poly crosses the active silicon. Count the crossings: two in the upper green area and two in the lower one. The upper area lies in the N-well (the thin outline), so these two are PMOS. The lower two are NMOS.
 
+![A transistor from above and from the side](images/transistor.svg)
+
 Between the two gates in the upper area there is no contact. The two PMOS transistors are in series there. That is how a CMOS NOR works: the output only goes to 1 when both inputs are 0.
+
+![The circuit of the NOR gate](images/nor2_circuit.svg)
 
 You saw this same cell in the `.lib` file as a table of delays, and in the LEF file as a box with pins. Now you know all three views of it.
 

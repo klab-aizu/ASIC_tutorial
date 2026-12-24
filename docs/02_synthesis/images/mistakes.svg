@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="299" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="150" y="34" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">1. A latch</text>
+<text x="450" y="34" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">2. Two drivers</text>
+<text x="750" y="34" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">3. Nobody drives it</text>
+<polyline points="300,20 300,280" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="600,20 600,280" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<path d="M70,70 l34,14 v102 l-34,14 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<polyline points="44,92 70,92" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="38" y="97" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">a</text>
+<polyline points="44,120 70,120" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="38" y="125" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">b</text>
+<polyline points="44,148 70,148" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="38" y="153" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="end" xml:space="preserve">c</text>
+<polyline points="44,176 70,176" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="38" y="181" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="end" font-weight="600" xml:space="preserve">?</text>
+<polyline points="87,218 87,194" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="87" y="236" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">sel</text>
+<rect x="150" y="100" width="80" height="70" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="190" y="140.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">latch</text>
+<polyline points="104,135 146,135" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="230,135 262,135" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="272" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" xml:space="preserve">y</text>
+<text x="150" y="272" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">sel = 3 has no value, so y must be stored</text>
+<path d="M370,70 l0,34 l34,-17 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<path d="M370,160 l0,34 l34,-17 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="360" y="92" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">a = 1</text>
+<text x="360" y="182" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">b = 0</text>
+<polyline points="404,87 470,87 470,177 404,177" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="470,132 530,132" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="542" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" xml:space="preserve">z</text>
+<text x="478" y="100" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" xml:space="preserve">up</text>
+<text x="478" y="172" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" xml:space="preserve">down</text>
+<text x="450" y="236" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">the simulation shows X,</text>
+<text x="450" y="256" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">a real chip gets hot</text>
+<path d="M720,110 h31 a25,25 0 0 1 0,50 h-31 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<polyline points="660,124 720,124" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="660,146 720,146" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="776,135 830,135" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="650" y="128" font-family="Consolas,Menlo,monospace" font-size="13" fill="#dc2626" text-anchor="end" xml:space="preserve">unused</text>
+<text x="650" y="150" font-family="Consolas,Menlo,monospace" font-size="13" fill="#1f2937" text-anchor="end" xml:space="preserve">a</text>
+<text x="842" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" xml:space="preserve">w</text>
+<circle cx="664" cy="124" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="750" y="236" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">often a typing error</text>
+<text x="750" y="256" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">in the name of a wire</text>
+</svg>

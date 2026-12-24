@@ -25,6 +25,8 @@ With the typical corner added:
 
 Setup is worst in the slow corner, because the data arrives late. Hold is worst in the fast corner, because the new data arrives before the old data has been stored. Every chip has to pass both.
 
+![Setup and hold slack in the three corners](images/corner_slack.svg)
+
 You can lower the clock frequency to repair a setup problem on a finished chip. A hold problem stays, at any frequency. That makes hold the more dangerous one.
 
 ## Follow the hold path
@@ -75,6 +77,8 @@ report_timing -delay_type min -nosplit
 ```
 
 Now the slack is 0.141 ns. In a large chip with a long clock tree the difference can be many times larger, and it decides whether you have to repair hundreds of paths or none.
+
+![One buffer that both flip-flops share](images/crpr.svg)
 
 Where does a number like 5% come from? The foundry gives it, or a table with a value for each cell. The open SKY130 PDK has no such numbers, so our scripts don't use a derate. For a real chip, that is a gap.
 

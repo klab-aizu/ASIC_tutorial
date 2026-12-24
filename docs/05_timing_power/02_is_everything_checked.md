@@ -70,6 +70,8 @@ report_analysis_coverage -status_details untested -check_type setup -nosplit
 
 That adds up to 14. A constant never changes, so it can't arrive too late.
 
+![Checked paths, the false path, and the constant inputs](images/path_types.svg)
+
 ## Break it
 
 Now see what a serious mistake looks like. Remove the clock:

@@ -76,6 +76,8 @@ Coverage counts what was executed. It doesn't know whether anybody checked the r
 
 So also ask the opposite question: would the test notice a mistake? This script puts one bug at a time into the design and runs the test:
 
+![Break the design, run the test, and expect it to fail](images/mutation.svg)
+
 ```bash
 scripts/sim/run_mutation.sh
 ```

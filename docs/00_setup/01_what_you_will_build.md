@@ -10,15 +10,7 @@ The logic has fewer than 500 cells, so each tool finishes in seconds or minutes.
 
 ## The way
 
-```mermaid
-flowchart TD
-    A["Verilog (RTL)"] -->|"ModelSim: does it do the right thing?"| B["Verilog, tested"]
-    B -->|"Genus: synthesis"| C["Netlist: a list of gates"]
-    C -->|"Innovus: place and route"| D["Layout, wire data, delays"]
-    D -->|"ModelSim: with real delays"| E["Checked layout (GDS)"]
-    D -->|"Magic, Netgen: DRC and LVS"| E
-    D -->|"PrimeTime: timing and power"| E
-```
+![The steps from Verilog to the checked layout, with the tool for each](images/flow.svg)
 
 The name of the whole process is RTL to GDSII. RTL is the kind of Verilog you write, and GDSII is the file format a factory wants.
 

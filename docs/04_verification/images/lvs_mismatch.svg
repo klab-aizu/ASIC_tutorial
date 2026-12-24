@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="329" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="114" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Open</text>
+<text x="114" y="288" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">one net more</text>
+<text x="114" y="308" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">in the layout</text>
+<text x="14" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">netlist</text>
+<rect x="24" y="68" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="49" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="154" y="68" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="24" y="110" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="49" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="154" y="110" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="74,83 154,83" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="74,125 154,125" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="14" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">layout</text>
+<rect x="24" y="178" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="49" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="154" y="178" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="24" y="220" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="49" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="154" y="220" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="74,193 102,193" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="126,193 154,193" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="74,235 154,235" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="336" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Short</text>
+<polyline points="228,16 228,314" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="336" y="288" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">one net fewer</text>
+<text x="336" y="308" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">in the layout</text>
+<text x="236" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">netlist</text>
+<rect x="246" y="68" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="271" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="376" y="68" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="401" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="246" y="110" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="271" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="376" y="110" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="401" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="296,83 376,83" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="296,125 376,125" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">layout</text>
+<rect x="246" y="178" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="271" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="376" y="178" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="401" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="246" y="220" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="271" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="376" y="220" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="401" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="296,193 376,193" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="296,235 376,235" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="336,193 336,235" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<text x="558" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Swapped wires</text>
+<polyline points="450,16 450,314" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="558" y="288" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">the same number</text>
+<text x="558" y="308" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">wrong partners</text>
+<text x="458" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">netlist</text>
+<rect x="468" y="68" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="493" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="598" y="68" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="623" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="468" y="110" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="493" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="598" y="110" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="623" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="518,83 598,83" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="518,125 598,125" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="458" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">layout</text>
+<rect x="468" y="178" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="493" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="598" y="178" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="623" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<rect x="468" y="220" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="493" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">RAM</text>
+<rect x="598" y="220" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="623" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">or2</text>
+<polyline points="518,193 542,193 574,235 598,235" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="518,235 542,235 574,193 598,193" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="780" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Wrong cell</text>
+<polyline points="672,16 672,314" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="780" y="288" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">the same number</text>
+<text x="780" y="308" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">another type</text>
+<text x="680" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">netlist</text>
+<rect x="690" y="68" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="715" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">reg</text>
+<rect x="820" y="68" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="845" y="87.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">nand2</text>
+<rect x="690" y="110" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="715" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">reg</text>
+<rect x="820" y="110" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="845" y="129.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">inv</text>
+<polyline points="740,83 820,83" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="740,125 820,125" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="680" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">layout</text>
+<rect x="690" y="178" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="715" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">reg</text>
+<rect x="820" y="178" width="50" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="845" y="197.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">nor2</text>
+<rect x="690" y="220" width="50" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="715" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">reg</text>
+<rect x="820" y="220" width="50" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="845" y="239.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">inv</text>
+<polyline points="740,193 820,193" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="740,235 820,235" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+</svg>

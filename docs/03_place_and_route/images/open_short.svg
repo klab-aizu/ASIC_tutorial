@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="269" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="220" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Open: something is missing</text>
+<rect x="30" y="70" width="390" height="18" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="30" y="130" width="390" height="18" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<text x="36" y="62" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">ram_dout[5]</text>
+<text x="36" y="122" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">ram_dout[6]</text>
+<rect x="230" y="127" width="40" height="24" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="0"/>
+<circle cx="250" cy="139" r="30" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="220" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" xml:space="preserve">DRC finds nothing</text>
+<text x="220" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" xml:space="preserve">Connectivity finds it</text>
+<text x="670" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Short: something is too much</text>
+<rect x="480" y="70" width="390" height="18" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="480" y="130" width="390" height="18" rx="0" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6"/>
+<text x="486" y="62" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">ram_dout[5]</text>
+<text x="486" y="122" font-family="Consolas,Menlo,monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">ram_dout[6]</text>
+<rect x="686" y="86" width="20" height="46" rx="0" fill="#fca5a5" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="696" cy="110" r="36" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="670" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" xml:space="preserve">DRC finds it</text>
+<text x="670" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="middle" xml:space="preserve">LVS finds it too</text>
+<polyline points="450,20 450,250" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+</svg>

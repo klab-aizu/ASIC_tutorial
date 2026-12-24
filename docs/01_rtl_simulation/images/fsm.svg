@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="329" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="140,150 196,150" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="170" y="140" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">W or R</text>
+<path d="M280,128 L360,84" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="0" y="0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve"></text>
+<text x="300" y="92" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="end" xml:space="preserve">after W</text>
+<polyline points="300,150 506,150" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="400" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">after R</text>
+<path d="M460,78 L530,126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="505" y="92" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">4 bytes are here</text>
+<polyline points="610,150 636,150" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="0" y="0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve"></text>
+<polyline points="740,150 766,150" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="0" y="0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve"></text>
+<path d="M812,174 L738,254" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="0" y="0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve"></text>
+<path d="M638,262 L468,262" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="550" y="250" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">start a byte</text>
+<path d="M464,280 L634,280" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="550" y="300" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">more bytes</text>
+<path d="M356,264 L116,178" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a0)"/>
+<text x="268" y="212" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">last byte is out</text>
+<path d="M90,174 C100,340 560,345 660,296" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#a6)" stroke-dasharray="6 4"/>
+<text x="150" y="318" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="start" xml:space="preserve">unknown command</text>
+<rect x="38" y="126" width="104" height="48" rx="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="90" y="154.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">IDLE</text>
+<rect x="198" y="126" width="104" height="48" rx="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="250" y="154.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">ADDR</text>
+<rect x="358" y="46" width="104" height="48" rx="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="410" y="74.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">WDATA</text>
+<rect x="508" y="126" width="104" height="48" rx="24" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="560" y="154.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">ACCESS</text>
+<rect x="638" y="126" width="104" height="48" rx="24" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="690" y="154.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">WAIT</text>
+<rect x="768" y="126" width="104" height="48" rx="24" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="820" y="154.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">CAPTURE</text>
+<rect x="638" y="246" width="104" height="48" rx="24" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="690" y="274.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">SEND</text>
+<rect x="358" y="246" width="104" height="48" rx="24" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="410" y="274.725" font-family="Consolas,Menlo,monospace" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">SENDING</text>
+<text x="690" y="40" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" xml:space="preserve">orange: one clock cycle each, talks to the RAM</text>
+<text x="690" y="60" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">blue: waits for the PC      green: sends the reply</text>
+<text x="872" y="290" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="end" xml:space="preserve">a damaged byte: from</text>
+<text x="872" y="306.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#dc2626" text-anchor="end" xml:space="preserve">every state to SEND</text>
+</svg>

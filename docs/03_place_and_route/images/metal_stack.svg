@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="369" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="215" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Cut through the chip</text>
+<text x="610" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">From above</text>
+<text x="62" y="73" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ea580c" text-anchor="end" font-weight="600" xml:space="preserve">met5</text>
+<rect x="80" y="50" width="270" height="26" rx="1" fill="#ea580c" stroke="#ea580c" stroke-width="1.6"/>
+<text x="62" y="123" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="end" font-weight="600" xml:space="preserve">met4</text>
+<rect x="100" y="104" width="30" height="22" rx="1" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="180" y="104" width="30" height="22" rx="1" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="260" y="104" width="30" height="22" rx="1" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="320" y="104" width="30" height="22" rx="1" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<text x="62" y="171" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ca8a04" text-anchor="end" font-weight="600" xml:space="preserve">met3</text>
+<rect x="80" y="152" width="270" height="22" rx="1" fill="#ca8a04" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="62" y="211" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="end" font-weight="600" xml:space="preserve">met2</text>
+<rect x="100" y="200" width="16" height="14" rx="1" fill="#15803d" stroke="#15803d" stroke-width="1.6"/>
+<rect x="180" y="200" width="16" height="14" rx="1" fill="#15803d" stroke="#15803d" stroke-width="1.6"/>
+<rect x="260" y="200" width="16" height="14" rx="1" fill="#15803d" stroke="#15803d" stroke-width="1.6"/>
+<rect x="320" y="200" width="16" height="14" rx="1" fill="#15803d" stroke="#15803d" stroke-width="1.6"/>
+<text x="62" y="251" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#2563eb" text-anchor="end" font-weight="600" xml:space="preserve">met1</text>
+<rect x="80" y="240" width="270" height="14" rx="1" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="62" y="285" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#7c3aed" text-anchor="end" font-weight="600" xml:space="preserve">li1</text>
+<rect x="100" y="278" width="16" height="10" rx="1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="180" y="278" width="16" height="10" rx="1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="260" y="278" width="16" height="10" rx="1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="320" y="278" width="16" height="10" rx="1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="185" y="76" width="20" height="28" rx="0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<rect x="187" y="126" width="14" height="26" rx="0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<rect x="183" y="174" width="9" height="26" rx="0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<rect x="183" y="214" width="9" height="26" rx="0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<rect x="183" y="254" width="9" height="24" rx="0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<text x="215" y="146" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="start" xml:space="preserve">via</text>
+<rect x="80" y="306" width="270" height="30" rx="1" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="215" y="325.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">transistors</text>
+<text x="420" y="66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ea580c" text-anchor="start" font-weight="600" xml:space="preserve">met5</text>
+<polyline points="480,60 580,60" fill="none" stroke="#ea580c" stroke-width="13" stroke-linejoin="round"/>
+<text x="610" y="66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">horizontal</text>
+<text x="700" y="66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 1.60 um</text>
+<text x="805" y="66" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.0285 ohm</text>
+<text x="420" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="600" xml:space="preserve">met4</text>
+<polyline points="492,93 492,127" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="511,93 511,127" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="530,93 530,127" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="549,93 549,127" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="568,93 568,127" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<text x="610" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">vertical</text>
+<text x="700" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 0.30 um</text>
+<text x="805" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.047 ohm</text>
+<text x="420" y="166" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ca8a04" text-anchor="start" font-weight="600" xml:space="preserve">met3</text>
+<polyline points="480,152 580,152" fill="none" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,161 580,161" fill="none" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,170 580,170" fill="none" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+<text x="610" y="166" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">horizontal</text>
+<text x="700" y="166" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 0.30 um</text>
+<text x="805" y="166" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.047 ohm</text>
+<text x="420" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#15803d" text-anchor="start" font-weight="600" xml:space="preserve">met2</text>
+<polyline points="492,193 492,227" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="511,193 511,227" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="530,193 530,227" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="549,193 549,227" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="568,193 568,227" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<text x="610" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">vertical</text>
+<text x="700" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 0.14 um</text>
+<text x="805" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.125 ohm</text>
+<text x="420" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="600" xml:space="preserve">met1</text>
+<polyline points="480,252 580,252" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,261 580,261" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,270 580,270" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<text x="610" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">horizontal</text>
+<text x="700" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 0.14 um</text>
+<text x="805" y="266" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">0.125 ohm</text>
+<text x="420" y="316" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="600" xml:space="preserve">li1</text>
+<polyline points="492,293 492,327" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="511,293 511,327" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="530,293 530,327" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="549,293 549,327" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="568,293 568,327" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<text x="610" y="316" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" xml:space="preserve">vertical</text>
+<text x="700" y="316" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">width 0.17 um</text>
+<text x="805" y="316" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">12.8 ohm</text>
+<text x="845" y="350" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">resistance per square</text>
+</svg>

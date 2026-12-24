@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="319" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="90,270 560,270" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="90,270 90,30" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="330" y="303" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" xml:space="preserve">temperature</text>
+<text x="40" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" transform="rotate(-90 40 150)" xml:space="preserve">voltage</text>
+<polyline points="150,266 150,274" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="150" y="289" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">-40 °C</text>
+<polyline points="290,266 290,274" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="290" y="289" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">25 °C</text>
+<polyline points="470,266 470,274" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="470" y="289" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">100 °C</text>
+<polyline points="86,60 94,60" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="78" y="64" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">1.95 V</text>
+<polyline points="86,130 94,130" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="78" y="134" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">1.80 V</text>
+<polyline points="86,220 94,220" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="78" y="224" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">1.60 V</text>
+<circle cx="150" cy="60" r="11" fill="#15803d" stroke="#15803d" stroke-width="1.6"/>
+<text x="170" y="65" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">ff_n40C_1v95</text>
+<circle cx="290" cy="130" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<text x="310" y="135" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">tt_025C_1v80</text>
+<circle cx="470" cy="220" r="11" fill="#dc2626" stroke="#dc2626" stroke-width="1.6"/>
+<text x="490" y="225" font-family="Consolas,Menlo,monospace" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">ss_100C_1v60</text>
+<polyline points="175,80 450,208" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<text x="345" y="98" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="start" xml:space="preserve">every cell gets slower</text>
+<rect x="600" y="28" width="80" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="640" y="52.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">fast</text>
+<text x="692" y="43" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Data can arrive too early.</text>
+<text x="692" y="59.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Here we check hold.</text>
+<rect x="600" y="118" width="80" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="640" y="142.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">typical</text>
+<text x="692" y="133" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">A chip on your desk.</text>
+<text x="692" y="149.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Here we calculate power.</text>
+<rect x="600" y="208" width="80" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="640" y="232.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">slow</text>
+<text x="692" y="223" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Data can arrive too late.</text>
+<text x="692" y="239.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">Here we check setup.</text>
+</svg>

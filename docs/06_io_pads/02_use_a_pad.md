@@ -39,6 +39,8 @@ OE_N = 0: the chip drives the pad
 | `110` | strong output | `txd` |
 | `111` | weak output | slow signals with little noise |
 
+![Four of the eight drive modes](images/drive_modes.svg)
+
 The second part of the output has the pad as an input:
 
 ```
@@ -71,6 +73,8 @@ Both drive: DM = 110, OUT = 0, and the board sends 1
 `ENABLE_H`, `HLD_H_N` and three others belong to the 3.3 V side. If you tie such a pin to 1 in the usual way, synthesis takes a 1.8 V cell for it, and 1.8 V is not a clear 1 for a 3.3 V circuit. The simulation would still pass, because Verilog has no voltages.
 
 The pad has two outputs for this, `TIE_HI_ESD` and `TIE_LO_ESD`. We wire them back to the `_H` pins of the same pad:
+
+![A tie cell gives 1.8 V, the output of the pad gives 3.3 V](images/tie_loop.svg)
 
 ```verilog
 .ENABLE_H(hi), .HLD_H_N(hi), .ENABLE_VDDA_H(hi), .ENABLE_INP_H(lo), .ENABLE_VSWITCH_H(lo),

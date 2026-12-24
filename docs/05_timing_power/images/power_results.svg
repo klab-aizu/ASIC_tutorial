@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="289" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="110" y="50" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">normal</text>
+<rect x="126" y="24" width="393.299" height="38" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+<rect x="519.299" y="24" width="163.208" height="38" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="682.508" y="24" width="3.28934" height="38" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="697.797" y="49" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">1379 uW</text>
+<text x="110" y="104" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">regs</text>
+<rect x="126" y="78" width="393.299" height="38" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+<rect x="519.299" y="78" width="49.0558" height="38" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="568.355" y="78" width="3.49239" height="38" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="583.848" y="103" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">1098 uW</text>
+<text x="110" y="158" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">ram</text>
+<rect x="126" y="132" width="3.89848" height="38" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+<rect x="129.898" y="132" width="156.873" height="38" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="286.772" y="132" width="3.37056" height="38" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="302.142" y="157" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">404.2 uW</text>
+<text x="110" y="212" font-family="Consolas,Menlo,monospace" font-size="15" fill="#1f2937" text-anchor="end" font-weight="600" xml:space="preserve">both</text>
+<rect x="126" y="186" width="3.89848" height="38" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
+<rect x="129.898" y="186" width="48.2437" height="38" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="178.142" y="186" width="3.28934" height="38" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="193.431" y="211" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">136.4 uW</text>
+<rect x="126" y="250" width="16" height="16" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="150" y="263" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">RAM</text>
+<rect x="220" y="250" width="16" height="16" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="244" y="263" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">clock</text>
+<rect x="320" y="250" width="16" height="16" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="344" y="263" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve">registers and logic</text>
+</svg>

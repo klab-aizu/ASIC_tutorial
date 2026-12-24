@@ -31,4 +31,6 @@ The Verilog is in `design/`, the guides are in `docs/`, and `scripts/` has a fol
 
 ## Contributing
 
+The diagrams and the labels on the screenshots are made by scripts. [docs/figures](docs/figures/README.md) explains how to change or translate them.
+
 This repository is public. Keep PDK files, tool logs and licence settings out of it. `.gitignore` catches most of them, but check `git status` before you commit.

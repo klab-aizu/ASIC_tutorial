@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="269" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="40" y="36" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="84" y="73.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">3 / 10</text>
+<rect x="130" y="36" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="174" y="73.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">5 / 10</text>
+<rect x="220" y="36" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="264" y="73.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">6 / 10</text>
+<rect x="310" y="36" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="354" y="73.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">4 / 10</text>
+<rect x="40" y="102" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="84" y="139.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">6 / 10</text>
+<rect x="130" y="102" width="88" height="64" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="174" y="139.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">9 / 10</text>
+<rect x="220" y="102" width="88" height="64" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="264" y="139.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">12 / 10</text>
+<rect x="310" y="102" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="354" y="139.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">7 / 10</text>
+<rect x="40" y="168" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="84" y="205.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">4 / 10</text>
+<rect x="130" y="168" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="174" y="205.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">7 / 10</text>
+<rect x="220" y="168" width="88" height="64" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="264" y="205.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">8 / 10</text>
+<rect x="310" y="168" width="88" height="64" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="354" y="205.6" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">5 / 10</text>
+<text x="220" y="256" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">wires that want to cross / tracks</text>
+<rect x="480" y="60" width="30" height="24" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="524" y="77" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">there is room</text>
+<rect x="480" y="100" width="30" height="24" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="524" y="117" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">almost full</text>
+<rect x="480" y="140" width="30" height="24" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="524" y="157" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">overflow: two wires must go somewhere else</text>
+<text x="480" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">A few red tiles are normal. Many red tiles next to</text>
+<text x="480" y="217.55" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" xml:space="preserve">each other mean detours, and later violations.</text>
+</svg>

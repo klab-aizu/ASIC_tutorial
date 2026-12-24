@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="249" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="20" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600" xml:space="preserve">In the library</text>
+<rect x="40" y="54" width="60" height="120" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="48" y="62" width="44" height="40" rx="2" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="70" y="86.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">pad</text>
+<rect x="46" y="164" width="48" height="6" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="114" y="76" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ea580c" text-anchor="start" xml:space="preserve">outside</text>
+<text x="114" y="172" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#15803d" text-anchor="start" xml:space="preserve">pins to the core</text>
+<rect x="320" y="54" width="60" height="120" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="328" y="62" width="44" height="40" rx="2" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="350" y="86.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">pad</text>
+<rect x="326" y="164" width="48" height="6" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="350" y="204" font-family="Consolas,Menlo,monospace" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">R0</text>
+<text x="350" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">top side</text>
+<rect x="442" y="84" width="120" height="60" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="450" y="92" width="40" height="44" rx="2" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="470" y="118.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">pad</text>
+<rect x="552" y="90" width="6" height="48" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="502" y="204" font-family="Consolas,Menlo,monospace" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">R90</text>
+<text x="502" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">left side</text>
+<rect x="624" y="54" width="60" height="120" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="632" y="126" width="44" height="40" rx="2" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="654" y="150.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">pad</text>
+<rect x="630" y="58" width="48" height="6" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="654" y="204" font-family="Consolas,Menlo,monospace" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">R180</text>
+<text x="654" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">bottom side</text>
+<rect x="746" y="84" width="120" height="60" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="818" y="92" width="40" height="44" rx="2" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="838" y="118.2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" xml:space="preserve">pad</text>
+<rect x="750" y="90" width="6" height="48" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="806" y="204" font-family="Consolas,Menlo,monospace" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">R270</text>
+<text x="806" y="226" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">right side</text>
+<polyline points="250,20 250,230" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+</svg>

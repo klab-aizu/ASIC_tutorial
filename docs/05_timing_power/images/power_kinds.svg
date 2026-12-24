@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="349" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="155" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Switching</text>
+<polyline points="80,56 190,56" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="130,56 130,70" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,70 130,86 118,86 118,114 130,114 130,130" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="111,86 111,114" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="105" cy="100" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<polyline points="100,100 86,100" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,160 130,176 118,176 118,204 130,204 130,220" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="111,176 111,204" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="111,190 86,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,130 130,160" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,220 130,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80,240 240,240" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="86,100 86,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,145 220,145" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="220,145 220,184" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="204,184 236,184" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="204,192 236,192" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="220,192 220,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="242" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">C</text>
+<path d="M142,62 L142,136 L210,136 L210,176" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#a6)"/>
+<text x="155" y="276" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">the wire and the next gates</text>
+<text x="155" y="292.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">are charged: C x V² x f</text>
+<text x="155" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">only when the output changes</text>
+<polyline points="306,16 306,334" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<text x="451" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Internal</text>
+<polyline points="376,56 486,56" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="426,56 426,70" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="426,70 426,86 414,86 414,114 426,114 426,130" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="407,86 407,114" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="401" cy="100" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<polyline points="396,100 382,100" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="426,160 426,176 414,176 414,204 426,204 426,220" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="407,176 407,204" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="407,190 382,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="426,130 426,160" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="426,220 426,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="376,240 536,240" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="382,100 382,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="426,145 516,145" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,145 516,184" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="500,184 532,184" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="500,192 532,192" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="516,192 516,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="538" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">C</text>
+<path d="M438,62 L438,232" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#a6)"/>
+<text x="451" y="276" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">both transistors conduct for a</text>
+<text x="451" y="292.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">moment, and nodes inside charge</text>
+<text x="451" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">only when something changes</text>
+<polyline points="602,16 602,334" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+<text x="747" y="32" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Leakage</text>
+<polyline points="672,56 782,56" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="722,56 722,70" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="722,70 722,86 710,86 710,114 722,114 722,130" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="703,86 703,114" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="697" cy="100" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<polyline points="692,100 678,100" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="722,160 722,176 710,176 710,204 722,204 722,220" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="703,176 703,204" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="703,190 678,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="722,130 722,160" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="722,220 722,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="672,240 832,240" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="678,100 678,190" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="722,145 812,145" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="812,145 812,184" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="796,184 828,184" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="796,192 828,192" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="812,192 812,240" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+<text x="834" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#1f2937" text-anchor="start" xml:space="preserve">C</text>
+<path d="M734,62 L734,232" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#a6)" stroke-dasharray="2 6"/>
+<text x="747" y="276" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">a little current flows, even</text>
+<text x="747" y="292.9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">when nothing changes</text>
+<text x="747" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">all the time</text>
+</svg>

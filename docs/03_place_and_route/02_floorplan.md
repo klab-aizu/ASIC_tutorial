@@ -30,6 +30,8 @@ addHaloToBlock 8 8 8 8 u_ram
 
 `R0` means not rotated. `-fixed` stops later steps from moving it. The halo is a border of 8 um where no cells may go, so that wires can reach the pins.
 
+![Our floorplan with its dimensions](images/floorplan_dims.svg)
+
 ```tcl
 editPin -pin {clk rst_n rxd txd} -side Left -layer met3 -spreadType center -spacing 20 -fixedPin 1 -snap TRACK
 ```
@@ -50,6 +52,8 @@ addWellTap -cell ${CELL}tapvpwrvgnd_1 -cellInterval 26 -checkerBoard -prefix WEL
 ```
 
 The transistors sit in wells, and each well must be connected to the supply. SKY130 cells don't do this themselves, to save space. Tap cells do it for all their neighbours, so there must be one at regular distances in every row. Without them a well can float, and a short pulse can turn on a parasitic path from supply to ground (latch-up). It can destroy the chip.
+
+![The pattern of the tap cells, and a cut through one of them](images/tap_cells.svg)
 
 The end caps close each row on both sides, so that the last real cell has a proper neighbour.
 

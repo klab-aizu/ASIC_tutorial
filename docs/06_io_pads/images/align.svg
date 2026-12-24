@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="309" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="210" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#15803d" text-anchor="middle" font-weight="600" xml:space="preserve">Right: outer edges in line</text>
+<rect x="30" y="50" width="150" height="210" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="190" y="76" width="200" height="184" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="30" y="90" width="150" height="18" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="105" y="103.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VCCD</text>
+<rect x="190" y="90" width="200" height="18" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="290" y="103.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VCCD</text>
+<rect x="179" y="90" width="12" height="18" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="0"/>
+<rect x="30" y="118" width="150" height="18" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="105" y="131.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VDDIO</text>
+<rect x="190" y="118" width="200" height="18" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="290" y="131.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VDDIO</text>
+<rect x="179" y="118" width="12" height="18" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="0"/>
+<rect x="30" y="146" width="150" height="18" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="105" y="159.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSIO</text>
+<rect x="190" y="146" width="200" height="18" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="290" y="159.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSIO</text>
+<rect x="179" y="146" width="12" height="18" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0"/>
+<rect x="30" y="174" width="150" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="105" y="187.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSA</text>
+<rect x="190" y="174" width="200" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="290" y="187.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSA</text>
+<rect x="179" y="174" width="12" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="0"/>
+<text x="105" y="250" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">signal pad</text>
+<text x="290" y="228" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">supply pad or spacer</text>
+<text x="650" y="30" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="600" xml:space="preserve">Wrong: inner edges in line</text>
+<rect x="470" y="50" width="150" height="210" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="630" y="50" width="200" height="184" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="470" y="90" width="150" height="18" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="545" y="103.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VCCD</text>
+<rect x="630" y="64" width="200" height="18" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="730" y="77.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VCCD</text>
+<rect x="470" y="118" width="150" height="18" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="545" y="131.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VDDIO</text>
+<rect x="630" y="92" width="200" height="18" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="730" y="105.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VDDIO</text>
+<rect x="470" y="146" width="150" height="18" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="545" y="159.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSIO</text>
+<rect x="630" y="120" width="200" height="18" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="730" y="133.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSIO</text>
+<rect x="470" y="174" width="150" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="545" y="187.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSA</text>
+<rect x="630" y="148" width="200" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="730" y="161.025" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" xml:space="preserve">VSSA</text>
+<text x="545" y="250" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">signal pad</text>
+<text x="730" y="228" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" xml:space="preserve">supply pad or spacer</text>
+<polyline points="20,260 400,260" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="200" y="286" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">edge of the chip</text>
+<polyline points="460,50 840,50" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="650" y="286" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#dc2626" text-anchor="middle" xml:space="preserve">the rails do not meet, or meet the wrong one</text>
+<polyline points="398,52 398,74" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="406" y="68" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2937" text-anchor="start" xml:space="preserve"></text>
+<text x="406" y="68" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" xml:space="preserve">13 um</text>
+<polyline points="442,16 442,294" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>
+</svg>

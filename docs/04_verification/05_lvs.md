@@ -4,6 +4,8 @@ After this guide you know how a tool gets a circuit out of shapes, and you can r
 
 DRC doesn't know what the circuit is supposed to do. An empty chip passes it. LVS (layout versus schematic) finds out whether the shapes form the circuit in your netlist.
 
+![Two ways to the same circuit](images/lvs_flow.svg)
+
 ```bash
 scripts/verify/run_lvs.sh
 ```
@@ -70,6 +72,8 @@ Start with the two totals:
 | same | more than in the netlist | a net is open |
 | same | same | wrong connections, or a wrong cell |
 | different | | a cell is missing or extra |
+
+![Four mistakes, and what they do to the number of nets](images/lvs_mismatch.svg)
 
 Then search for `NET mismatches` and look at the few nets below it. Ignore the rest of the report until these are explained.
 

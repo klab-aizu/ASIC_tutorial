@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260"><defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f2937"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker></defs><rect x="0.5" y="0.5" width="899" height="259" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="20" y="30" width="170" height="64" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="105" y="58.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Layout (.gds)</text>
+<text x="105" y="77.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">shapes</text>
+<rect x="20" y="160" width="170" height="64" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="105" y="188.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Netlist (.v)</text>
+<text x="105" y="207.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">from Innovus</text>
+<rect x="270" y="30" width="190" height="64" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="365" y="58.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Magic</text>
+<text x="365" y="77.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">finds transistors and nets</text>
+<rect x="540" y="30" width="130" height="64" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="605" y="58.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Circuit</text>
+<text x="605" y="77.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">.spice</text>
+<rect x="540" y="160" width="130" height="64" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="605" y="188.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Circuit</text>
+<text x="605" y="207.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">with power pins</text>
+<rect x="740" y="90" width="140" height="74" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="810" y="123.8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600" xml:space="preserve">Netgen</text>
+<text x="810" y="142.3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#64748b" text-anchor="middle" xml:space="preserve">the same circuit?</text>
+<polyline points="190,62 266,62" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="460,62 536,62" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="190,192 536,192" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="670,62 810,62 810,86" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<polyline points="670,192 810,192 810,168" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="365" y="116" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">poly over silicon = transistor</text>
+<text x="365" y="132.25" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#64748b" text-anchor="middle" xml:space="preserve">shapes that touch = one net</text>
+</svg>
