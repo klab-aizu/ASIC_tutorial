@@ -18,6 +18,9 @@ def font(size):
 A = {
  '01_two_sums': [('v', 398, 20, 290), ('n', 520, 260, '2. first edge: 10 goes in', (400, 235)), ('v', 814, 20, 290), ('n', 700, 310, '3. fourth edge: the sum is complete', (812, 270)), ('n', 300, 310, '1. the sum is ready at once', (344, 204))],
  '01_adder_schematic': [('n', 60, 200, 'half adder', (178, 186)), ('n', 480, 30, 'three full adders', (380, 94), (505, 60), (620, 30)), ('n', 60, 90, 'a, b', (40, 125)), ('n', 830, 110, 's', (845, 74))],
+ '02_sum_not_cleared': [('n', 330, 262, '1. packet 1: the checksum is right', (490, 214)), ('n', 760, 262, '3. packet 2: wrong', (754, 224)), ('n', 545, 235, '2. sum starts at 152', (560, 168))],
+ '02_unknown_sum': [('n', 330, 225, 'sum has no value', (330, 170)), ('n', 640, 262, 'ok has no value either', (610, 222))],
+ '02_traffic_wave': [('v', 311, 20, 180), ('v', 325, 60, 180), ('n', 250, 200, '1. a car comes', (309, 178)), ('n', 460, 200, '2. the next edge changes the state', (328, 170)), ('n', 770, 220, '3. the timer starts at 0 in every state', (660, 108))],
 }
 
 def colours(im, pts):

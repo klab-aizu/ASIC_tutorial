@@ -1,0 +1,98 @@
+%%% sampling
+\foreach \y/\n in {2/clk,1/d,0/q} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\clk{0}{2}{5}{2}
+\draw (0,1)--(1.3,1)--(1.3,1.4)--(2.6,1.4)--(2.6,1)--(3.1,1)--(3.1,1.4)--(3.5,1.4)--(3.5,1)--(5.2,1)--(5.2,1.4)--(8.8,1.4)--(8.8,1)--(10,1);
+\draw (0,0)--(2.12,0)--(2.12,.4)--(4.12,.4)--(4.12,0)--(6.12,0)--(6.12,.4)--(10,.4);
+\foreach \x in {2,4,6,8} \draw[ext] (\x,-.2)--(\x,2.7);
+\node[sm] (p) at (3.3,-.55) {too short, never seen}; \draw[->] (p)--(3.3,.95);
+
+%%% setup_hold
+\foreach \y/\n in {1.6/clk,.4/d} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\draw (0,1.6)--(4,1.6)--(4,2)--(8,2);
+\fill[black!15] (2.6,.25) rectangle (4.7,.95); \draw[ext] (4,-.1)--(4,2.3); \draw[ext] (2.6,-.1)--(2.6,1); \draw[ext] (4.7,-.1)--(4.7,1);
+\bus{0}{1.9}{.4}{old value} \bus{1.9}{5.6}{.4}{\s{d} must not change here} \bus{5.6}{8}{.4}{next value}
+\draw[dim] (2.6,-.1)--(4,-.1) node[midway,below] {setup}; \draw[dim] (4,-.1)--(4.7,-.1) node[midway,below] {hold};
+
+%%% reg_path
+\dff{a}{0}{.3}{\s{a_reg}} \dff{b}{6.6}{.3}{\s{sum}} \node[blk,minimum width=26mm] (l) at (3.8,1.2) {adder}; \draw[->] (a-q)--(l); \draw[->] (l)--(b-d); \draw (-.9,-.4) node[left] {\s{clk}}--(6.2,-.4)|-(b-c); \fill (-.4,-.4) circle (1.1pt); \draw (-.4,-.4)|-(a-c); \draw (b-q)--++(.6,0); \draw (a-d)--++(-.5,0);
+\begin{scope}[yshift=-1.9cm]
+\draw[fill=black!18] (0,0) rectangle (.7,.6); \draw (.7,0) rectangle (7.1,.6) node[midway] {adder: 12.86 ns}; \draw[hat] (7.1,0) rectangle (7.6,.6);
+\node[sm,anchor=north] at (.35,-.05) {flip-flop\\0.54 ns}; \node[sm,anchor=north] at (7.35,-.05) {setup\\0.29 ns}; \draw[dim] (0,.85)--(7.6,.85) node[midway,fill=white] {shortest clock period: 13.70 ns};
+\end{scope}
+
+%%% shift_registers
+\foreach \n/\x in {a/1,b/3.6,c/6.2} \dff{g\n}{\x}{2.6}{\s{\n}}
+\draw[->] (.1,3.5) node[left] {\s{in}}--(ga-d); \draw[->] (ga-q)--(gb-d); \draw[->] (gb-q)--(gc-d); \draw[->] (gc-q)--++(.7,0); \node[sub,anchor=west] at (8.2,3.2) {(a) with \s{<=}};
+\foreach \n/\x in {a/1,b/3.6,c/6.2} {\dff{h\n}{\x}{0}{\s{\n}} \draw[->] (h\n-q)--++(.6,0);}
+\draw (.1,1.75) node[left] {\s{in}}--(5.8,1.75); \foreach \n/\x in {a/.6,b/3.2,c/5.8} {\draw[->] (\x,1.75)|-(h\n-d);} \fill (.6,1.75) circle (1.1pt) (3.2,1.75) circle (1.1pt); \node[sub,anchor=west] at (8.2,.6) {(b) with \s{=}};
+
+%%% enable
+\mux{m}{1.2}{1.2}{.7} \dff{r}{3}{.3}{} \draw[->] (.3,1.55) node[left] {\s{d}}--(m-a); \draw[->] (m-y)--(r-d); \draw[->] (r-q)--++(1.2,0) node[right] {\s{q}}; \fill (4.5,1.2) circle (1.1pt); \draw[->] (4.5,1.2)|-(.7,2.3)-- (.7,2.3)|-(m-b);
+\node[sm,anchor=west] at (1.2,1.55) {1}; \node[sm,anchor=west] at (1.2,.85) {0}; \draw (m-s)--++(0,-.5) node[below] {\s{en}}; \draw (r-c)--++(-.35,0)--++(0,-.45) node[below] {\s{clk}}; \draw (3.5,.3)--++(0,-.3) node[below] {\s{rst_n}};
+
+%%% counter_loop
+\node[reg] (r) at (0,0) {count}; \node[add] (p) at (2.6,.7) {$+1$}; \node[draw,minimum height=6mm] (e) at (2.6,-.7) {\s{== N-1}}; \fill (1.2,0) circle (1.1pt); \draw (r.east)--(1.2,0); \draw[->] (1.2,0)|-(p); \draw[->] (1.2,0)|-(e);
+\mux{m}{4.6}{.3}{.8} \draw[->] (p)--(m-a); \draw[->] (4,-.1) node[left] {0}--(m-b); \draw[->] (e.east)-|(m-s); \draw[->] (m-y)--++(.5,0)|-(0,1.7)-|(-1.4,0)--(r.west); \draw[->] (4.82,-.7)--(6.4,-.7) node[right] {\s{last}}; \fill (4.82,-.7) circle (1.1pt);
+\draw (r.south) ++(-.12,0)--++(.12,.16)--++(.12,-.16); \draw (r.south)--++(0,-.4) node[below] {\s{clk}};
+
+%%% tick_chain
+\node[blk,minimum width=26mm] (a) at (0,0) {\ttfamily counter \#(50M)}; \node[blk,minimum width=26mm] (b) at (4.6,0) {\ttfamily counter \#(60)}; \node[blk,minimum width=26mm] (c) at (9.2,0) {\ttfamily counter \#(60)};
+\draw[->] (-2.2,0) node[left] {1}--node[above,sm] {\s{en}}(a); \draw[->] (a)--node[above,sm] {\s{tick}}node[below,sm] {to \s{en}}(b); \draw[->] (b)--node[above,sm] {\s{minute}}node[below,sm] {to \s{en}}(c);
+\draw[->] (b.south)++(.6,0)--++(0,-.5) node[below] {\s{seconds}}; \draw[->] (c.south)++(.6,0)--++(0,-.5) node[below] {\s{minutes}};
+\draw (-2.2,-1.5) node[left] {\s{clk}}--(8.6,-1.5); \foreach \x in {-.6,4,8.6} \draw[->] (\x,-1.5)--(\x,-.42); \fill (-.6,-1.5) circle (1.1pt) (4,-1.5) circle (1.1pt);
+
+%%% tick_wave
+\foreach \y/\n in {2/clk,1.2/tick,.4/seconds} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\clk{0}{2}{12}{.8}
+\draw (0,1.2)--(2.8,1.2)--(2.8,1.6)--(3.6,1.6)--(3.6,1.2)--(6.8,1.2)--(6.8,1.6)--(7.6,1.6)--(7.6,1.2)--(9.6,1.2);
+\bus{0}{3.6}{.4}{7} \bus{3.6}{7.6}{.4}{8} \bus{7.6}{9.6}{.4}{9} \draw[ext] (3.6,.2)--(3.6,2.6) (7.6,.2)--(7.6,2.6);
+
+%%% shift_in
+\foreach \k/\x/\n in {0/0/data[0],1/2.1/data[1],2/4.2/data[2],7/7.8/data[7]} {\dff{d\k}{\x}{0}{\s{\n}}}
+\draw[->] (-1,.9) node[left] {\s{bit_in}}--(d0-d); \draw[->] (d0-q)--(d1-d); \draw[->] (d1-q)--(d2-d); \draw (d2-q)--(6,.9); \node at (6.45,.9) {$\cdots$}; \draw[->] (6.9,.9)--(d7-d); \draw (d7-q)--++(.4,0);
+
+%%% pwm_wave
+\foreach \y/\n in {2.2/count,.9/{duty = 192},0/{duty = 64}} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\foreach \k in {0,1,2} {\draw (\k*3.2,1.8)--(\k*3.2+3.2,2.8)--(\k*3.2+3.2,1.8); \draw (\k*3.2,.9)--++(0,.4)--++(2.4,0)--++(0,-.4)--++(.8,0); \draw (\k*3.2,0)--++(0,.4)--++(.8,0)--++(0,-.4)--++(2.4,0);} \node[sm,anchor=west] at (10.2,2.8) {255}; \node[sm,anchor=west] at (10.2,1.8) {0};
+\draw[ext] (0,2.05)--(9.6,2.05) node[right,sm] {64}; \draw[ext] (0,2.55)--(9.6,2.55) node[right,sm] {192};
+
+%%% traffic_states
+\node[st,align=center] (a) at (0,2) {MAIN\_GO}; \node[st] (b) at (5.4,2) {MAIN\_STOP}; \node[st] (c) at (5.4,0) {SIDE\_GO}; \node[st] (d) at (0,0) {SIDE\_STOP};
+\draw[->] (a)--node[above,sm] {a car waits, and at least 10 cycles}(b); \draw[->] (b)--node[right,sm] {after 3 cycles}(c); \draw[->] (c)--node[below,sm] {after 6 cycles}(d); \draw[->] (d)--node[left,sm] {after 3 cycles}(a);
+\draw[->] (-2.1,2) node[left] {reset}--(a);
+\node[sm,above=1pt] at (a.north) {main: green, side: red}; \node[sm,above=1pt] at (b.north) {main: yellow, side: red}; \node[sm,below=1pt] at (c.south) {main: red, side: green}; \node[sm,below=1pt] at (d.south) {main: red, side: yellow};
+
+%%% machine_structure
+\node[blk,minimum width=24mm,minimum height=12mm] (n) at (0,0) {1. next state\\logic}; \node[reg,minimum height=12mm,minimum width=18mm,font=\footnotesize,align=center] (r) at (4,0) {2. state\\register}; \node[blk,minimum width=24mm,minimum height=12mm] (o) at (8,0) {3. output\\logic};
+\draw[->] (n)--node[above] {\s{next}}(r); \draw[->] (r)--node[above] {\s{state}}(o); \draw[->] (o)--++(2.2,0) node[right] {outputs}; \fill (5.9,0) circle (1.1pt); \draw[->] (5.9,0)|-(-2,-1.3)|-([yshift=-3mm]n.west); \draw[->] (-2.4,.3) node[left] {inputs}--([yshift=3mm]n.west);
+\draw (r.south) ++(-.12,0)--++(.12,.16)--++(.12,-.16); \draw (r.south)--++(0,-.3) node[anchor=north west,inner sep=1pt] {\s{clk}};
+
+%%% uart_frame
+\node[anchor=east] at (-.15,.2) {\s{tx}}; \draw (0,.4)--(1,.4)--(1,0)--(2,0); \draw (10,.4)--(12,.4);
+\foreach \k in {0,...,7} {\bus{\k+2}{\k+3}{0}{\s{d}\k}}
+\node[sm] at (1.5,.65) {start}; \node[sm] at (10.5,.65) {stop}; \node[sm] at (.5,.65) {idle}; \node[sm] at (11.5,.65) {idle}; \draw[ext] (1,-.4)--(1,.9) (2,-.4)--(2,.9) (10,-.4)--(10,.9) (11,-.4)--(11,.9); \draw[dim] (1,-.3)--(2,-.3); \node[sm] at (1.5,-.6) {\s{CLKS} cycles};
+
+%%% find_states
+\foreach \x/\n in {0/NOTHING,2.8/S1,5.6/S10,8.4/S101,11.2/S1011} \node[st,minimum width=14mm] (\n) at (\x,0) {\n}; \node[sm] at (12.3,-.55) {\s{found} = 1};
+\draw[->] (NOTHING)--node[above] {1}(S1); \draw[->] (S1)--node[above] {0}(S10); \draw[->] (S10)--node[above] {1}(S101); \draw[->] (S101)--node[above] {1}(S1011);
+\draw[->] (NOTHING) to[out=120,in=60,looseness=5] node[above] {0}(NOTHING); \draw[->] (S1) to[out=120,in=60,looseness=6] node[above] {1}(S1);
+\draw[->] (S10) to[out=215,in=325] node[below] {0}(NOTHING); \draw[->] (S101) to[out=120,in=60] node[above] {0}(S10); \draw[->] (S1011) to[out=110,in=80,looseness=1.15] node[above] {0}(S10); \draw[->] (S1011) to[out=230,in=310] node[below] {1}(S1);
+
+%%% testbench
+\draw (-2.6,-2.1) rectangle (8.9,2); \node[ttl,anchor=north west] at (-2.5,1.95) {\s{tb_moving_avg}};
+\node[blk] (s) at (-1.1,0) {stimulus}; \node[gblk] (d) at (3,.9) {design}; \node[blk] (m) at (3,-.9) {model}; \node[blk,minimum width=17mm] (c) at (6.3,0) {compare}; \fill (1,0) circle (1.1pt);
+\draw (s)--(1,0); \draw[->] (1,0)|-(d); \draw[->] (1,0)|-(m); \draw[->] (d)-|node[near start,above] {\s{out}}(c); \draw[->] (m)-|node[near start,below] {\s{want}}(c); \draw[->] (c)--(7.6,0) node[right,align=left,sm] {PASS or\\FAIL}; \node[sm] at (3,-1.7) {written in another way than the design};
+
+%%% when_to_drive
+\foreach \y/\n in {2/clk,1/in,0/out} \node[anchor=east] at (-.15,\y+.2) {\s{\n}};
+\clk{0}{2}{4}{2.4} \bus{0}{1.2}{1}{} \bus{1.2}{3.6}{1}{sample 1} \bus{3.6}{6}{1}{sample 2} \bus{6}{8.4}{1}{sample 3} \bus{8.4}{9.6}{1}{}
+\bus{0}{2.5}{0}{} \bus{2.5}{4.9}{0}{result 1} \bus{4.9}{7.3}{0}{result 2} \bus{7.3}{9.6}{0}{result 3}
+\foreach \x in {2.4,4.8,7.2} \draw[ext] (\x,-.2)--(\x,2.6); \foreach \x in {3.6,6,8.4} \fill (\x,2) circle (1.6pt);
+\node[sm] (t) at (6,-.75) {falling edge: check the result, then give the next sample}; \draw[->] (t)--(6,-.05);
+
+%%% packet_format
+\draw[fill=black!12] (0,0) rectangle (1.6,.7) node[midway] {length N}; \foreach \k/\n in {0/{data 1},1/{data 2},3/{data N}} \draw (1.6+\k*1.4,0) rectangle ++(1.4,.7) node[midway] {\n}; \draw (4.4,0) rectangle ++(1.4,.7) node[midway] {$\cdots$}; \draw[fill=black!12] (7.2,0) rectangle ++(1.9,.7) node[midway] {checksum}; \draw[dim] (1.6,-.25)--(7.2,-.25) node[midway,below] {the checksum is the sum of these bytes};
+
+%%% trace_back
+\node[blk,minimum width=27mm] (a) at (9.3,0) {\s{ok} is 0 at 125 ns\\should be 1}; \node[blk,minimum width=27mm] (b) at (4.8,0) {\s{sum} is 148\\should be 252}; \node[blk,minimum width=27mm] (c) at (.3,0) {\s{sum} is 152 before\\the first data byte};
+\draw[->,wide] (a)--node[above,sm] {why?}(b); \draw[->,wide] (b)--node[above,sm] {since when?}(c); \node[sm] at (9.3,-.8) {what you see first}; \node[sm] at (.3,-.8) {the first wrong value};

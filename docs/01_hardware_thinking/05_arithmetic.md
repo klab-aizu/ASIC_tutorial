@@ -257,4 +257,4 @@ Before you go on, answer these as if a colleague had asked. If you hesitate, go 
 
 </details>
 
-Part B, about flip-flops, state machines and testbenches, will follow here.
+Next: part B, starting with [session 6, flip-flops and the clock](../02_time_and_state/01_flip_flops.md)

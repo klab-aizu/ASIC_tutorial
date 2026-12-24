@@ -18,9 +18,16 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 4. [Numbers](docs/01_hardware_thinking/04_numbers.md): widths, signs, overflow, fixed point
 5. [What arithmetic costs](docs/01_hardware_thinking/05_arithmetic.md): adders, multipliers, and a price list
 
+**Part B: time and state**
+
+6. [Flip-flops and the clock](docs/02_time_and_state/01_flip_flops.md): registers, reset, and how fast a clock can be
+7. [Counters and shift registers](docs/02_time_and_state/02_counters.md): wait, count, and collect bits
+8. [State machines](docs/02_time_and_state/03_state_machines.md): from words to a diagram to code
+9. [Testbenches](docs/02_time_and_state/04_testbenches.md): models, random tests, and testing the test
+10. [Debugging](docs/02_time_and_state/05_debugging.md): a method, and five bugs to use it on
+
 **In preparation**
 
-- Part B, time and state: flip-flops, counters, state machines, testbenches, debugging
 - Part C, building blocks: datapath and controller, handshakes, FIFOs, memories, arbiters, clock domains
 - Part D, trade-offs: throughput, latency, area and power, pipelining, one filter built in four ways
 - Part E, from algorithm to RTL: a method, square root, matrix multiplication, image convolution

@@ -10,13 +10,15 @@ for guide in sorted(glob.glob('docs/*/*.md')):
     text = io.open(guide, encoding='utf8').read()
     for path, code in re.findall(r'```systemverilog\n// (labs/\S+\.sv)\n(.*?)```', text, flags=re.S):
         if args and args[0] not in path: continue
-        old = io.open(path, encoding='utf8').read()
+        old = io.open(path, encoding='utf8').read() if os.path.exists(path) else ''; first = False
         limit = re.search(r'// budget:.*? ([\d.]+) um2, .* limit ([\d.]+) ns', old)
         if limit: budget.setdefault(limit.group(2), []).append(path); code = limit.group(0) + '\n' + code
         with io.open(W + '/' + path, 'w', encoding='utf8', newline='\n') as f: f.write(code)
+        script = 'grade_tb.sh' if os.path.basename(path).startswith('tb_') else 'sim.sh'      # a testbench has to find all bugs
         for when, cwd, e in (('before', ROOT, dict(env, TUT_ROOT=ROOT.replace('\\', '/'))), ('after', W, env)):
-            p = subprocess.Popen(['bash', 'scripts/sim.sh', path], cwd=cwd, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT); out = p.communicate()[0].decode('utf8', 'replace')
-            ok = 'RESULT: PASS' in out
+            if when == 'before' and not old: continue
+            p = subprocess.Popen(['bash', 'scripts/' + script, path], cwd=cwd, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT); out = p.communicate()[0].decode('utf8', 'replace')
+            ok = p.returncode == 0 if script == 'grade_tb.sh' else 'RESULT: PASS' in out
             if when == 'before': first = ok
         bad += not ok
         print('%-50s with TODO: %-5s solution: %s' % (path, 'PASS' if first else 'fail', 'PASS' if ok else 'FAIL\n' + out)); sys.stdout.flush()
