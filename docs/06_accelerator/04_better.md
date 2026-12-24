@@ -381,4 +381,4 @@ Another good way is a dense layer with five multipliers and two cycles for a val
 
 </details>
 
-Next comes part G: constraints, the full synthesis, and a simulation of the finished gates.
+Next: [the hand-off](../07_hand_off/01_hand_off.md)

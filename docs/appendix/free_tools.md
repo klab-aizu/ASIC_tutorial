@@ -46,7 +46,7 @@ SYN=yosys scripts/synth.sh labs/02_combinational/alu.sv
 
 ## What is missing
 
-Sessions 17 to 19 and 27 measure power or look at paths with PrimeTime, and there is no free replacement for it in this course. The scripts `power.sh` and `timing.sh` need Genus, ModelSim and PrimeTime. Everything else in these sessions works, and the guides print our numbers, so you can follow the comparisons.
+Sessions 17 to 19 and 27 measure power or look at paths with PrimeTime, and there is no free replacement for it in this course. The scripts `power.sh` and `timing.sh` need Genus, ModelSim and PrimeTime. Session 28 needs all three as well. With the free tools you can read it, simulate the RTL with `scripts/sim.sh labs/28_hand_off/tb_reader.sv`, synthesize the chip with `scripts/synth.sh labs/28_hand_off/reader.sv` (30459 um<sup>2</sup> with Yosys), and do exercises 1 and 3. Everything else in these sessions works, and the guides print our numbers, so you can follow the comparisons.
 
 ## What is different
 

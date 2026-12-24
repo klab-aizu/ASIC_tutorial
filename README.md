@@ -63,11 +63,11 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 26. [The complete chip](docs/06_accelerator/03_chip.md): connect the blocks, read your own digits, find four bugs
 27. [Make it better](docs/06_accelerator/04_better.md): balance, bursts, smaller numbers, and energy
 
-**In preparation**
+**Part G: the hand-off**
 
-- Part G, hand-off: constraints, full synthesis, gate-level simulation
+28. [The hand-off](docs/07_hand_off/01_hand_off.md): constraints, the full synthesis, four corners, and a simulation of the finished gates
 
-After part G you can take the result to the [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) and turn it into a layout.
+After the last session you can take the result to the [SKY130 tutorial](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) and turn it into a layout.
 
 ## Quick start
 

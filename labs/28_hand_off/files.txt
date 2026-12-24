@@ -1,0 +1,13 @@
+labs/13_fifo/fifo.sv
+labs/25_architecture/window3.sv
+labs/25_architecture/kernels.sv
+labs/25_architecture/weight_rom.sv
+labs/26_digit_reader/pool4.sv
+labs/26_digit_reader/argmax.sv
+labs/27_improve/kernels_small.sv
+labs/27_improve/weight_rom_small.sv
+labs/27_improve/conv_three.sv
+labs/27_improve/dense_two.sv
+labs/27_improve/digit_3.sv
+labs/28_hand_off/reset_sync.sv
+labs/28_hand_off/reader.sv
