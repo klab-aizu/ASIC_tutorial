@@ -1,0 +1,8 @@
+work/
+scripts/setup/site.sh
+*.log
+*.cmd
+*.gds
+*.swp
+.DS_Store
+__pycache__/

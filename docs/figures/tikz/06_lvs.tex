@@ -1,0 +1,9 @@
+%%% lvs_flow
+\node[blk] (l) at (0,0) {Layout\\(\s{.gds})}; \node[gblk,minimum width=30mm] (m) at (4.2,0) {find transistors\\and wires (Magic)}; \node[blk] (c) at (8.4,0) {Circuit\\(\s{layout.spice})}; \node[blk] (n) at (0,-1.6) {Netlist from\\Innovus (\s{_pg.v})}; \node[gblk] (g) at (8.4,-1.6) {compare\\(Netgen)}; \node[right] (r) at (10.8,-1.6) {match or mismatch}; \draw[->] (l)--(m); \draw[->] (m)--(c); \draw[->] (c)--(g); \draw[->] (n)--(g); \draw[->] (g)--(r);
+%%% lvs_mismatch
+\foreach \i/\l/\t in {0/a/open,1/b/short,2/c/swapped,3/d/wrong cell} {\begin{scope}[xshift=\i*4.1cm]
+\foreach \y in {0,1} \node[blk,minimum width=9mm,minimum height=6mm] at (0,\y) {RAM}; \foreach \y in {0,1} {\ifnum\i=3 \ifnum\y=1 \node[gblk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{nor2}}; \else \node[blk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{or2}};\fi\else \node[blk,minimum width=9mm,minimum height=6mm] at (2.6,\y) {\s{or2}};\fi}
+\ifcase\i \draw (.46,1)--(1,1) (1.6,1)--(2.12,1) (.46,0)--(2.12,0);\or \draw (.46,1)--(2.12,1) (.46,0)--(2.12,0); \draw[wide] (1.3,0)--(1.3,1); \fill (1.3,0) circle (1.4pt) (1.3,1) circle (1.4pt);\or \draw (.46,1)--(.8,1)--(1.8,0)--(2.12,0); \draw (.46,0)--(.8,0)--(1.8,1)--(2.12,1);\or \draw (.46,1)--(2.12,1) (.46,0)--(2.12,0);\fi
+\node[sub] at (1.3,-.75) {(\l) \t}; \end{scope}}
+%%% graph_match
+\foreach \i/\l/\a/\b/\c in {0/{(a) layout}/X12/X3/X7,1/{(b) netlist}/g45/u2/g8} {\begin{scope}[xshift=\i*7cm] \node[blk,minimum width=11mm,minimum height=7mm] (a) at (0,1) {\s{\a}\\nand2}; \node[blk,minimum width=11mm,minimum height=7mm] (b) at (2.4,1) {\s{\b}\\inv}; \node[blk,minimum width=11mm,minimum height=7mm] (c) at (4.6,1) {\s{\c}\\dfxtp}; \draw (a)--(b)--(c); \draw (c.east)--++(.4,0)|-(0,-.1)-|(-1,.8)--(a.west|-0,.8); \node[sub] at (2.3,-.6) {\l}; \end{scope}}

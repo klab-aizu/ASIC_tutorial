@@ -1,0 +1,5 @@
+* The circuit that we want: a PMOS and an NMOS
+.subckt inverter VGND VPWR A Y
+XP Y A VPWR VPWR sky130_fd_pr__pfet_01v8 w=1 l=0.15
+XN Y A VGND VGND sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+.ends

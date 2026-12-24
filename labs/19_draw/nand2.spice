@@ -1,0 +1,7 @@
+* NAND gate with two inputs
+.subckt nand2 VGND VPWR A B Y
+XPA Y A VPWR VPWR sky130_fd_pr__pfet_01v8 w=1 l=0.15
+XPB Y B VPWR VPWR sky130_fd_pr__pfet_01v8 w=1 l=0.15
+XNA x A VGND VGND sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+XNB Y B x    VGND sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+.ends

@@ -1,0 +1,43 @@
+%%% dims
+\draw (0,0) rectangle (5.72,9.92); \draw[ext] (.16,.16) rectangle (5.56,9.76);
+\foreach \y in {.3,5.645} {\draw[fill=black!10] (.46,\y) rectangle ++(4.8,3.975); \node at (2.86,\y+2) {RAM, $480\times397.5$};}
+\foreach \y in {4.4,4.55,...,5.5} \draw[line width=.2pt,black!55] (.16,\y)--(5.56,\y); \node[fill=white] at (2.86,4.95) {channel: all gates};
+\draw[dim] (.16,-.35)--node[below] {core, 540\um} (5.56,-.35); \draw[dim] (6.1,.16)--node[right] {core, 960\um} (6.1,9.76); \draw[dim] (-.4,4.275)--node[left] {137\um} (-.4,5.645); \draw[ext] (-.5,4.275)--(.46,4.275); \draw[ext] (-.5,5.645)--(.46,5.645);
+\draw[->] (6.7,9.2) node[right,align=left] {margin of 16\um\\for the power ring}--(5.64,9.2);
+%%% rows_sites
+\foreach \r in {0,1,2} \foreach \i in {0,...,36} \draw[line width=.2pt,black!45] (\i*.38,\r*1.2)--(\i*.38,\r*1.2+1.2);
+\foreach \r/\c/\n/\t in {2/2/3/nor2,2/5/20/dfrtp_1,2/28/6/a22o_1,1/0/20/dfrtp_1,1/22/3/inv,1/26/9/mux2_1,0/4/3/nor2,0/9/20/dfrtp_1,0/31/4/buf} {\draw[fill=white] (\c*.38,\r*1.2+.12) rectangle (\c*.38+\n*.38,\r*1.2+1.08); \node[sm] at (\c*.38+\n*.19,\r*1.2+.6) {\s{\t}};}
+\foreach \r/\n/\f in {0/VPWR/black,1/VGND/black!45,2/VPWR/black,3/VGND/black!45} {\fill[\f] (0,\r*1.2-.05) rectangle (13.68,\r*1.2+.05); \node[right] at (13.7,\r*1.2) {\s{\n}};}
+\draw[dim] (-.2,2.4)--node[left] {2.72\um} (-.2,3.6); \draw[dim] (.76,3.8)--node[above] {3 sites = 1.38\um} (1.9,3.8); \draw[ext] (0,0)--(0,-.45); \draw[ext] (.38,0)--(.38,-.45); \draw[dim] (0,-.35)--(.38,-.35); \node[right] at (.4,-.35) {one site, 0.46\um};
+%%% ram_ways
+\foreach \i/\l in {0/{(a) \texttt{stacked}},1/{(b) \texttt{wrong}}} {\begin{scope}[xshift=\i*4.2cm] \draw (0,0) rectangle (3,5.2); \draw[fill=black!10] (.25,.2) rectangle (2.75,2.2); \draw[fill=black!10] (.25,3) rectangle (2.75,5); \foreach \y in {1.2,4} \node at (1.5,\y) {RAM}; \node at (1.5,2.6) {gates};
+\ifnum\i=0 \foreach \x in {.5,.7,...,2.5} \fill (\x,2.12) rectangle ++(.08,.08) (\x,3) rectangle ++(.08,.08);\else \foreach \x in {.5,.7,...,2.5} \fill (\x,.2) rectangle ++(.08,.08) (\x,4.92) rectangle ++(.08,.08); \draw[->] (.6,.24)--(.12,.24)--(.12,2.5)--(.5,2.5); \draw[->] (2.4,4.96)--(2.88,4.96)--(2.88,2.7)--(2.5,2.7);\fi \node[sub] at (1.5,-.35) {\l}; \end{scope}}
+\begin{scope}[xshift=8.6cm,yshift=1cm] \draw (0,0) rectangle (5.6,3); \foreach \x in {.2,2.95} {\draw[fill=black!10] (\x,.85) rectangle ++(2.45,2); \node at (\x+1.22,1.85) {RAM}; \foreach \k in {.2,.4,...,2.2} \fill (\x+\k,.85) rectangle ++(.08,.08);} \node at (2.8,.42) {gates}; \node[sub] at (2.8,-1.35) {(c) \texttt{side}}; \end{scope}
+%%% halo
+\draw[fill=black!10] (0,2.2) rectangle (7,4); \node at (3.5,3.3) {RAM}; \foreach \x in {.6,1.4,...,6.2} \fill (\x,2.2) rectangle ++(.12,.2); \draw[ext] (-.6,1.4) rectangle (7.6,4.3); \draw[hat] (0,.4) rectangle (7,1.4); \node[fill=white] at (3.5,.9) {soft area: at most 50\,\% full};
+\foreach \y in {0,-.4,-.8} \foreach \x/\w in {.1/.8,1.1/.4,1.7/1.2,3.2/.5,4/1,5.3/.6,6.1/.7} \draw[fill=white] (\x,\y-.05) rectangle ++(\w,.35); \draw[dim] (8,1.4)--node[right] {halo, 8\um: no cells} (8,2.2); \draw[ext] (7,2.2)--(8.1,2.2); \draw[ext] (7.6,1.4)--(8.1,1.4); \node[right] at (7.7,-.3) {rows of cells}; \draw[->] (8,3.4) node[right] {RAM pins}--(6.35,2.32);
+%%% tap_cells
+\foreach \r in {0,...,4} {\draw (0,\r*.6) rectangle (6,\r*.6+.5); \draw[fill=black!70] (0,\r*.6) rectangle (.2,\r*.6+.5); \draw[fill=black!70] (5.8,\r*.6) rectangle (6,\r*.6+.5);}
+\foreach \r in {0,2,4} \foreach \x in {1,3,5} \draw[hat] (\x,\r*.6) rectangle ++(.22,.5); \foreach \r in {1,3} \foreach \x in {2,4} \draw[hat] (\x,\r*.6) rectangle ++(.22,.5);
+\draw[hat] (.6,-.55) rectangle ++(.22,.3); \node[right] at (.85,-.4) {tap cell}; \draw[fill=black!70] (3,-.55) rectangle ++(.2,.3); \node[right] at (3.25,-.4) {end cap}; \node[sub] at (3,-1) {(a)};
+\begin{scope}[xshift=7.4cm]
+\draw (0,0) rectangle (8,1.9); \draw[fill=black!10] (4,.6) rectangle (7.7,1.9); \node at (2,.4) {p substrate}; \node at (5.9,.85) {N-well};
+\foreach \x/\t in {.4/n$^+$,1.5/n$^+$,2.8/p$^+$,4.3/n$^+$,5.6/p$^+$,6.7/p$^+$} {\draw[fill=white] (\x,1.5) rectangle ++(.75,.4); \node at (\x+.375,1.7) {\t};}
+\foreach \x in {1.15,6.35} {\draw[fill=black!70] (\x,2.02) rectangle ++(.35,.2); \draw (\x,1.9) rectangle ++(.35,.12);} \node[above] at (1.32,2.2) {NMOS}; \node[above] at (6.52,2.2) {PMOS};
+\draw[wide] (3.17,1.9)--(3.17,2.6) node[above] {\s{VGND}}; \draw[wide] (4.67,1.9)--(4.67,2.6) node[above] {\s{VPWR}}; \node at (3.92,2.15) {tap}; \node[sub] at (4,-1) {(b)};
+\end{scope}
+%%% power_path
+\draw[fill=black!25] (0,3.4) rectangle (7,3.75); \node at (5,3.575) {\s{met5}}; \draw[hat] (3.1,2.6) rectangle (3.9,2.9); \draw[fill=black!25] (3.15,1.9) rectangle (3.85,2.15); \draw[hat] (3.2,1.25) rectangle (3.8,1.45); \draw[fill=black!25] (.5,.6) rectangle (6.5,.8);
+\foreach \a/\b in {2.9/3.4,2.15/2.6,1.45/1.9,.8/1.25} \draw[fill=black!75] (3.42,\a) rectangle (3.58,\b); \foreach \y/\n in {2.75/met4,2.02/met3,1.35/met2} \node[left] at (3.05,\y) {\s{\n}}; \node[left] at (.45,.7) {\s{met1} rail};
+\foreach \x in {1,2.3,4.3,5.6} {\draw (\x,-.35) rectangle ++(.7,.6); \node at (\x+.35,-.05) {cell}; \draw (\x+.35,.25)--(\x+.35,.6);}
+\draw[->,wide] (.2,3.95)--(3.3,3.95); \node[above] at (1.7,3.95) {$I$}; \draw[->,wide] (4.15,3.2)--(4.15,1.05)--(5.9,1.05); \node[sub] at (3.5,-.8) {(a)};
+\begin{scope}[xshift=9.6cm,yshift=.2cm]
+\draw[->] (0,0)--(5,0) node[below left] {way from the pin to the cell}; \draw[->] (0,0)--(0,3.6) node[above] {voltage}; \draw[wide] (0,3)--(1.6,2.75)--(2.2,2.4)--(4.6,2.05); \draw[ext] (0,3)--(4.8,3); \node[left] at (0,3) {1.8\,V}; \draw[ext] (0,.9)--(4.8,.9); \node[above right] at (.1,.9) {limit, 5\% lower}; \draw[dim] (4.5,2.08)--node[right] {drop} (4.5,3); \node[sub] at (2.4,-1) {(b)};
+\end{scope}
+%%% grid
+\draw (0,0) rectangle (6,5); \draw[line width=2.2pt] (.25,.25) rectangle (5.75,4.75); \draw[line width=2.2pt,black!45] (.45,.45) rectangle (5.55,4.55);
+\foreach \x in {1.2,2.7,4.2} {\draw[line width=1.6pt] (\x,.25)--(\x,4.75); \draw[line width=1.6pt,black!45] (\x+.22,.45)--(\x+.22,4.55);} \foreach \y in {1.1,2.6,4} {\draw[line width=1.6pt] (.25,\y)--(5.75,\y); \draw[line width=1.6pt,black!45] (.45,\y+.22)--(5.55,\y+.22);} \foreach \y in {1.6,1.75,...,2.3} \draw[line width=.35pt] (.25,\y)--(5.75,\y);
+\draw[->] (6.7,4.4) node[right] {ring, \s{met4} and \s{met5}}--(5.8,4.4); \draw[->] (6.7,3.4) node[right] {vertical stripes, \s{met4}}--(4.45,3.4); \draw[->] (6.7,2.7) node[right] {horizontal stripes, \s{met5}}--(5.8,2.7); \draw[->] (6.7,1.9) node[right] {rails in every row, \s{met1}}--(5.8,1.9); \draw[line width=2.2pt] (6.5,.9)--++(.6,0) node[right] {\s{VPWR}}; \draw[line width=2.2pt,black!45] (6.5,.4)--++(.6,0) node[right] {\s{VGND}};
+%%% stripe_pin
+\foreach \i/\l in {0/(a),1/(b)} {\begin{scope}[xshift=\i*7cm] \draw[fill=black!10] (0,1.6) rectangle (5,3.2); \node at (1,2.75) {RAM}; \foreach \x in {.6,1.5,2.4,3.3,4.2} \draw[fill=white] (\x,1.6) rectangle ++(.25,.55);
+\ifnum\i=0 \draw[fill=black!55] (2.2,-.4) rectangle (2.75,3.6); \draw[wide,ext] (2.5,1.9) ellipse (.6 and .55); \draw[->] (4.2,.3) node[right,align=left] {stripe on \s{met4}}--(2.8,.3); \else \draw[fill=black!55] (2.2,-.4) rectangle (2.75,.8); \draw[hat] (0,.9) rectangle (5,1.6); \node[fill=white,inner sep=1pt] at (3.4,1.25) {no \s{met4} supply here};\fi \node[sub] at (2.5,-.85) {\l}; \end{scope}}
