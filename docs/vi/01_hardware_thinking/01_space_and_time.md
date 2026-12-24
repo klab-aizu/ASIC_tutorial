@@ -172,7 +172,7 @@ Từ bây giờ, trước khi bắt tay vào bất kỳ thiết kế nào, bạn
 
 ## Bài tập
 
-Nếu đây là lần đầu bạn làm bài tập của khóa học, hãy xem qua [Cơ bản 5](../../00_basics/05_an_exercise.md) để biết cách làm. Các lệnh đều chạy từ thư mục `rtl_design`.
+Nếu đây là lần đầu bạn làm bài tập của khóa học, hãy xem qua [Cơ bản 5](../00_basics/05_an_exercise.md) để biết cách làm. Các lệnh đều chạy từ thư mục `rtl_design`.
 
 ### Bài tập 1: đếm số khối tính toán (làm trên giấy)
 
@@ -290,4 +290,4 @@ Mạch gồm ba phần: một bộ so sánh, một thanh ghi, và một multiple
 
 </details>
 
-Tiếp theo: [Bài 2, mạch tổ hợp](../../01_hardware_thinking/02_combinational.md)
+Tiếp theo: [Bài 2, mạch tổ hợp](02_combinational.md)

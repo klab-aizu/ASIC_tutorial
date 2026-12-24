@@ -5,7 +5,7 @@ Trong bài này, bạn sẽ tự viết một mạch nhỏ có hai đầu vào, 
 
 | | |
 |---|---|
-| Cần chuẩn bị | terminal, một trình soạn thảo, và đã làm xong phần [cài đặt](../../00_setup/01_setup.md) |
+| Cần chuẩn bị | terminal, một trình soạn thảo, và đã làm xong phần [cài đặt](../00_setup/01_setup.md) |
 | Làm xong sẽ có | file `my/basics/press.sv` |
 | Công cụ | ModelSim, nhưng mới chỉ dùng trình biên dịch `vlog` |
 
@@ -21,7 +21,7 @@ Trong khóa học, thiết kế nào cũng đi qua ba bước sau:
 
 *Hình 1. Đầu tiên bạn viết code (write). Tiếp theo, chương trình mô phỏng (simulate) cho bạn thấy mạch chạy thế nào. Khi mạch đã chạy đúng, công cụ tổng hợp (synthesize) sẽ dựng nó từ các cổng.*
 
-Bài này dành cho bước đầu tiên. Bước mô phỏng nằm ở [Cơ bản 2](../../00_basics/02_modelsim.md), còn bước tổng hợp ở [Cơ bản 4](../../00_basics/04_genus.md).
+Bài này dành cho bước đầu tiên. Bước mô phỏng nằm ở [Cơ bản 2](02_modelsim.md), còn bước tổng hợp ở [Cơ bản 4](04_genus.md).
 
 ## Đề bài
 
@@ -167,4 +167,4 @@ Với Icarus, bạn không cần chạy `vlib`.
 
 </details>
 
-Tiếp theo: [Cơ bản 2, mô phỏng bằng ModelSim](../../00_basics/02_modelsim.md)
+Tiếp theo: [Cơ bản 2, mô phỏng bằng ModelSim](02_modelsim.md)

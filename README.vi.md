@@ -7,29 +7,29 @@
 
 Năm bài đầu hướng dẫn ngôn ngữ và công cụ từ con số không. Từ đó trở đi, thiết kế nào cũng được đo diện tích bằng micromet vuông và độ trễ bằng nano giây. Phần lớn các bài sẽ yêu cầu bạn đoán kết quả trước khi đo, nhờ vậy bạn dần quen với việc nhìn code mà hình dung ra mạch.
 
-Khóa học dùng ModelSim và Genus cùng thư viện cell mã nguồn mở SKY130. Từ bài 17 có thêm PrimeTime để phân tích timing và công suất. Nếu không có license, bạn có thể dùng [bộ công cụ miễn phí](docs/appendix/free_tools.md) gồm Icarus Verilog và Yosys, với cùng các lệnh như trong bài.
+Khóa học dùng ModelSim và Genus cùng thư viện cell mã nguồn mở SKY130. Từ bài 17 có thêm PrimeTime để phân tích timing và công suất. Nếu không có license, bạn có thể dùng [bộ công cụ miễn phí](docs/vi/appendix/free_tools.md) gồm Icarus Verilog và Yosys, với cùng các lệnh như trong bài.
 
 **Bản tiếng Việt đang được dịch.** Những bài ghi (tiếng Anh) là chưa dịch, link sẽ dẫn đến bản gốc. Code, thông báo của công cụ và chữ trong hình được giữ nguyên tiếng Anh. Gặp thuật ngữ lạ, bạn có thể tra trong [bảng thuật ngữ](docs/vi/GLOSSARY.md).
 
 ## Các bài học
 
-Bạn bắt đầu với phần [cài đặt](docs/00_setup/01_setup.md), rồi học lần lượt từng bài. Nếu đã biết Verilog, ModelSim và Genus, bạn có thể bỏ qua phần Cơ bản, chỉ cần đọc bài số 5 để biết cách làm bài tập.
+Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), rồi học lần lượt từng bài. Nếu đã biết Verilog, ModelSim và Genus, bạn có thể bỏ qua phần Cơ bản, chỉ cần đọc bài số 5 để biết cách làm bài tập.
 
 **Cơ bản: cho người mới hoàn toàn**
 
 1. [Mạch đầu tiên của bạn](docs/vi/00_basics/01_first_circuit.md): viết tám dòng SystemVerilog và biên dịch
-2. [Mô phỏng bằng ModelSim](docs/00_basics/02_modelsim.md): testbench, cửa sổ chương trình, dạng sóng (tiếng Anh)
-3. [Ngôn ngữ, từng phần nhỏ](docs/00_basics/03_the_language.md): số, toán tử, `always_comb`, `always_ff` (tiếng Anh)
-4. [Dùng Genus để tạo ra cổng](docs/00_basics/04_genus.md): tổng hợp từng bước, và cách đọc báo cáo (tiếng Anh)
-5. [Cách làm một bài tập](docs/00_basics/05_an_exercise.md): một bài tập từ đầu đến cuối (tiếng Anh)
+2. [Mô phỏng bằng ModelSim](docs/vi/00_basics/02_modelsim.md): testbench, cửa sổ chương trình, dạng sóng
+3. [Ngôn ngữ, từng phần nhỏ](docs/vi/00_basics/03_the_language.md): số, toán tử, `always_comb`, `always_ff`
+4. [Dùng Genus để tạo ra cổng](docs/vi/00_basics/04_genus.md): tổng hợp từng bước, và cách đọc báo cáo
+5. [Cách làm một bài tập](docs/vi/00_basics/05_an_exercise.md): một bài tập từ đầu đến cuối
 
 **Phần A: tư duy phần cứng**
 
 1. [Không gian và thời gian](docs/vi/01_hardware_thinking/01_space_and_time.md): mọi thứ chạy cùng lúc, và clock để làm gì
-2. [Mạch tổ hợp](docs/01_hardware_thinking/02_combinational.md): cổng, multiplexer, và những mạch đầu tiên của riêng bạn (tiếng Anh)
-3. [Từ code đến cổng](docs/01_hardware_thinking/03_first_synthesis.md): diện tích, độ trễ, và công cụ làm gì cho bạn (tiếng Anh)
-4. [Biểu diễn số](docs/01_hardware_thinking/04_numbers.md): độ rộng, dấu, tràn số, dấu phẩy tĩnh (tiếng Anh)
-5. [Giá của phép tính](docs/01_hardware_thinking/05_arithmetic.md): bộ cộng, bộ nhân, và một bảng giá (tiếng Anh)
+2. [Mạch tổ hợp](docs/vi/01_hardware_thinking/02_combinational.md): cổng, multiplexer, và những mạch đầu tiên của riêng bạn
+3. [Từ code đến cổng](docs/vi/01_hardware_thinking/03_first_synthesis.md): diện tích, độ trễ, và công cụ làm gì cho bạn
+4. [Biểu diễn số](docs/vi/01_hardware_thinking/04_numbers.md): độ rộng, dấu, tràn số, dấu phẩy tĩnh
+5. [Giá của phép tính](docs/vi/01_hardware_thinking/05_arithmetic.md): bộ cộng, bộ nhân, và một bảng giá
 
 **Phần B: thời gian và trạng thái**
 
