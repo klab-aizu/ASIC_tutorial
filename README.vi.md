@@ -41,12 +41,12 @@ Bạn bắt đầu với phần [cài đặt](docs/vi/00_setup/01_setup.md), r�
 
 **Phần C: các khối cơ bản**
 
-11. [Datapath và bộ điều khiển](docs/03_building_blocks/01_datapath_control.md): từ một vòng lặp đến một mạch (tiếng Anh)
-12. [Handshake](docs/03_building_blocks/02_handshakes.md): valid và ready, và cái giá của chúng (tiếng Anh)
-13. [FIFO](docs/03_building_blocks/03_fifo.md): hàng đợi, và cần sâu bao nhiêu (tiếng Anh)
-14. [Bộ nhớ](docs/03_building_blocks/04_memories.md): register file, SRAM, và dữ liệu đến chậm một nhịp (tiếng Anh)
-15. [Arbiter (bộ phân xử)](docs/03_building_blocks/05_arbiters.md): nhiều người dùng, một khối (tiếng Anh)
-16. [Miền clock](docs/03_building_blocks/06_clock_domains.md): tín hiệu đi từ clock này sang clock khác thế nào (tiếng Anh)
+11. [Datapath và bộ điều khiển](docs/vi/03_building_blocks/01_datapath_control.md): từ một vòng lặp đến một mạch
+12. [Handshake](docs/vi/03_building_blocks/02_handshakes.md): valid và ready, và cái giá của chúng
+13. [FIFO](docs/vi/03_building_blocks/03_fifo.md): hàng đợi, và cần sâu bao nhiêu
+14. [Bộ nhớ](docs/vi/03_building_blocks/04_memories.md): register file, SRAM, và dữ liệu đến chậm một nhịp
+15. [Arbiter (bộ phân xử)](docs/vi/03_building_blocks/05_arbiters.md): nhiều người dùng, một khối
+16. [Miền clock](docs/vi/03_building_blocks/06_clock_domains.md): tín hiệu đi từ clock này sang clock khác thế nào
 
 **Phần D: cân nhắc và đánh đổi**
 

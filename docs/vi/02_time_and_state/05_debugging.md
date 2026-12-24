@@ -312,4 +312,4 @@ endmodule
 
 </details>
 
-Tiếp theo: [Bài 11, datapath và bộ điều khiển](../../03_building_blocks/01_datapath_control.md), bài đầu tiên của phần C
+Tiếp theo: [Bài 11, datapath và bộ điều khiển](../03_building_blocks/01_datapath_control.md), bài đầu tiên của phần C
