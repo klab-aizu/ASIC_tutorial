@@ -2,6 +2,8 @@
 
 After this session you can write any circuit without memory in SystemVerilog, and check it with every possible input.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/02_combinational/`. Open them in an editor next to this text.
+
 Combinational logic is a circuit whose output depends only on the inputs right now. Change an input, wait a moment, and the output is correct again. It has no clock and no memory. Between the registers of every chip there is nothing else.
 
 ## Gates
@@ -39,6 +41,19 @@ endmodule
 `logic [7:0] a` is eight wires, `a[7]` on the left is the highest bit, `a[0]` the lowest. A number in the code can say how many bits it has: `2'd1` is two bits with the decimal value 1, `8'hFF` is eight bits in hexadecimal, `4'b0101` is binary.
 
 This box is a multiplexer: it connects one of its inputs to the output. Of all circuits in this tutorial, it's the one you will build most often, usually without noticing.
+
+Run it. The testbench puts 11, 22, 33 and 44 on the inputs `a` to `d` and tries all values of `sel`:
+
+```bash
+scripts/sim.sh labs/02_combinational/mux4.sv
+```
+
+```
+sel = 0   y = 11
+sel = 1   y = 22
+sel = 2   y = 33
+sel = 3   y = 44
+```
 
 ## Two ways to write it
 
@@ -92,7 +107,7 @@ Nothing is skipped. If you add an expensive operation, you pay for it even if no
 
 ## Test it with everything
 
-An 8-bit ALU with eight operations has 256 × 256 × 8 = 524288 possible inputs. A simulator does that in seconds, so we try all of them:
+An 8-bit ALU with eight operations has 256 × 256 × 8 = 524288 possible inputs. A simulator does that in seconds, so we try all of them. Run:
 
 ```bash
 scripts/sim.sh labs/02_combinational/alu.sv
@@ -103,7 +118,7 @@ scripts/sim.sh labs/02_combinational/alu.sv
 RESULT: PASS
 ```
 
-Open `tb_alu.sv`. It has three loops around this:
+Now open the testbench, `labs/02_combinational/tb_alu.sv`, and find these lines. There are three loops around them, one for each input:
 
 ```systemverilog
 op = i;  a = j;  b = k;      // give the inputs
@@ -144,7 +159,7 @@ always_comb
   if (en) y = a;
 ```
 
-The code doesn't say. The language has a rule for this: `y` keeps its old value. But keeping a value needs memory, so the tool adds a latch for every bit, although you wanted none. Look at the last column:
+The code doesn't say. The language has a rule for this: `y` keeps its old value. But keeping a value needs memory, so the tool adds a latch for every bit, although you wanted none. The file `labs/02_combinational/forgot.sv` contains exactly this code. Synthesize it and look at the last column:
 
 ```bash
 scripts/synth.sh labs/02_combinational/forgot.sv
@@ -166,21 +181,44 @@ end
 
 ## Exercises
 
-1. `ex/majority.sv`: the output is 1 if at least two of three inputs are 1. Write the truth table first, and use only `&`, `|`, `^` and `~`.
-2. `ex/seg7.sv`: a decoder for a 7-segment display. Fill in the table, and add the input `blank`. The testbench draws your digits.
+### Exercise 1: two out of three
 
-![The names of the segments](images/segments.svg)
+**What to build.** Three inputs `a`, `b` and `c` with one bit each. The output `y` is 1 if at least two of them are 1. An airplane does this with three sensors: if one is broken, the other two decide.
 
-*Fig. 5. The segments and their bits. For the digit 5, segments a, c, d, f and g are on.*
+Fill in this truth table on paper first:
 
-3. `ex/clz8.sv`: count the zeros above the highest 1 in an 8-bit number. Processors have an instruction for this, and in part E you will need it for a square root. Is it a case for `if` or for `case`?
+| `a` | `b` | `c` | `y` |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | |
+| 0 | 1 | 1 | |
+| 1 | 0 | 0 | |
+| 1 | 0 | 1 | |
+| 1 | 1 | 0 | |
+| 1 | 1 | 1 | |
 
-Then synthesize your three solutions and check that the column `FFs` says 0.
+**Rule:** use only `&`, `|`, `^`, `~` and brackets, in one `assign` line.
+
+**File:** `labs/02_combinational/ex/majority.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/02_combinational/ex/majority.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. The test prints all eight rows, so you can compare them with your table.
 
 <details>
-<summary>Solutions</summary>
+<summary>Hint</summary>
 
-1. The output is 1 if a pair of inputs is 1, and there are three pairs:
+Which pairs of inputs can both be 1? There are three pairs. If any of them is, `y` is 1.
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/02_combinational/ex/majority.sv
@@ -194,7 +232,41 @@ endmodule
 
 You will meet this circuit again in session 5. It computes the carry of an adder.
 
-2. The table gives the segments that are on, and one multiplexer after it handles `blank`:
+</details>
+
+### Exercise 2: a 7-segment display
+
+**What to build.** A display shows a digit with seven bars, called `a` to `g`. Your circuit gets a number from 0 to 15 in `digit` and switches on the right bars. The numbers 10 to 15 are shown as A, b, C, d, E, F.
+
+![The names of the segments](images/segments.svg)
+
+*Fig. 5. The segments and their bits. For the digit 5, segments a, c, d, f and g are on.*
+
+The output `seg` has seven bits, one for each bar, and 1 means on. `seg[0]` is bar `a`, `seg[6]` is bar `g`. So when you write the number, the order is `gfedcba`. For the digit 5 this gives `7'b1101101`.
+
+There is a second input, `blank`. If it's 1, all bars are off, whatever `digit` is.
+
+**File:** `labs/02_combinational/ex/seg7.sv`. The lines for 0 and 1 are there. Add the other 14, and then `blank`.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/02_combinational/ex/seg7.sv
+```
+
+The test draws your digits in the terminal, so you see at once if one looks strange.
+
+**Done when** the last line is `RESULT: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+Do the digits first and leave `blank` for later. For `blank`, let the `case` write to a signal of your own, for example `logic [6:0] on;`, and use one more line for the output: `assign seg = blank ? ... : on;`
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/02_combinational/ex/seg7.sv
@@ -229,7 +301,46 @@ module seg7 (
 endmodule
 ```
 
-3. The highest 1 wins over all lower ones, so this is a real priority, and `if` says exactly that:
+The table gives the bars that are on, and one multiplexer after it handles `blank`.
+
+</details>
+
+### Exercise 3: count the zeros in front
+
+**What to build.** The input `x` has eight bits. The output `n` says how many zeros there are on the left, before the first 1.
+
+| `x` | `n` |
+|---|---|
+| `10000000` | 0 |
+| `00010110` | 3 |
+| `00000001` | 7 |
+| `00000000` | 8 |
+
+Processors have an instruction for this, and in part E you will need it for a square root.
+
+**Before you write**, decide: is it a job for `if ... else if` or for `case`? Read the section "if or case" again if you're not sure.
+
+**File:** `labs/02_combinational/ex/clz8.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/02_combinational/ex/clz8.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. The test tries all 256 inputs.
+
+<details>
+<summary>Hint</summary>
+
+Look at the bits from left to right. If `x[7]` is 1, the answer is 0, and nothing else matters. If not, look at `x[6]`. Don't forget the case where no bit is 1.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+The highest 1 wins over all lower ones, so this is a real priority, and `if` says exactly that:
 
 ```systemverilog
 // labs/02_combinational/ex/clz8.sv
@@ -260,5 +371,15 @@ end
 ```
 
 </details>
+
+### At the end: look for latches
+
+Synthesize your three solutions together:
+
+```bash
+scripts/synth.sh labs/02_combinational/ex/majority.sv labs/02_combinational/ex/seg7.sv labs/02_combinational/ex/clz8.sv
+```
+
+The last column, `FFs`, has to be 0 in all three lines. If it isn't, some input has no output value in your code. Read the section above again.
 
 Next: [session 3, from code to gates](03_first_synthesis.md)

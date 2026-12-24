@@ -2,6 +2,8 @@
 
 After this session you have a method for finding a bug, and you've used it on five of them.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/10_debugging/`. Open them in an editor next to this text.
+
 You will spend more time looking for bugs than writing code. That's normal. The difference between a beginner and an experienced engineer is mostly that the beginner changes something and hopes, while the engineer asks one question after another until there is only one answer left.
 
 ## The design
@@ -17,6 +19,8 @@ It has three states, `LENGTH`, `DATA` and `CHECK`, a counter `left` for the byte
 In `labs/10_debugging/` there are five versions, `packet_bug1.sv` to `packet_bug5.sv`. Each has one bug. They share the testbench `tb_packet.sv`. We do the first one together.
 
 ## 1. Read the message
+
+Run the test of the first version:
 
 ```bash
 scripts/sim.sh labs/10_debugging/packet_bug1.sv
@@ -36,13 +40,19 @@ So the first packet works and later ones don't. You may already have an idea. Ke
 
 ## 2. Go to the first error
 
-Always the first one. Later errors may be consequences.
+Always the first one. Later errors may be consequences. Here it's packet 2, between 91 and 151 ns. Run the same command with `gui`:
 
 ```bash
 scripts/sim.sh labs/10_debugging/packet_bug1.sv gui
 ```
 
-(With the free tools, this opens GTKWave. Drag the signals from the list into the window.) Zoom in on the first 160 ns:
+The right signals are already in the window, because the lab folder has a list of them. Do this:
+
+1. Click on the tab `Wave`.
+2. Type `wave zoom range 0ns 160ns` into the `Transcript` and press Enter.
+3. Click on `sum`, and press Tab a few times. The cursor jumps from one change to the next, and the column `Msgs` shows the values.
+
+(With the free tools, this opens GTKWave. Drag the signals from the list into the window.)
 
 ![Two packets in ModelSim](images/sum_not_cleared.png)
 
@@ -79,7 +89,13 @@ LENGTH: begin
 end
 ```
 
-Run the test again. Then ask two more questions. Does this bug exist anywhere else? Every accumulator in your design has to be cleared at some point. And why didn't somebody notice earlier? Here, a test with only one packet would have passed.
+Open `labs/10_debugging/packet_bug1.sv`, find the state `LENGTH`, add the line and save. Then run the test again:
+
+```bash
+scripts/sim.sh labs/10_debugging/packet_bug1.sv
+```
+
+It has to end with `RESULT: PASS`. You aren't finished yet, though. Ask two more questions. Does this bug exist anywhere else? Every accumulator in your design has to be cleared at some point. And why didn't somebody notice earlier? Here, a test with only one packet would have passed.
 
 If you change something and the error disappears, but you can't say why, the bug is still there. It has only moved.
 
@@ -112,25 +128,119 @@ An `x` is good news. The chip would have some random value there, and it would w
 
 ## Exercises
 
-Find the other four bugs. For each one, write down three things before you change the code: the first wrong signal, the time, and the reason.
+There are four more versions of `packet`, each with one bug. For each one, do this:
 
-1. `packet_bug5.sv`: start with this one, you have already seen its picture.
-2. `packet_bug2.sv`: what is special about packet 7?
-3. `packet_bug3.sv`: which packets work and which don't? Look for a number.
-4. `packet_bug4.sv`: packets 1 to 4 have no pauses.
+1. Run the command and read the message. Which packets work, and which don't?
+2. Open the waves by adding `gui` to the command. Click on the tab `Wave` and zoom in on the time of the first wrong packet.
+3. Walk backwards with the two questions, until you find the line with the bug.
+4. Write down three things: the first wrong signal, the time, and the reason.
+5. Repair the file and run the command again.
+
+**Done when** all four say `RESULT: PASS`, and you can explain each repair in one sentence.
+
+### Exercise 1: an unknown value
+
+You have already seen the picture of this one in Fig. 4. Where should `sum` get its first value?
+
+**File:** `labs/10_debugging/packet_bug5.sv`
+
+```bash
+scripts/sim.sh labs/10_debugging/packet_bug5.sv
+```
 
 <details>
-<summary>Solutions</summary>
+<summary>Solution</summary>
 
-1. Bug 5: `sum` isn't in the reset, and it's cleared at the end of a packet and not at the beginning. Every packet after the first one finds a clean sum, but nobody cleaned up for the first. Clear it in `LENGTH`, and reset it too.
+`sum` isn't in the reset, and it's cleared at the end of a packet and not at the beginning. Every packet after the first one finds a clean sum, but nobody cleaned up for the first. Clear it in `LENGTH` with `sum <= 0;`, and reset it too.
 
-2. Bug 2: packet 7 has no data at all. The machine goes to `DATA` anyway, and takes the checksum for the first data byte. `left` goes from 0 to 255, and the machine waits for 255 more bytes, so all following packets are swallowed. After the length byte it has to ask `(in == 0) ? CHECK : DATA`. Zero is a legal length, and it's the case that people forget.
+</details>
 
-3. Bug 3: packets with up to 15 bytes work, longer ones don't. `left` is declared as `logic [3:0]`, so a length of 20 becomes 4. The tools don't stop you from storing eight bits in four. Synthesis and lint tools print a warning about it, and it's among the few warnings you should always read.
+### Exercise 2: packet 7
 
-4. Bug 4: a pause before the checksum breaks it. In the state `CHECK` the machine doesn't wait for `in_valid` and compares `sum` with whatever is on the wires. Without pauses the checksum is always there, so it works. The testbench puts `8'hEE` (238) on the wires during a pause, and you can see that `in` is 238 when `ok` is decided. The condition has to be `if (in_valid)` and nothing else.
+The first six packets are fine, and then everything is wrong. What is special about packet 7? The message tells you.
 
-To check your repairs, compare with the correct version:
+**File:** `labs/10_debugging/packet_bug2.sv`
+
+```bash
+scripts/sim.sh labs/10_debugging/packet_bug2.sv
+```
+
+<details>
+<summary>Hint</summary>
+
+It has 0 data bytes. To which state should the machine go after the length byte, and to which one does it go? Then watch `left`.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+Packet 7 has no data at all. The machine goes to `DATA` anyway, and takes the checksum for the first data byte. `left` goes from 0 to 255, and the machine waits for 255 more bytes, so the following packets are swallowed. After the length byte it has to ask:
+
+```systemverilog
+state <= (in == 0) ? CHECK : DATA;
+```
+
+Zero is a legal length, and it's the case that people forget.
+
+</details>
+
+### Exercise 3: short packets work
+
+Write down the lengths of the packets that work and of those that don't. Between which two numbers is the limit?
+
+**File:** `labs/10_debugging/packet_bug3.sv`
+
+```bash
+scripts/sim.sh labs/10_debugging/packet_bug3.sv
+```
+
+<details>
+<summary>Hint</summary>
+
+Packet 6 has 20 data bytes. Look at the value of `left` right after the length byte.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+Packets with up to 15 bytes work, longer ones don't. `left` is declared as `logic [3:0]`, so a length of 20 becomes 4. Make it `logic [7:0]`.
+
+The tools don't stop you from storing eight bits in four. Synthesis and lint tools print a warning about it, and it's among the few warnings you should always read.
+
+</details>
+
+### Exercise 4: pauses
+
+Packets 1 to 4 have no pauses between the bytes, and they work.
+
+**File:** `labs/10_debugging/packet_bug4.sv`
+
+```bash
+scripts/sim.sh labs/10_debugging/packet_bug4.sv
+```
+
+<details>
+<summary>Hint</summary>
+
+During a pause `in_valid` is 0, and the testbench puts 238 on `in`, a number that has no meaning. Look at the moment when `ok` is decided in packet 5. What is `in` at that time?
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+In the state `CHECK` the machine doesn't wait for `in_valid` and compares `sum` with whatever is on the wires. Without pauses the checksum is always there, so it works. The condition has to be `if (in_valid)` and nothing else.
+
+</details>
+
+### All repaired?
+
+Compare your files with the correct version:
+
+<details>
+<summary>The correct design</summary>
 
 ```systemverilog
 // labs/10_debugging/packet.sv

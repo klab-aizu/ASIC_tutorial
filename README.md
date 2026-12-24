@@ -2,13 +2,21 @@
 
 A course in digital design for people who can program a little and have never designed a circuit. At the end you take an algorithm, decide how the hardware should look, write it in SystemVerilog, prove that it works, and synthesize it.
 
-You synthesize from the third session on. Every design gets a price in square microns and nanoseconds, and most sessions ask you to guess it first. This is how you learn to see the circuit behind the code.
+The first five guides teach the language and the tools from zero. After that, every design gets a price in square microns and nanoseconds, and most sessions ask you to guess it first. This is how you learn to see the circuit behind the code.
 
 The tools are ModelSim and Genus with the open SKY130 cells. Without a licence, [the free route](docs/appendix/free_tools.md) runs the same commands with Icarus Verilog and Yosys.
 
 ## Sessions
 
-Start with the [setup](docs/00_setup/01_setup.md). Then work through the sessions in order.
+Start with the [setup](docs/00_setup/01_setup.md). Then work through the sessions in order. If you already know Verilog, ModelSim and Genus, skip the Basics, but read number 5, which shows how the exercises work.
+
+**Basics: for total beginners**
+
+1. [Your first circuit](docs/00_basics/01_first_circuit.md): write eight lines of SystemVerilog and compile them
+2. [Simulate it in ModelSim](docs/00_basics/02_modelsim.md): a testbench, the window, the waves
+3. [The language in small pieces](docs/00_basics/03_the_language.md): numbers, operators, `always_comb`, `always_ff`
+4. [Gates from Genus](docs/00_basics/04_genus.md): synthesis step by step, and how to read the reports
+5. [How to do an exercise](docs/00_basics/05_an_exercise.md): one exercise from beginning to end
 
 **Part A: thinking in hardware**
 

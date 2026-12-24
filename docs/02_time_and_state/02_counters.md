@@ -2,6 +2,8 @@
 
 After this session you can make a circuit wait, count, blink and collect bits, and you know why slow things in a chip don't get a slow clock.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/07_counters/`. Open them in an editor next to this text.
+
 A register that feeds itself through some logic is the pattern behind most of digital design. The simplest logic you can put there is `+ 1`.
 
 ## A counter that wraps
@@ -62,6 +64,8 @@ This is also how you use a module inside another one. `counter` is the type, `se
 
 *Fig. 3. `tick` is 1 in the last cycle of each second. At the edge that ends this cycle, `seconds` moves.*
 
+Run the clock:
+
 ```bash
 scripts/sim.sh labs/07_counters/clock_display.sv
 ```
@@ -94,11 +98,19 @@ always_ff @(posedge clk or negedge rst_n)
 
 *Fig. 4. With every enabled edge all bits move one place, and the new one comes in at the end.*
 
-The curly brackets put bits side by side: the lower seven bits of `data`, then the new bit. The old `data[7]` falls out. After eight bits, the first one has arrived at the top. A counter for eight tells you when the byte is complete. The whole circuit is in `ser2par.sv`:
+The curly brackets put bits side by side: the lower seven bits of `data`, then the new bit. The old `data[7]` falls out. After eight bits, the first one has arrived at the top. A counter for eight tells you when the byte is complete. The whole circuit is in `ser2par.sv`. Run it. The testbench sends some bytes bit by bit and compares what comes out:
 
 ```bash
 scripts/sim.sh labs/07_counters/ser2par.sv
 ```
+
+```
+sent 11111001, got 11111001, valid 1
+sent 01011100, got 01011100, valid 1
+RESULT: PASS
+```
+
+(Your bytes may be different ones, they are random.) To see the bits move, add `gui` to the command, click on the tab `Wave`, and look at `data`.
 
 Going the other way, from a byte to single bits, works with the same register: load all eight bits at once, then shift them out. You will build that in the next session.
 
@@ -110,7 +122,7 @@ Sometimes you want N signals that take turns, for example to select one of N uni
 step <= {step[N-2:0], step[N-1]};      // steps_ring.sv
 ```
 
-The ring has more flip-flops and almost no logic. Guess: which one is smaller for N = 4, and which for N = 64? Which one is faster?
+The ring has more flip-flops and almost no logic. Guess: which one is smaller for N = 4, and which for N = 64? Which one is faster? Write down your guess, and then synthesize both files with three values of `N`:
 
 ```bash
 scripts/synth.sh labs/07_counters/steps_binary.sv labs/07_counters/steps_ring.sv N=4 N=16 N=64 10
@@ -132,21 +144,56 @@ With numbers like these you can answer the question "why not one flip-flop per s
 
 ## Exercises
 
-1. On paper: the clock has 100 MHz. How many bits does a counter need for one millisecond? For one hour? If your chip has a 32-bit counter, after what time does it wrap?
-2. `ex/pwm.sv`: dim a lamp by switching it on and off quickly. In every 256 cycles the output is 1 for `duty` cycles.
+### Exercise 1: how wide is the counter (on paper)
+
+The clock has 100 MHz, so one cycle takes 10 ns. A pocket calculator is enough.
+
+1. A counter has to count the cycles of one millisecond. How many cycles are that, and how many bits does it need?
+2. The same for one hour.
+3. A chip has a counter with 32 bits that counts clock cycles. After what time does it start again from 0?
+
+<details>
+<summary>Solution</summary>
+
+1. 100000 cycles. 2<sup>16</sup> = 65536 is too small, 2<sup>17</sup> = 131072 is enough, so 17 bits.
+2. 3.6 × 10<sup>11</sup> cycles, 39 bits.
+3. After 2<sup>32</sup> × 10 ns = 43 seconds. This is a real bug in real products: it works in every short test and fails on the customer's desk.
+
+</details>
+
+### Exercise 2: dim a lamp
+
+**What to build.** You can't give a lamp half the voltage with a digital output, but you can switch it on and off so fast that the eye sees only the average. The time is divided into periods of 256 clock cycles. In each period, the output `out` is 1 for `duty` cycles and 0 for the rest.
 
 ![The output is 1 while the counter is below duty](images/pwm_wave.svg)
 
-*Fig. 5. Two brightness settings.*
+*Fig. 5. Two brightness settings. With `duty` = 64 the lamp is on for a quarter of the time.*
 
-3. `ex/debounce.sv`: when a button is pressed, its contact bounces, and the signal goes up and down for some milliseconds. The output takes the new value only after the button has been stable for N clock edges. Last time you solved this for N = 3 with a shift register. Why is that a bad idea for N = 100000?
+- The first period starts right after the reset.
+- `duty = 0` means always off.
+- `duty = 255` means on for 255 of the 256 cycles.
+
+**File:** `labs/07_counters/ex/pwm.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/07_counters/ex/pwm.sv
+```
+
+The test tries 12 values of `duty` and counts in how many cycles `out` is 1.
+
+**Done when** the last line is `RESULT: PASS`.
 
 <details>
-<summary>Solutions</summary>
+<summary>Hint</summary>
 
-1. One millisecond is 100000 cycles, so 17 bits (2<sup>17</sup> = 131072). An hour is 3.6 × 10<sup>11</sup> cycles, 39 bits. A 32-bit counter wraps after 2<sup>32</sup> × 10 ns = 43 seconds. This is a real bug in real products: it works in every short test and fails on the customer's desk.
+You need a counter with 8 bits that runs all the time, and one comparison. Fig. 5 shows both.
 
-2. A counter that runs all the time, and one comparison:
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/07_counters/ex/pwm.sv
@@ -167,7 +214,48 @@ endmodule
 
 If you wrote `<=` instead of `<`, the lamp glows at `duty = 0`.
 
-3. A shift register would need 100000 flip-flops. You don't have to remember the samples, only for how long the button has been different from the output. A counter does this with 17 bits.
+</details>
+
+### Exercise 3: a button that bounces
+
+**What to build.** When somebody presses a button, the metal contact bounces, and the signal goes up and down for some milliseconds before it stays. A machine that counts would see ten presses. Your circuit waits: `clean` takes the new value of `button` only when `button` has had it at `N` clock edges in a row. If `button` goes back earlier, you start counting again from 0. After the reset, `clean` is 0.
+
+With `N` = 4, for example:
+
+| clock edge | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `button` at the edge | 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| `clean` after the edge | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+In session 6 you solved this for N = 3 by remembering all samples. For a real button, N is about 100000. Why is that a bad way here? What else can you remember?
+
+**File:** `labs/07_counters/ex/debounce.sv`. `N` is a parameter, and the test uses 20.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/07_counters/ex/debounce.sv
+```
+
+**Done when** the last line is `RESULT: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+Count for how many edges `button` has been different from `clean`. There are three cases, in this order:
+
+1. `button` is equal to `clean`: set the counter to 0.
+2. It's different, and the counter has reached its last value: `clean` takes the new value, and the counter goes to 0.
+3. It's different, but not for long enough: count one up.
+
+If the test complains about one cycle too many or too few, look at the last value of the counter. Is it `N` or `N - 1`?
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+A shift register would need 100000 flip-flops. You don't have to remember the samples, only for how long the button has been different. A counter does this with 17 bits.
 
 ```systemverilog
 // labs/07_counters/ex/debounce.sv
@@ -193,7 +281,7 @@ module debounce #(parameter N = 20) (
 endmodule
 ```
 
-Look at the three cases after the reset: the button agrees with the output, or it has been different for long enough, or keep counting. Writing down the cases before the code is most of the work.
+Writing down the cases before the code is most of the work.
 
 </details>
 

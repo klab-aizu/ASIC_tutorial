@@ -16,6 +16,10 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 A = {
+ '00_modelsim_window': [('n', 160, 330, 'Sim: the modules,\none inside the other', (90, 200)), ('n', 480, 330, 'Objects: the signals of the\nmodule you clicked on the left', (400, 215)), ('n', 1240, 330, 'Wave: empty until\nyou add signals', (1240, 240)), ('n', 1000, 885, 'Transcript: type commands here and read the messages', (300, 910)), ('n', 1000, 590, 'tabs of the windows', (690, 815))],
+ '00_press_wave': [('n', 480, 200, 'left', (505, 48)), ('n', 660, 260, 'both are 1, so run is 1', (810, 84)), ('n', 260, 560, 'the tab: click it if you see the source file', (40, 695)), ('n', 640, 560, 'time', (640, 640))],
+ '00_blink_modelsim': [('n', 420, 200, 'the reset ends', (375, 66)), ('n', 700, 200, 'lamp changes at every rising edge', (538, 88), (708, 88))],
+ '00_blink_schematic': [('n', 487, 30, 'one flip-flop', (487, 66)), ('n', 180, 275, 'the inverted output goes back to the input', (320, 267))],
  '01_two_sums': [('v', 398, 20, 290), ('n', 520, 260, '2. first edge: 10 goes in', (400, 235)), ('v', 814, 20, 290), ('n', 700, 310, '3. fourth edge: the sum is complete', (812, 270)), ('n', 300, 310, '1. the sum is ready at once', (344, 204))],
  '01_adder_schematic': [('n', 60, 200, 'half adder', (178, 186)), ('n', 480, 30, 'three full adders', (380, 94), (505, 60), (620, 30)), ('n', 60, 90, 'a, b', (40, 125)), ('n', 830, 110, 's', (845, 74))],
  '02_sum_not_cleared': [('n', 330, 262, '1. packet 1: the checksum is right', (490, 214)), ('n', 760, 262, '3. packet 2: wrong', (754, 224)), ('n', 545, 235, '2. sum starts at 152', (560, 168))],

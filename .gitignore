@@ -10,3 +10,8 @@ transcript
 *.sdf
 *.spef
 scripts/setup/site.sh
+fv/
+*.cmd
+*.cmd[0-9]*
+*.log[0-9]*
+*.out

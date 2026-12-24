@@ -2,6 +2,8 @@
 
 After this session you know the price of every operator, and you can estimate the area and speed of a formula before you build it.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/05_arithmetic/`. Open them in an editor next to this text.
+
 A good designer looks at `a * b + c` and thinks "one large thing and one small thing". For that you need a feeling for prices. We get it by building an adder by hand, and then measuring everything else.
 
 ## A full adder
@@ -43,7 +45,7 @@ Two new things here. `W` is a parameter: a number you can choose for each use of
 
 *Fig. 2. The carry has to pass through every full adder before the highest bit is right.*
 
-Synthesize it for four widths, next to a module that just says `a + b`. The limit of 200 ns is far away, so Genus only tries to save area:
+Synthesize it for four widths, next to a module that just says `a + b`. The limit of 200 ns is far away, so Genus only tries to save area. `W=8` sets the parameter `W`, and you get one line for each value. Run:
 
 ```bash
 scripts/synth.sh labs/05_arithmetic/ripple.sv labs/05_arithmetic/add.sv W=8 W=16 W=32 W=64 200
@@ -65,7 +67,7 @@ Without a time limit, `+` is a ripple-carry adder. Twice the bits means twice th
 
 ## Faster adders
 
-27.7 ns for 32 bits is slow. But the carry doesn't have to walk. You can work out for a group of bits whether it will produce a carry or pass one on, before the carry arrives, and do that for all groups in parallel. There are many ways to arrange this, and you don't need to know them by name. You write `+`, and the time limit chooses:
+27.7 ns for 32 bits is slow. But the carry doesn't have to walk. You can work out for a group of bits whether it will produce a carry or pass one on, before the carry arrives, and do that for all groups in parallel. There are many ways to arrange this, and you don't need to know them by name. You write `+`, and the time limit chooses. Run this command, which synthesizes the same adder with eight time limits. It takes a minute or two:
 
 ```bash
 scripts/synth.sh labs/05_arithmetic/add.sv W=32 30 15 8 5 4 3 2.5 2
@@ -73,7 +75,7 @@ scripts/synth.sh labs/05_arithmetic/add.sv W=32 30 15 8 5 4 3 2.5 2
 
 ![Area against delay of a 32-bit adder](images/adder_tradeoff.svg)
 
-*Fig. 3. Eight versions of the same line of code. From right to left the adder gets 14 times as fast and 2.8 times as large.*
+*Fig. 3. The eight lines of your table as a picture: the same line of code in eight versions. From right to left the adder gets 14 times as fast and 2.8 times as large.*
 
 Look at the shape of the curve. Between 30 and 2.5 ns, a factor of eleven in speed costs about twice the area. The last half nanosecond costs another 35%. Almost every circuit behaves like this: the first improvements are cheap, and near the limit you pay a lot for very little. (The points don't lie on a smooth line. Synthesis searches, and it doesn't always find the best answer.)
 
@@ -85,7 +87,7 @@ On paper, you multiply one digit at a time and add up the rows. In binary each r
 
 *Fig. 4. Four bits times four bits: 16 AND gates make the grey digits, then three additions make the result.*
 
-For W bits there are W rows with W bits each, so the area grows with the square of the width:
+For W bits there are W rows with W bits each, so the area grows with the square of the width. Synthesize a multiplier with three widths:
 
 ```bash
 scripts/synth.sh labs/05_arithmetic/mul.sv W=8 W=16 W=32 200
@@ -102,7 +104,7 @@ Twice the width costs about 3.5 times the area. This is why the number of bits f
 
 ## Multiply by a constant
 
-If one factor is known, most rows are zero or can be combined. `10 * a` is `8a + 2a`, two shifts and one adder, and the shifts are only wires:
+If one factor is known, most rows are zero or can be combined. `10 * a` is `8a + 2a`, two shifts and one adder, and the shifts are only wires. `times.sv` multiplies by the parameter `K`. Try four constants:
 
 ```bash
 scripts/synth.sh labs/05_arithmetic/times.sv K=10 K=100 K=255 K=256 200
@@ -158,27 +160,71 @@ So roughly 12000 square microns, and 90% of it are the multipliers. If this is t
 
 ## Exercises
 
-1. Without tools: estimate the area of `y = 3 * a + b * c` with 8-bit inputs and without a time limit. Then write it and check.
-2. `ex/times100.sv`: compute `100 * a` without `*`, within 850 square microns at 10 ns. How few additions can you do it with?
-3. `ex/select_adder.sv`: build a faster 32-bit adder yourself. Cut it into four blocks of 8 bits. The upper blocks don't know their carry yet, so compute both cases, with carry 0 and with carry 1, and choose when the carry arrives:
+### Exercise 1: estimate, then measure
 
-![A carry-select adder](images/carry_select.svg)
+**What to do.** Somebody needs `y = 3 * a + b * c`. The three inputs have 8 bits. First estimate the area on paper, and then check it.
 
-*Fig. 6. Three of the four blocks. All ripple adders work at the same time, and then the carry only has to pass through the multiplexers.*
-
-The limit is 200 ns, so that Genus keeps your structure. You have to be faster than 18 ns with at most 1200 square microns:
+1. Which units does the formula need? How many bits does each one have? `3 * a` is the same as `2 * a + a`.
+2. Look up the areas in the tables of this session and add them up. There is a multiplier for 8 bits (1380) and an adder for 16 bits (313). For another width of the adder, scale it: half the bits, half the area.
+3. Write your number down.
+4. Open `labs/05_arithmetic/ex/estimate.sv`, replace the `TODO` by the formula, and run:
 
 ```bash
-scripts/sim.sh labs/05_arithmetic/ex/select_adder.sv
-scripts/synth.sh labs/05_arithmetic/ex/select_adder.sv 200
+scripts/sim.sh labs/05_arithmetic/ex/estimate.sv
+scripts/synth.sh labs/05_arithmetic/ex/estimate.sv 200
 ```
 
+The 200 is the time limit in ns. It's so long that Genus only tries to save area, as in the tables.
+
+**Done when** the first command says `RESULT: PASS`, and your estimate is less than 30% away from the column `area um2`.
+
 <details>
-<summary>Solutions</summary>
+<summary>Solution</summary>
 
-1. `b * c` is 1380. `3 * a` is `2a + a`, one adder with 8 or 9 bits, about 170. The final sum has 17 bits, about 330. Together about 1900. Genus gets 1767, because it adds all the rows of the multiplication and the other two numbers in one go instead of one after the other. An estimate that is this close is good enough to decide with.
+`b * c` is 1380. `3 * a` is one adder with 8 or 9 bits, about 170. The final sum has 17 bits, about 330. Together about 1900.
 
-2. Two additions. 100 is 96 + 4, and 96 is 3 × 32:
+```systemverilog
+// labs/05_arithmetic/ex/estimate.sv
+module estimate (
+  input  logic [7:0]  a, b, c,
+  output logic [16:0] y
+);
+  assign y = 3 * a + b * c;
+endmodule
+```
+
+Genus gets 1767, because it adds all the rows of the multiplication and the other two numbers in one go instead of one after the other. An estimate that is this close is good enough to decide with.
+
+</details>
+
+### Exercise 2: times 100 without a multiplier
+
+**What to build.** The input `a` has 16 bits, and the output `y` is `100 * a`. You may use `+`, `-` and shifts by a constant such as `a << 2`, but no `*`. At most 850 square microns and 10 ns.
+
+**Before you write**, find a way to make 100 out of powers of two (1, 2, 4, 8, 16, 32, 64, 128). For 10 it would be 8 + 2, so `(a << 3) + (a << 1)`. How few additions can you do it with?
+
+**File:** `labs/05_arithmetic/ex/times100.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/05_arithmetic/ex/times100.sv
+scripts/synth.sh labs/05_arithmetic/ex/times100.sv
+```
+
+**Done when** the first command ends with `RESULT: PASS` and the second with `BUDGET: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+100 = 64 + 32 + 4 needs two additions. Another way is to compute `3 * a` first and use it for 96 = 3 × 32.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+Two additions. 100 is 96 + 4, and 96 is 3 × 32:
 
 ```systemverilog
 // labs/05_arithmetic/ex/times100.sv
@@ -194,7 +240,52 @@ endmodule
 
 100 = 64 + 32 + 4 also needs two additions, `(a << 6) + (a << 5) + (a << 2)`. 25 × 4 with 25 = 5 × 5 is another way.
 
-3. Each block has two adders and a multiplexer. In a loop, `a[8*i +: 8]` means eight bits starting at bit `8*i`:
+</details>
+
+### Exercise 3: a faster adder of your own
+
+**What to build.** An adder for 32 bits that is faster than the ripple-carry adder. The idea: cut it into four blocks of 8 bits. The upper blocks don't know yet whether a carry will come in. So each of them computes both cases at the same time, one sum with carry 0 and one with carry 1, and chooses when the carry arrives.
+
+![A carry-select adder](images/carry_select.svg)
+
+*Fig. 6. Three of the four blocks. All ripple adders work at the same time, and then the carry only has to pass through the multiplexers.*
+
+**Requirements:**
+
+- Don't use `+`. Use the module `ripple_cin`, which is already in the file. It adds two numbers of `W` bits and a carry `cin`, and gives the sum `s` and the carry `cout`.
+- Faster than 18 ns, with at most 1200 square microns.
+
+**File:** `labs/05_arithmetic/ex/select_adder.sv`. Change only the module `select_adder` at the top.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/05_arithmetic/ex/select_adder.sv
+scripts/synth.sh labs/05_arithmetic/ex/select_adder.sv 200
+```
+
+Don't forget the 200 in the second line. With this long time limit, Genus keeps your structure and doesn't build an adder of its own.
+
+**Done when** the first command ends with `RESULT: PASS` and the second with `BUDGET: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+Begin with one block for the bits 0 to 7:
+
+```systemverilog
+logic [7:0] s0, s1;
+logic       c0, c1;
+ripple_cin #(8) if0 (.a(a[7:0]), .b(b[7:0]), .cin(1'b0), .s(s0), .cout(c0));
+ripple_cin #(8) if1 (.a(a[7:0]), .b(b[7:0]), .cin(1'b1), .s(s1), .cout(c1));
+```
+
+Then two multiplexers choose the sum and the carry for the next block. You can write this four times with different names, or use a `for (genvar ...)` loop like in `ripple.sv`. In a loop, `a[8*i +: 8]` means eight bits starting at bit `8*i`.
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/05_arithmetic/ex/select_adder.sv
@@ -232,7 +323,9 @@ module ripple_cin #(parameter W = 8) (
 endmodule
 ```
 
-It needs 1091 square microns and 16.3 ns, against 633 and 27.7 ns for the ripple-carry adder: 70% more area for 1.7 times the speed. The lowest block knows its carry, so its second adder is never used and Genus removes it. Now compare with Fig. 3. The adder that Genus builds for 15 ns has 901 square microns, less than yours. For an adder, `+` is hard to beat. The idea is still worth knowing, because you can use it in places where the tool can't: compute both possible answers early, and choose late.
+It needs 1091 square microns and 16.3 ns, against 633 and 27.7 ns for the ripple-carry adder: 70% more area for 1.7 times the speed. The lowest block knows its carry, so its second adder is never used and Genus removes it.
+
+Now compare with Fig. 3. The adder that Genus builds for 15 ns has 901 square microns, less than yours. For an adder, `+` is hard to beat. The idea is still worth knowing, because you can use it in places where the tool can't: compute both possible answers early, and choose late.
 
 </details>
 

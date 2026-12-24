@@ -2,6 +2,8 @@
 
 After this session you can write a testbench that finds bugs by itself, and you can tell whether a testbench is any good.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/09_testbenches/`. Open them in an editor next to this text.
+
 Software can be fixed after it ships. A chip can't. Changing one gate means new masks, a lot of money and three months of waiting. So in most companies more people check designs than write them, and as a designer you test your own blocks before anybody else sees them.
 
 ## The parts
@@ -12,7 +14,7 @@ Every testbench in this course is built like this:
 
 *Fig. 1. The design and a model get the same inputs, and their outputs are compared.*
 
-The example is `labs/09_testbenches/moving_avg.sv`, which gives the average of the last four samples. Open `tb_moving_avg.sv` next to this text. A testbench is a module without pins, and since it never becomes hardware, everything in the language is allowed: loops that run in time, delays, files, printing.
+The example is `labs/09_testbenches/moving_avg.sv`, which gives the average of the last four samples. Open `labs/09_testbenches/tb_moving_avg.sv` in an editor and keep it next to this text. The comments 1 to 5 in the file are the five parts that we go through now. A testbench is a module without pins, and since it never becomes hardware, everything in the language is allowed: loops that run in time, delays, files, printing.
 
 ```systemverilog
 always #5 clk = ~clk;
@@ -76,6 +78,8 @@ Start with numbers that you can check in your head, so that a failure is easy to
 
 Random alone isn't enough. The chance that five random bytes in a row are all 255 is one in 2<sup>40</sup>. If that is where your sum overflows, you have to go there on purpose.
 
+Run the whole test:
+
 ```bash
 scripts/sim.sh labs/09_testbenches/moving_avg.sv
 ```
@@ -99,7 +103,7 @@ for i in range(1000):
     print('%02x %02x' % (x, sum(history) // 4))
 ```
 
-The testbench reads one line for each sample:
+This program is `gen_moving_avg_file.py`. You don't have to run it yourself. The testbench `tb_moving_avg_file.sv` reads one line for each sample:
 
 ```systemverilog
 while ($fscanf(file, "%h %h", in, want) == 2) begin
@@ -107,6 +111,8 @@ while ($fscanf(file, "%h %h", in, want) == 2) begin
   if (out !== want) ...
 end
 ```
+
+Run this version. The script starts the Python program first and then the simulation:
 
 ```bash
 scripts/sim.sh labs/09_testbenches/tb_moving_avg_file.sv
@@ -120,7 +126,7 @@ At the end, the testbench checks that it really read 1000 lines. A test that ran
 
 A test that passes tells you little if you don't know what it would have found. The honest way to learn that is to break the design on purpose. Change a `+` to a `-`, forget a reset, let a counter go one too far, and see whether the testbench notices. Each version with one bug is called a mutant.
 
-`updown.sv` counts the free places in a car park. The exercise folder has eight mutants of it, and a script that tries them all:
+`updown.sv` counts the free places in a car park. The exercise folder has eight mutants of it, and a script that tries them all. Run it with the small testbench that is there:
 
 ```bash
 scripts/grade_tb.sh labs/09_testbenches/ex/tb_updown.sv
@@ -143,16 +149,99 @@ You will also hear about UVM, a large library for testbenches that verification 
 
 ## Exercises
 
-1. In `tb_moving_avg.sv`, remove the line `repeat (5) send(255);`. Then break the design: declare `sum` with 9 bits, `logic [8:0] sum`, and use `out <= sum[8:2]`. Does the testbench still find it? Why?
-2. `ex/tb_updown.sv`: write a testbench that finds all eight bugs. The specification is in the comments of `updown.sv`. Read it line by line and ask for each line: how would I notice if this were wrong? Don't open `bugs_updown.sv` before you're done.
-3. Take your own `uart_tx.sv` from the last session and make three mutants of it. Does the testbench there find them?
+### Exercise 1: is one test missed?
+
+In `tb_moving_avg.sv` there is a line that sends the largest number five times. Is it needed, if there are 2000 random samples anyway? Find out by breaking the design.
+
+1. Open `labs/09_testbenches/moving_avg.sv` and make the sum one bit too short. Change these two lines and save:
+
+```systemverilog
+logic [8:0] sum;             // it was [9:0]
+...
+out <= sum[8:2];             // it was sum[9:2]
+```
+
+2. Open `labs/09_testbenches/tb_moving_avg.sv`, delete the line `repeat (5) send(255);` and save.
+3. Before you run it: do you think the random samples will find the bug? Why?
+4. Run it:
+
+```bash
+scripts/sim.sh labs/09_testbenches/moving_avg.sv
+```
+
+5. Put both files back. This throws away your changes in them:
+
+```bash
+git checkout labs/09_testbenches/moving_avg.sv labs/09_testbenches/tb_moving_avg.sv
+```
+
+**Done when** you can say why the random test found it or not.
 
 <details>
-<summary>Solutions</summary>
+<summary>Solution</summary>
 
-1. Yes, within a few samples. Four random bytes have a sum above 511 about half the time, so the random part finds it easily. Now think of an average over 64 samples that can be negative too, from -128 to 127, with a sum that is one bit too short. Positive and negative samples cancel, so a random sum stays near 0 and hardly ever gets close to its limit. The more you add up, the better such edge cases hide.
+It finds the bug, after a few samples. The sum with nine bits overflows above 511, and four random bytes are above that about half the time.
 
-2. The model is the specification, line by line, and the checks run in every cycle:
+Now think of an average over 64 samples that can be negative too, from -128 to 127, with a sum that is one bit too short. Positive and negative samples cancel, so a random sum stays near 0 and hardly ever gets close to its limit. The more you add up, the better such edge cases hide. There you need the test with the largest numbers.
+
+</details>
+
+### Exercise 2: write a testbench that finds eight bugs
+
+**What to do.** This time the design is finished and correct, and you write the test. `labs/09_testbenches/ex/updown.sv` counts the free places in a car park with 200 places. Its specification:
+
+1. After the reset, `free` is 200.
+2. `enter` = 1: one place less. `leave` = 1: one place more.
+3. Both in the same cycle: nothing changes.
+4. `free` never goes below 0 or above 200.
+5. `full` is 1 exactly when `free` is 0.
+6. `set` = 1 loads `value` into `free`, and `enter` and `leave` are ignored. A `value` above 200 loads 200.
+
+**File:** `labs/09_testbenches/ex/tb_updown.sv`. It contains a clock and a very small test. Extend it.
+
+**Run** this first, while you're writing. It runs your testbench with the correct design:
+
+```bash
+scripts/sim.sh labs/09_testbenches/ex/tb_updown.sv
+```
+
+It has to say `RESULT: PASS`, because this design has no bugs. If it doesn't, your testbench is wrong. Then let the script try your testbench on eight broken designs:
+
+```bash
+scripts/grade_tb.sh labs/09_testbenches/ex/tb_updown.sv
+```
+
+At the beginning it says `GRADE: 1 of 8 bugs found`.
+
+**Rules:** your testbench has to print `RESULT: PASS` if everything was right, and something else, such as `RESULT: FAIL`, if not. Don't open `bugs_updown.sv` before you're done, because it contains the answers.
+
+**Done when** the last line is `GRADE: 8 of 8 bugs found`.
+
+<details>
+<summary>Hint 1: how to begin</summary>
+
+Go through the specification line by line, and ask for each line: how would I notice if this were wrong? Write one short test for each.
+
+</details>
+
+<details>
+<summary>Hint 2: a better structure</summary>
+
+Follow `tb_moving_avg.sv`. Keep the expected number of free places in an `int` called `want`. Write a task that does one clock cycle: set the inputs, change `want` by the rules of the specification, wait for the falling edge, and compare `free` and `full`. Then you can call it as often as you like, also with random inputs.
+
+</details>
+
+<details>
+<summary>Hint 3: I'm stuck at 6 or 7</summary>
+
+Does your test go all the way from 200 down to 0 and back up, one car at a time? Does it try to go on at both ends? Do you check `free` during the reset?
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+The model is the specification, line by line, and the checks run in every cycle:
 
 ```systemverilog
 // labs/09_testbenches/ex/tb_updown.sv
@@ -199,7 +288,45 @@ endmodule
 
 Bug 7, going above 200, is found by the very first cycle after the reset. Bug 6 needs a full car park, which is 200 cars away. Random traffic goes up and down and rarely gets there by itself, so the test has to drive there on purpose, or load a small number with `set`. Bug 8 is at 127, a place with no meaning at all. Only a sweep through the whole range is sure to find it.
 
-3. It depends on your mutants. Some good ones: `CLKS` instead of `CLKS - 1`, highest bit first, and `start` that isn't ignored while busy.
+</details>
+
+### Exercise 3: break your own design
+
+**What to do.** Take your `uart_tx.sv` from session 8 and find out how good its testbench is.
+
+1. Save your work first, so that you can go back:
+
+```bash
+git add -A
+git commit -m "before the experiments"
+```
+
+2. Put one bug into `labs/08_state_machines/ex/uart_tx.sv`. For example, use `CLKS` where it should be `CLKS - 1`.
+3. Run the test and write down whether it finds the bug:
+
+```bash
+scripts/sim.sh labs/08_state_machines/ex/uart_tx.sv
+```
+
+4. Go back to the good version:
+
+```bash
+git checkout labs/08_state_machines/ex/uart_tx.sv
+```
+
+5. Do steps 2 to 4 again with two bugs of your own.
+
+**Done when** you have tried three bugs. If the test missed one, what would you have to add to it?
+
+<details>
+<summary>Ideas for bugs</summary>
+
+- Send the highest bit first.
+- Accept `start` while `busy` is 1.
+- Make the stop bit one cycle too short.
+- Forget to set `tx` to 1 in the reset.
+
+The testbench compares `tx` and `busy` in every cycle, and it sets `start` and `data` to random values during a frame, so it should find all four. With our solution it does.
 
 </details>
 

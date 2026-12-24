@@ -2,7 +2,9 @@
 
 After this session you can say what your code will become before you write it, and you know the first trade-off of every design: do it all at once, or do it step by step.
 
-You will read SystemVerilog here before you can write it. That's fine. Look at the shape of the circuit, and leave the syntax for session 2.
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/01_space_and_time/`. Open them in an editor next to this text.
+
+You need the [Basics](../00_basics/01_first_circuit.md) for this: you should know what a `module`, `assign` and `always_ff` are, and have run ModelSim and Genus once. Here we look less at the language and more at the shape of the circuit.
 
 ## Four numbers
 
@@ -39,7 +41,7 @@ endmodule
 
 It looks like a small program, but it's a list of parts. Each `+` is an adder on the chip. `left` and `right` are bundles of nine wires. `assign` connects the output of an adder to a bundle, and the connection stays there forever.
 
-A list of parts has no order. Move the line with `sum` to the top and simulate again: the result is the same. In C you would have used `left` before it had a value.
+A list of parts has no order. You can put the line with `sum` first, and the circuit is the same. In C you would have used `left` before it had a value. You can try this below.
 
 ## Version 2: use time
 
@@ -72,6 +74,8 @@ Follow the loop in Fig. 2 (b). The register gives `sum` to the adder, the adder 
 
 ## Watch both
 
+This command simulates the two circuits with the same four numbers, 10, 20, 30 and 40. Run it:
+
 ```bash
 scripts/sim.sh labs/01_space_and_time/tb_sum4.sv
 ```
@@ -85,11 +89,21 @@ time     x  start | sum_time   sum_space
 RESULT: PASS
 ```
 
-`sum_space` is 100 from the start. `sum_time` gets there after four clock edges. Add `gui` to the command to see it as waves:
+`sum_space` is 100 from the start. `sum_time` gets there after four clock edges.
+
+Now look at the same thing as waves. Run the command with `gui` at the end:
+
+```bash
+scripts/sim.sh labs/01_space_and_time/tb_sum4.sv gui
+```
+
+The signals are already in the window. Click on the tab `Wave`, press `f`, and find the four rising edges of `clk`:
 
 ![Waveform of both circuits](images/two_sums.png)
 
 *Fig. 4. ModelSim shows the two circuits. `sum_time` has no value before the first edge, because nobody knows what is in a register until something is written to it.*
+
+**Try it.** Close ModelSim. Open `labs/01_space_and_time/sum4_space.sv`, move the line `assign sum = left + right;` above the other two `assign` lines, save, and run the first command again. The table is the same. The order doesn't matter.
 
 ## What do they cost
 
@@ -137,7 +151,13 @@ b <= a;
 
 *Fig. 5. Each register is connected to the input of the other. At the clock edge both take what they see.*
 
-Both registers look at their inputs at the same moment, and at this moment both outputs still have the old values. You ran this in the setup guide: `scripts/sim.sh labs/01_space_and_time/swap.sv`. The arrow `<=` means "at the edge, take this". We come back to it in session 6.
+Both registers look at their inputs at the same moment, and at this moment both outputs still have the old values. Run it and look at the two values before and after the clock edge:
+
+```bash
+scripts/sim.sh labs/01_space_and_time/swap.sv
+```
+
+The arrow `<=` means "at the edge, take this". We come back to it in session 6.
 
 ## Three questions before you write code
 
@@ -151,16 +171,52 @@ For `sum4`: three additions. If you have one cycle, you need three adders. If yo
 
 ## Exercises
 
-1. On paper: a circuit computes `y = (a + b) * (c + d)`. How many adders and multipliers does it need if a new `y` has to come out in every cycle? And if you have two cycles for each `y`? What must be remembered in between?
-2. `ex/sum8_space.sv`: add eight numbers at the same time. Draw it first. How many adders does a number pass through on its way to the output? Check with `scripts/sim.sh labs/01_space_and_time/ex/sum8_space.sv`.
-3. `ex/running_max.sv`: one number arrives in each cycle. The output is the largest one since `start`. You can compare with `x > max`. Which parts does your circuit have?
+If you haven't done one yet, [Basics 5](../00_basics/05_an_exercise.md) shows how an exercise works. All commands are typed in the folder `rtl_design`.
+
+### Exercise 1: count the units (on paper)
+
+A circuit computes `y = (a + b) * (c + d)`. The four inputs arrive together. Answer these three questions with a pencil, no tool is needed:
+
+1. A new `y` has to come out in every clock cycle. How many adders and how many multipliers do you need?
+2. You have two clock cycles for each `y`. How many do you need now, if you reuse as much as possible?
+3. In the second case, which value has to be remembered from the first cycle to the second?
 
 <details>
-<summary>Solutions</summary>
+<summary>Solution</summary>
 
-1. With one cycle you need two adders and one multiplier. With two cycles, one adder can do `a + b` first and `c + d` second. The first sum has to be stored in a register, and two multiplexers choose the inputs of the adder. For 8-bit numbers this is as large as a second adder, so you wouldn't do it. The multiplier is used only once in both cases, so there is nothing to share.
+1. Two adders and one multiplier.
+2. One adder, which does `a + b` in the first cycle and `c + d` in the second, and one multiplier. The multiplier is used only once in both cases, so there's nothing to share.
+3. The sum `a + b`, in a register.
 
-2. Arranged as a tree, every number passes through three adders. In a chain (`a + b`, then `+ c`, and so on) the first two numbers would pass through seven.
+The version with one adder also needs two multiplexers that choose the inputs of the adder. Register and multiplexers together are as large as the adder you saved, so for 8-bit numbers you wouldn't do it.
+
+</details>
+
+### Exercise 2: add eight numbers at the same time
+
+**What to build.** Eight inputs `a` to `h` with 8 bits each, and one output `sum` with 11 bits. The sum is always there, without a clock, like in `sum4_space`. For example, if all inputs are 10, `sum` is 80.
+
+**Before you write**, draw the adders. Try to arrange them so that no number passes through more than three.
+
+**File:** `labs/01_space_and_time/ex/sum8_space.sv`. Replace the line with `TODO`.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/01_space_and_time/ex/sum8_space.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. The test tries 1000 sums.
+
+<details>
+<summary>Hint</summary>
+
+Do it like `sum4_space`, with one more level. First four sums of two numbers, then two sums of those, then one. Each level needs one bit more than the one before: 9, 10 and 11 bits.
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/01_space_and_time/ex/sum8_space.sv
@@ -181,7 +237,40 @@ module sum8_space (
 endmodule
 ```
 
-3. A comparator, a register, and a multiplexer that keeps the old value or takes the new one. If neither condition is true, nothing is written and the register holds its value.
+Every number passes through three adders. In a chain (`a + b`, then `+ c`, and so on) the first two would pass through seven.
+
+</details>
+
+### Exercise 3: the largest number so far
+
+**What to build.** A circuit with a clock. In every clock cycle a new number `x` arrives. The output `max` is the largest one that has arrived since `start` was 1. When `start` is 1, a new series begins, and `max` becomes `x`, whatever it was before.
+
+| clock edge | `start` | `x` | `max` after the edge |
+|---|---|---|---|
+| 1 | 1 | 5 | 5 |
+| 2 | 0 | 9 | 9 |
+| 3 | 0 | 7 | 9 |
+| 4 | 1 | 3 | 3 |
+
+**File:** `labs/01_space_and_time/ex/running_max.sv`. Change the block under the `TODO`.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/01_space_and_time/ex/running_max.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. The test runs for 1000 cycles.
+
+<details>
+<summary>Hint</summary>
+
+Start from `sum4_time`. There, the register gets a new value in every cycle. Here it should get `x` only in some cycles. In which ones? In `always_ff`, a register that isn't written keeps its value, so you don't need an `else`. `x > max` compares two numbers, and `||` means "or".
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/01_space_and_time/ex/running_max.sv
@@ -195,6 +284,8 @@ module running_max (
     if (start || x > max) max <= x;
 endmodule
 ```
+
+The circuit has three parts: a comparator, a register, and a multiplexer that keeps the old value or takes the new one.
 
 </details>
 

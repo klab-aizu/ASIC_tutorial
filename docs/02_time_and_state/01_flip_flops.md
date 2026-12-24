@@ -2,6 +2,8 @@
 
 After this session you know what a register really does at the clock edge, how fast a clock can be, and why `<=` and `=` are not the same.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/06_flip_flops/`. Open them in an editor next to this text.
+
 In part A almost everything was combinational: the output follows the input, and nothing is remembered. From now on circuits have a past. All of it is stored in one kind of cell.
 
 ## The flip-flop
@@ -41,7 +43,7 @@ always_ff @(posedge clk or negedge rst_n)
 
 *Fig. 2. The enable becomes a multiplexer in front of the flip-flop: take the new value, or take your own output again.*
 
-Predict the last column before you run it:
+The testbench `tb_register.sv` changes the inputs at certain times. Cover the last column of the table below, work out `q` for each line, and then run it:
 
 ```bash
 scripts/sim.sh labs/06_flip_flops/register.sv
@@ -75,6 +77,8 @@ always_ff @(posedge clk) begin        always_ff @(posedge clk) begin
   c <= b;                               c = b;
 end                                   end
 ```
+
+The left one is `shift_good.sv`, the right one `shift_bad.sv`. This testbench sends the numbers 1 to 5 into both of them. Before you run it, write down what `c` will be in the last line, for the left and for the right one:
 
 ```bash
 scripts/sim.sh labs/06_flip_flops/tb_shift.sv
@@ -112,7 +116,7 @@ Between two clock edges, a signal leaves a flip-flop, goes through some logic, a
 
 *Fig. 4. `d` must be stable for the setup time before the edge and for the hold time after it. If it changes in this window, the flip-flop may take the old value, the new one, or need a while to decide.*
 
-So one clock cycle has to have room for three things: the flip-flop that sends, the logic, and the setup time of the flip-flop that receives. `add_path.sv` has registers, a 16-bit adder, and a register again:
+So one clock cycle has to have room for three things: the flip-flop that sends, the logic, and the setup time of the flip-flop that receives. `add_path.sv` has registers, a 16-bit adder, and a register again. Synthesize it with three time limits:
 
 ```bash
 scripts/synth.sh labs/06_flip_flops/add_path.sv 20 3 2
@@ -125,7 +129,13 @@ add_path           -               3       1503       2.99     152     48
 add_path           -               2       2013       2.09     239     48
 ```
 
-For the first line, `timing.rpt` in `work/synth/add_path_20/` has the three parts:
+Print the timing report of the first line:
+
+```bash
+cat work/synth/add_path_20/timing.rpt
+```
+
+In the table at the end, the first entry with a delay is the flip-flop (`dfxtp`, 544 ps), and then come 16 cells of the adder. The setup time is in the head of the report, in the line `Setup:- 294`. Together:
 
 ![The three parts of a clock period](images/reg_path.svg)
 
@@ -139,16 +149,53 @@ What about the hold time? It gets violated if data arrives too early, when there
 
 ## Exercises
 
-1. A path has 4.2 ns of logic. The flip-flop needs 0.54 ns after the edge and 0.29 ns of setup. What's the highest clock frequency? You cut the logic exactly in half with another register. What's the frequency now, and why isn't it twice as high?
-2. `ex/edge_detect.sv`: somebody presses a button for thousands of clock cycles, and you want to count it once. Make a pulse of one cycle when the button goes from 0 to 1.
-3. `ex/three_ones.sv`: clean up a noisy signal. The output changes only when three samples in a row agree. How many flip-flops do you need?
+### Exercise 1: the highest frequency (on paper)
+
+The logic between two registers takes 4.2 ns. As in Fig. 5, the flip-flop needs 0.54 ns after the clock edge, and the setup time is 0.29 ns.
+
+1. What is the shortest clock period, and what frequency is that? (Frequency in MHz = 1000 / period in ns.)
+2. You put another register exactly into the middle of the logic, so that each half takes 2.1 ns. What is the frequency now?
+3. Why isn't it twice as high?
 
 <details>
-<summary>Solutions</summary>
+<summary>Solution</summary>
 
-1. 4.2 + 0.54 + 0.29 = 5.03 ns, or 199 MHz. In half: 2.1 + 0.83 = 2.93 ns, or 341 MHz. That's 1.7 times as fast. The logic was halved, but the 0.83 ns of the flip-flops are still there.
+1. 4.2 + 0.54 + 0.29 = 5.03 ns, or 199 MHz.
+2. 2.1 + 0.83 = 2.93 ns, or 341 MHz, 1.7 times as fast.
+3. The logic was halved, but the 0.83 ns of the flip-flops are still there in each half.
 
-2. Remember the button from the cycle before, and compare:
+</details>
+
+### Exercise 2: notice that a button was pressed
+
+**What to build.** The input `button` stays at 1 as long as somebody holds the button, which can be thousands of clock cycles. The output `rise` should be 1 for one cycle only, at the moment when `button` goes from 0 to 1.
+
+| cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `button` | 0 | 0 | 1 | 1 | 1 | 0 | 1 |
+| `rise` | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+
+`rise` comes in the same cycle as the change, not one later. The reset `rst_n` works like in `register.sv`.
+
+**File:** `labs/06_flip_flops/ex/edge_detect.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/06_flip_flops/ex/edge_detect.sv
+```
+
+**Done when** the last line is `RESULT: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+To know that something has changed, you have to remember how it was. Use a flip-flop, `old`, that takes `button` at each clock edge. Then an `assign`: when is `rise` 1, seen from `button` and `old`?
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/06_flip_flops/ex/edge_detect.sv
@@ -170,7 +217,48 @@ endmodule
 
 This pattern is worth knowing by heart. "Something has changed" always means a flip-flop with the old value and a comparison. (A real button isn't in step with your clock, so it needs two more flip-flops in front. That's in session 16.)
 
-3. Three: two old samples and the output. The newest sample is still at the input when the edge comes.
+</details>
+
+### Exercise 3: clean up a noisy signal
+
+**What to build.** The input `noisy` sometimes jumps for a short time. The output `clean` changes only when the input has been the same at three clock edges in a row:
+
+- three times 1: `clean` becomes 1,
+- three times 0: `clean` becomes 0,
+- anything else: `clean` keeps its value.
+
+| clock edge | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| `noisy` at the edge | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| `clean` after the edge | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+
+`clean` changes at the same edge that takes the third sample. After the reset, `clean` is 0, and the samples before count as 0.
+
+**File:** `labs/06_flip_flops/ex/three_ones.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/06_flip_flops/ex/three_ones.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. How many flip-flops did you need? Check with:
+
+```bash
+scripts/synth.sh labs/06_flip_flops/ex/three_ones.sv
+```
+
+<details>
+<summary>Hint</summary>
+
+Remember the last two samples in `logic [1:0] old;`. The third sample is the one that is at the input right now. `{old, noisy}` puts all three side by side, and you can compare them with `3'b111`. To push a new sample in: `old <= {old[0], noisy};`
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+Three flip-flops: two old samples and the output.
 
 ```systemverilog
 // labs/06_flip_flops/ex/three_ones.sv

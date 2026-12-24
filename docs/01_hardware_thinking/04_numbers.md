@@ -2,6 +2,8 @@
 
 After this session you can choose the width of every signal, work with negative numbers and fractions, and recognize the bugs that come from getting this wrong.
 
+> **Before you start:** open a terminal and type `cd ~/WORKSPACE/rtl_design`, then `source scripts/setup/env.sh`. Type all commands of this session there. The files are in `labs/04_numbers/`. Open them in an editor next to this text.
+
 In C you write `int` and forget about it. In hardware every bit is a wire, a flip-flop and a piece of an adder, so you use as few as possible. That makes it your job to know how large each number can become.
 
 ## How results grow
@@ -26,6 +28,8 @@ assign sum = a + b;                  // sum has 9 bits
 assign y3  = sum >> 1;
 assign y4  = (9'(a) + b) >> 1;
 ```
+
+Run it and compare each `y` with the last column:
 
 ```bash
 scripts/sim.sh labs/04_numbers/average.sv
@@ -79,6 +83,8 @@ assign bad   = a + u;                      // u is unsigned
 assign fixed = a + $signed({1'b0, u});     // a 0 in front, then call it signed
 ```
 
+Run it and look at the second line, where `a` is negative:
+
 ```bash
 scripts/sim.sh labs/04_numbers/signs.sv
 ```
@@ -125,7 +131,7 @@ assign y = p >>> F;
 
 Dropping bits with a shift always rounds down. Adding one half first makes it round to the nearest number. It costs one addition of a constant and halves the error.
 
-How large does `F` have to be? Ask the simulator. This testbench tries `F` from 4 to 15 and prints the largest error for all 16-bit inputs:
+How large does `F` have to be? Ask the simulator. Run this testbench. It tries `F` from 4 to 15 and prints the largest error for all 16-bit inputs:
 
 ```bash
 scripts/sim.sh labs/04_numbers/scale.sv
@@ -153,14 +159,43 @@ You will do this for every algorithm from now on: write down the error you can a
 
 ## Exercises
 
-1. `ex/widths.sv`: set the width of five outputs, so that nothing can overflow and no bit is wasted. Work out the largest values on paper first.
-2. `ex/sat_add.sv`: add two signed 8-bit numbers with saturation.
-3. `ex/gray.sv`: convert a colour pixel to grey with `y = 0.299 r + 0.587 g + 0.114 b`. The result may be wrong by 1 at most, white has to stay 255, and the circuit has to fit into 2000 square microns. This is your first algorithm in hardware: choose `F`, find the three constants, and check that they still add up to 1.
+### Exercise 1: how many bits
+
+**What to do.** The file has five outputs, and each one gets the result of a formula. All of them are declared with one bit, `[0:0]`, which is far too few. Give each output the smallest width that can never overflow. For example, a number from 0 to 1000 needs 10 bits, so you write `[9:0]`.
+
+| Output | Formula | Smallest value | Largest value | Bits |
+|---|---|---|---|---|
+| `sum4` | `a + b + c + d` | 0 | | |
+| `prod` | `a * b` | 0 | | |
+| `mac` | `a * b + c * d` | 0 | | |
+| `diff` | `a - b` (signed) | | | |
+| `sprod` | `s * t` (signed) | | | |
+
+`a` to `d` go from 0 to 255, `s` and `t` from -128 to 127. Fill in the table on paper first.
+
+**File:** `labs/04_numbers/ex/widths.sv`. Change only the first number in the brackets of the five outputs.
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/04_numbers/ex/widths.sv
+```
+
+The test says for each output whether it has too few bits or more than it needs.
+
+**Done when** the last line is `RESULT: PASS`.
 
 <details>
-<summary>Solutions</summary>
+<summary>Hint</summary>
 
-1. 4 × 255 = 1020 needs 10 bits. 255 × 255 needs 16, and the sum of two such products, 130050, needs 17. The difference goes from -255 to 255, so 9 bits signed. For the signed product, the largest value is (-128) × (-128) = 16384, which needs 16 bits. Without this single case, 15 would be enough.
+With N bits, an unsigned number goes up to 2<sup>N</sup> - 1, and a signed one from -2<sup>N-1</sup> to 2<sup>N-1</sup> - 1. The largest product of two signed numbers isn't 127 × 127.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+4 × 255 = 1020 needs 10 bits. 255 × 255 needs 16, and the sum of two such products, 130050, needs 17. The difference goes from -255 to 255, so 9 bits signed. For the signed product, the largest value is (-128) × (-128) = 16384, which needs 16 bits. Without this single case, 15 would be enough.
 
 ```systemverilog
 // labs/04_numbers/ex/widths.sv
@@ -181,7 +216,37 @@ module widths (
 endmodule
 ```
 
-2. Compute the exact sum with 9 bits, then limit it:
+</details>
+
+### Exercise 2: add and saturate
+
+**What to build.** Two signed inputs `a` and `b` with 8 bits, and a signed output `y` with 8 bits. If the sum fits into 8 bits, `y` is the sum. If it's too large, `y` is 127. If it's too small, `y` is -128.
+
+| `a` | `b` | exact sum | `y` |
+|---|---|---|---|
+| 50 | 20 | 70 | 70 |
+| 100 | 100 | 200 | 127 |
+| -100 | -100 | -200 | -128 |
+
+**File:** `labs/04_numbers/ex/sat_add.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/04_numbers/ex/sat_add.sv
+```
+
+**Done when** the last line is `RESULT: PASS`. The test tries all 65536 pairs.
+
+<details>
+<summary>Hint</summary>
+
+Compute the exact sum first, in a signal of your own that is large enough: `logic signed [8:0] sum;`. Then an `always_comb` with three cases: too large, too small, everything else.
+
+</details>
+
+<details>
+<summary>Solution</summary>
 
 ```systemverilog
 // labs/04_numbers/ex/sat_add.sv
@@ -201,7 +266,46 @@ endmodule
 
 `sum` has to be declared as `signed`. Otherwise the comparisons are unsigned, and -1 is larger than 127.
 
-3. With 8 bits after the point the constants are 76.5, 150.3 and 29.2. Rounded to 77, 150 and 29 they add up to exactly 256, so white stays white:
+</details>
+
+### Exercise 3: from colour to grey
+
+**What to build.** A pixel has three numbers from 0 to 255, for red, green and blue. Its brightness is
+
+`y = 0.299 r + 0.587 g + 0.114 b`
+
+Build this without fractions, in the way of the section "Fractions": multiply by integers, add, and drop the lowest bits.
+
+**Requirements:**
+
+- The result may differ from the exact value by at most 1.
+- White (255, 255, 255) has to give 255, and black has to give 0.
+- At most 2000 square microns and 10 ns.
+
+**Before you write**, do this on paper: take `F = 8` bits after the point and multiply the three factors by 2<sup>F</sup> = 256. Round them to integers. Do they add up to 256? If not, white doesn't stay white, and you have to round one of them the other way.
+
+**File:** `labs/04_numbers/ex/gray.sv`
+
+**Run:**
+
+```bash
+scripts/sim.sh labs/04_numbers/ex/gray.sv
+scripts/synth.sh labs/04_numbers/ex/gray.sv
+```
+
+**Done when** the first command ends with `RESULT: PASS` and the second with `BUDGET: PASS`.
+
+<details>
+<summary>Hint</summary>
+
+You need a signal for the sum. 256 × 255 needs 16 bits. Add 128 before you drop the lowest eight bits, so that the result is rounded. `sum[15:8]` takes the upper eight bits.
+
+</details>
+
+<details>
+<summary>Solution</summary>
+
+With 8 bits after the point the constants are 76.5, 150.3 and 29.2. Rounded to 77, 150 and 29 they add up to exactly 256, so white stays white:
 
 ```systemverilog
 // labs/04_numbers/ex/gray.sv
