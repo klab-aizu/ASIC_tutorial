@@ -306,4 +306,4 @@ With 12 rolls you can't say much about a dice. You need many hundreds, and nobod
 - Switch off the sleep of the processors before you connect Vivado to the running board.
 - VIO is slow. It shows samples, and not each cycle.
 
-This is the end of part A. You can bring a design from the code to the board, and look into it. In part B you learn how your code becomes LUTs, DSPs and memories, and how to write code that fits this chip.
+This is the end of part A. You can bring a design from the code to the board, and look into it. In part B you learn how your code becomes LUTs, DSPs and memories, and how to write code that fits this chip. It starts with [session 5](../02_rtl_for_fpgas/05_code_to_luts.md), and you don't need the board for it.

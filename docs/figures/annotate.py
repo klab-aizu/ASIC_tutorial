@@ -16,7 +16,7 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 # session -> folder in docs
-PART = {'01': '01', '02': '01', '03': '01', '04': '01'}
+PART = {'01': '01', '02': '01', '03': '01', '04': '01', '05': '02', '06': '02', '07': '02', '08': '02'}
 
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
@@ -72,6 +72,24 @@ A = {
  '03_loaded': [('n', 500, 176, 'True: the design is in the FPGA', (135, 178)), ('n', 480, 50, 'Run, or Shift and Enter', (220, 71))],
  '03_clock': [('n', 480, 232, 'the clock from session 2', (150, 232)), ('n', 480, 300, 'half as fast, so the LED blinks half as fast', (155, 300)), ('n', 480, 385, 'after loading, everything starts from the beginning', (150, 372))],
  '02_hierarchy': [('n', 520, 180, 'now the module exists', (400, 236))],
+  '05_top': [('n', 180, 155, '1', (300, 178)), ('n', 640, 465, '2', (520, 465))],
+  '05_mux': [('n', 200, 200, 'pins of the chip', (375, 150)), ('n', 720, 500, 'four LUTs', (518, 510), (518, 380)), ('n', 640, 200, 'F7', (572, 252)), ('n', 720, 260, 'F8', (632, 345))],
+  '05_add': [('n', 350, 60, 'LUTs for bits 0 to 7', (242, 95)), ('n', 560, 420, 'the carry chain:\n2 blocks with 8 bits', (338, 280), (398, 304)), ('n', 480, 560, 'LUTs for bits 8 to 15', (328, 540))],
+  '05_delay': [('n', 330, 255, 'flip-flop 1', (400, 200)), ('n', 675, 250, '30 bits in one LUT', (675, 190)), ('n', 864, 240, 'flip-flop 32', (864, 180))],
+  '05_runs': [('b', 1024, 66, 1088, 110)],
+  '06_ooc': [('n', 200, 250, '1', (125, 212)), ('n', 860, 800, '2', (780, 750)), ('n', 560, 850, '3', (632, 880))],
+  '06_mac': [('n', 190, 300, '2 flip-flops for clear', (185, 368), (275, 362)), ('n', 640, 110, 'the DSP', (565, 90))],
+  '06_prop': [('b', 24, 188, 1080, 211), ('b', 24, 323, 1080, 346)],
+  '06_mac_runs': [('b', 398, 64, 440, 134)],
+  '06_async_runs': [('b', 450, 64, 494, 134)],
+  '07_wave': [('b', 540, 196, 566, 238), ('b', 540, 286, 566, 326), ('b', 552, 332, 578, 370)],
+  '07_sine': [('n', 330, 172, 'height = value', (408, 172))],
+  '07_sync': [('n', 100, 300, 'one block', (155, 300))],
+  '07_rst_runs': [('b', 116, 66, 178, 108)],
+  '08_asic_path': [('b', 294, 62, 408, 106), ('b', 692, 62, 766, 106)],
+  '08_fpga_runs': [('b', 126, 62, 338, 128)],
+  '08_fpga_device': [('n', 420, 300, '16 DSPs', (530, 300)), ('n', 210, 40, 'the ARM processors', (210, 100))],
+  '08_fir_wave': [('n', 215, 172, 'with disturbance', (400, 172)), ('n', 215, 222, 'after the filter', (400, 222)), ('n', 215, 272, '16 cycles later', (400, 272))],
 }
 
 def colours(im, pts):

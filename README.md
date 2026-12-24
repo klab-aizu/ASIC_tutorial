@@ -28,6 +28,13 @@ This course is still being written. A session without a link isn't ready yet.
 3. [Your design on the board](docs/01_getting_started/03_the_board.md): Linux and PYNQ on the KV260, and a few lines of Python that load the bitstream
 4. [Buttons and LEDs on the screen](docs/01_getting_started/04_vio.md): look into the running circuit from Vivado, and why a button is harder than it looks
 
+**Part B: RTL for an FPGA** (no board needed)
+
+5. [How your code becomes LUTs](docs/02_rtl_for_fpgas/05_code_to_luts.md): know the size of a circuit before Vivado tells you, and the price of a reset
+6. [Multiply with DSPs](docs/02_rtl_for_fpgas/06_dsp.md): when Vivado takes a DSP, and how a calculation runs at 500 MHz
+7. [Memories](docs/02_rtl_for_fpgas/07_memories.md): LUTs, block RAM or UltraRAM, and the mistakes that cost thousands of flip-flops
+8. [A filter, for an ASIC and for an FPGA](docs/02_rtl_for_fpgas/08_filter.md): the same filter 8 times faster, only by changing its shape
+
 ## Folders
 
 | Folder | Content |
