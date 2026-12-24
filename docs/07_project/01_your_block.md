@@ -48,7 +48,7 @@ Now import the netlist. Nothing else happens in step 1, so it takes only a few s
 pnr.sh run plan design=reader to=1
 ```
 
-The setup slack without wires is 0.270 ns. In session 3 you learned to compare this number with the one after synthesis, and to ask how much the wires may cost.
+The setup slack without wires is 0.270 ns. Write this number down. It's all that you have for the wires: 0.270 ns, unless Innovus finds faster gates.
 
 ## 3. Choose a size
 

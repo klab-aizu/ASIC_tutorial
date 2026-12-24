@@ -94,7 +94,7 @@ Then follow the [setup guide](docs/00_setup/01_setup.md). It explains how to ins
 | Magic, Netgen, KLayout | drawing, DRC, LVS. They are free. |
 | Synopsys PrimeTime and Library Compiler | session 28 |
 
-Without any licence you can still do sessions 19, 20 and 23, which only use the free tools.
+Without any licence you can still do sessions 4, 19, 20 and 23, which only use the free tools.
 
 This course checks the design rules with Magic. A company uses Calibre or a similar program with the rule file of the factory. The way of working is the same, and so are the errors.
 

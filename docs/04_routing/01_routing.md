@@ -59,7 +59,7 @@ grep -A12 "Routing Statistics" work/pnr/first/run.out | tail -13
 <details>
 <summary>Answer</summary>
 
-To get up to `met4` and down again, a net needs six more vias, and each of them has a few ohm. That pays off only for long distances. Our gates are close together, so most nets stay on `met1` and `met2`. The router uses the upper layers for the wires to the RAMs, whose pins are up there anyway.
+To get up from `met2` to `met4` and down again, a net needs four more vias, and each of them has a few ohm. That pays off only for long distances. Our gates are close together, so most nets stay on `met1` and `met2`. The router uses the upper layers for the wires to the RAMs, whose pins are up there anyway.
 
 </details>
 
@@ -69,7 +69,7 @@ To get up to `met4` and down again, a net needs six more vias, and each of them 
 pnr.sh open first
 ```
 
-The net `FE_OFN113_a_x_5` is a bit of the address of the RAM `u_ram_x`. Select it and zoom to it:
+The net `FE_OFN113_a_x_5` is a bit of the address of the RAM `u_ram_x`. (The name comes from Innovus, so your run may have another one. `dbGet top.nets.name *a_x*` lists all nets of this address. Take one of them, and use its name in all commands below.) Select it and zoom to it:
 
 ```tcl
 deselectAll

@@ -162,7 +162,7 @@ A pair of stripes is 1.6 + 1.6 + 1.6 = 4.8 um wide, and there is one every 40 um
 
 With a stripe every 40 um, there's no such number.
 
-Port 0 of the RAM has 74 pins on `met4`, between x = 75 and x = 462 um. Inside this range, the largest gap between two pins is 7.5 um, and most are only 1 to 6 um wide. A pair of stripes needs 4.8 um plus the space on both sides, about 5.8 um. So a pair fits only into a few gaps, and ten pairs cross the RAM, all in the same rhythm. We tried all offsets from 0 to 40 um in steps of 0.1 um with a small script: even the best one meets 6 pins.
+The RAM `u_ram_w` has 74 signal pins on `met4` at its lower edge, between x = 75 and x = 462 um in our block. Inside this range, the largest gap between two pins is 7.5 um, and most are only 1 to 6 um wide. A pair of stripes needs 4.8 um plus the space on both sides, about 5.8 um. So a pair fits only into a few gaps, and ten pairs cross the RAM, all in the same rhythm. We tried all offsets from 0 to 40 um in steps of 0.1 um with a small script: even the best one meets 6 pins.
 
 With fewer stripes it's possible. At a distance of 100 um, an offset of 49.2 um meets no pin. We checked it with a complete run, and the DRC was 0. But this number is only right for this RAM at this place. When somebody moves the RAM by 1 um, it's wrong again. The blockage always works. That's why it's the better repair.
 

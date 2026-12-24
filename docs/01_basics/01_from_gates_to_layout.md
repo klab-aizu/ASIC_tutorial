@@ -154,6 +154,16 @@ pnr.sh run slow PERIOD=14
 pnr.sh table first slow
 ```
 
+The columns of the table:
+
+| Column | Meaning |
+|---|---|
+| `setup ns`, `hold ns` | the worst slack at the end |
+| `density %` | the part of the core that is covered by gates and RAMs |
+| `wire um` | the length of all signal wires together |
+| `cells` | the number of gates |
+| `DRC` | design rule violations that Innovus sees |
+
 **Done when** you have the table and an explanation for each column.
 
 <details>

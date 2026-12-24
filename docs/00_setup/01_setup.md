@@ -10,7 +10,7 @@ After this guide all tools start in your terminal, and the files of the factory 
 | PrimeTime and Library Compiler | 2019.12 | session 28 |
 | Magic, Netgen, KLayout | 8.3.465, from conda, 0.30.14 | sessions 4 and 19 to 28 |
 
-Innovus, PrimeTime and Library Compiler are commercial, and your lab has to have a licence. The other three are free. If you only want to learn how to draw a layout and check it, sessions 19, 20 and 23 need nothing but the free tools.
+Innovus, PrimeTime and Library Compiler are commercial, and your lab has to have a licence. The other three are free. If you only want to learn how to draw a layout and check it, sessions 4, 19, 20 and 23 need nothing but the free tools.
 
 Our machine runs CentOS 7.9. You also need a screen for the windows. If the tools are on a server, use VNC, or log in with `ssh -X`. VNC is much faster with layouts, and it keeps running when your connection breaks.
 
@@ -35,7 +35,7 @@ cd backend_design
 
 ## 2. Install the free tools
 
-Conda installs all three without admin rights. This takes 5 to 10 minutes:
+Conda installs all three without admin rights. If the command `conda` doesn't exist on your machine, install [Miniconda](https://docs.conda.io) first, which works without admin rights, too. The installation of the tools takes 5 to 10 minutes:
 
 ```bash
 conda create -p ~/WORKSPACE/eda_tools/sky130 --override-channels -c litex-hub -c conda-forge magic netgen klayout

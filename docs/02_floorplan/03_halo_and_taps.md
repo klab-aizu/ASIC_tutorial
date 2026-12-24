@@ -6,7 +6,7 @@ After this session you know how to keep areas free, and you know two kinds of ce
 
 ## 1. Why the space?
 
-The edge of a RAM is a crowded place. Our RAM has 71 signal pins in a row at its lower edge, and a wire goes to each of them. If gates stand directly in front of the pins, their own wires need the same space.
+The edge of a RAM is a crowded place. Our RAM has 74 signal pins in a row at its lower edge (70 of port 0 and 4 of port 1), and a wire goes to each of them. If gates stand directly in front of the pins, their own wires need the same space.
 
 ![The area in front of a RAM](images/halo.svg)
 
@@ -105,7 +105,7 @@ halo0                0.064     0.141    77.015  50259.0850    1599      0
 soft                 0.059     0.146    77.030  52992.0400    1605      0
 ```
 
-All three are clean, and without a halo the wires are even 6% shorter, because the gates can stand closer to the RAM pins. The slack differs by 11 ps at most, and that means nothing. So for this block, the halo isn't worth much. The channel is wide, and only 18% of the free area is used.
+All three are clean, and without a halo the wires are even 6% shorter, because the gates can stand closer to the RAM pins. The slack differs by 11 ps at most, and that means nothing. So for this block, the halo isn't worth much. The channel is wide, and the gates fill only about a quarter of it (session 5).
 
 A halo is an insurance. It pays off when the channel is full, when more than one signal per pin has to turn around at the edge of the RAM, or when the block next to it has its own wells right at its edge. Most teams use one everywhere, because a few um cost less than a repair in the last week.
 
@@ -115,7 +115,7 @@ A halo is an insurance. It pays off when the channel is full, when more than one
 
 **What to do.** Find out who notices when there are no tap cells.
 
-**Rules.** Work on a copy of the flow. Remove the line with `addWellTap`, and run all steps and all checks.
+**Rules.** Switch off only the line with `addWellTap`, and put it back afterwards. Run all steps and all checks.
 
 **Before you start, guess:** which of these will complain: Innovus, the DRC, the LVS?
 

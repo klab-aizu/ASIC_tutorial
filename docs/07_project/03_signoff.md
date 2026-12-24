@@ -183,7 +183,7 @@ Before a layout goes to a factory, somebody goes through a list like this one an
 | antennas | `work/pnr/NAME/rpt/antenna.rpt` | `No Violations Found` |
 | voltage drop | `ir_drop.sh NAME` | below your limit |
 | density | `density.sh NAME` | inside the limits, or an agreement with the people who build the chip |
-| netlist against the Verilog code | equivalence check, see the RTL course | equal |
+| netlist against the Verilog code | equivalence check (session 24). We have no tool for it | equal, or a note that it's missing |
 
 Try "paths without a check" for `first`. The file says that two clock pins have no clock, `u_ram_w/clk1` and `u_ram_x/clk1`. Is that a mistake?
 

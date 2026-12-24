@@ -47,7 +47,7 @@ The netlist from the synthesis wouldn't match. Innovus has added buffers, exchan
 saveNetlist out/dot4_pg.v -includePowerGround -includePhysicalCell $PHYS -excludeLeafCell
 ```
 
-That opens a gap. The LVS compares the layout with a netlist from Innovus. If Innovus has made a mistake in the logic, both sides have the same mistake, and the LVS says "match". So a second check compares the netlist from the synthesis with the one from Innovus. It's called *equivalence checking*. You did it at the end of the RTL course.
+That opens a gap. The LVS compares the layout with a netlist from Innovus. If Innovus has made a mistake in the logic, both sides have the same mistake, and the LVS says "match". So a second check compares the netlist from the synthesis with the one from Innovus. It's called *equivalence checking*, and programs like Conformal or Formality do it. They prove that two netlists calculate the same. We don't have such a program, so this check is missing in our flow. Say so when you hand over a layout.
 
 ## 3. The RAM is a black box
 
@@ -105,7 +105,7 @@ All end caps are missing in the netlist, and nothing else. But the report has 42
 
 ## Exercise 2: who has checked what?
 
-**What to do.** For each mistake, write down the first check in our flow that finds it: timing, connectivity, DRC, LVS, equivalence check, simulation, or none.
+**What to do.** For each mistake, write down the first check that finds it (the equivalence check isn't in our flow, but a company has it): timing, connectivity, DRC, LVS, equivalence check, simulation, or none.
 
 1. The synthesis has removed a gate by mistake.
 2. Two `met2` wires of different nets touch.
@@ -120,7 +120,7 @@ All end caps are missing in the netlist, and nothing else. But the report has 42
 <details>
 <summary>Solution</summary>
 
-1. The equivalence check. The LVS compares with the netlist after the mistake.
+1. The equivalence check. A simulation of the gates finds it too, if the test uses this gate. The LVS doesn't, because it compares with the netlist after the mistake.
 2. The DRC of Innovus (`Short`), then the LVS.
 3. The connectivity check in Innovus, then the LVS.
 4. Only the simulation. All other checks compare one version of the circuit with another.

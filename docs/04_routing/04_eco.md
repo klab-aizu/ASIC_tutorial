@@ -12,7 +12,7 @@ It's the last week of a project. The layout is finished and all checks are clean
 
 ## 1. The obvious repair
 
-In session 11 we found a slow gate on the slowest path, the OR gate `g4798` with 1.43 ns. Let's replace it by a stronger one. Look at the path once more, and write down the slack and the delay of this gate:
+In session 11 we found a slow gate on the slowest path, the OR gate `g4798`. After the routing it needs 1.43 ns. Let's replace it by a stronger one. Look at the path once more, and write down the slack and the delay of this gate:
 
 ```bash
 pnr.sh path first

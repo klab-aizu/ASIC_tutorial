@@ -126,7 +126,7 @@ How long does a gate need? It depends on two things: how steep the signal at the
 
 *Fig. 4. The gate `U1` has to charge the wire and the input of `U2`. The delay of the wire itself is counted separately.*
 
-The *LIB* file has a table for each path through a cell. This is the NAND gate from A to a falling Y, in the slow corner. The times are in ns and the loads in pF:
+The *LIB* file has a table for each path through a cell. This is the NAND gate from A to a falling Y, for slow transistors in the cold (the file `ss_n40C_1v60`, more about the names below). The times are in ns and the loads in pF:
 
 | input rises in | 0.0005 pF | 0.0014 | 0.0041 | 0.0117 | 0.0335 |
 |---|---|---|---|---|---|

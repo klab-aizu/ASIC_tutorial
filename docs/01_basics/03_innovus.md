@@ -216,7 +216,7 @@ if [ -z "$bad" ]; then echo "$1 ok"; else echo "$1 BAD:$bad"; fi
 A script that finds all four mistakes prints this:
 
 ```
-tp ok
+import ok
 broken1 unknown-cell
 broken2 floating-input
 broken3 wrong-name-in-sdc no-input-delay

@@ -15,7 +15,7 @@ grep -A6 "PIN dout0\[0\]" $SRAM/lef/$RAM_NAME.lef
 grep -A6 "PIN addr0\[4\]" $SRAM/lef/$RAM_NAME.lef
 ```
 
-The first one has a y coordinate of almost 0, so it is at the lower edge, on `met4`. The second one has an x coordinate of almost 0 and is at the left edge, on `met3`. Of the 79 signal pins that belong to port 0, 71 are at the lower edge and 8 on the left. We don't use the other port. So the lower edge has to look at the gates.
+The first one has a y coordinate of almost 0, so it is at the lower edge, on `met4`. The second one has an x coordinate of almost 0 and is at the left edge, on `met3`. Of the 79 signal pins that belong to port 0, 70 are at the lower edge and 9 on the left. We don't use the other port. So the lower edge has to look at the gates.
 
 > **Guess first:** we have two RAMs, and all gates should stand in one area. How would you place the RAMs?
 
