@@ -16,7 +16,7 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 # session -> folder in docs
-PART = {'01': '01', '02': '01'}
+PART = {'01': '01', '02': '01', '03': '01'}
 
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
@@ -53,6 +53,11 @@ A = {
  '02_wrapper': [],
  '02_bit_done': [],
  '02_implemented': [('n', 480, 560, 'the clock has 10 ns, and 7.589 ns are left', (655, 617)), ('n', 740, 250, 'the processor system is in use', (890, 372)), ('n', 1180, 300, 'our circuit', (957, 318)), ('n', 1080, 750, 'read this line first', (725, 709))],
+ '03_new_menu': [('n', 620, 50, '1. click New', (836, 80)), ('n', 560, 215, '2. then Folder', (752, 184))],
+ '03_rename': [('n', 330, 240, '1. tick the new folder', (36, 300)), ('n', 200, 200, '2. click Rename', (30, 92))],
+ '03_files': [('n', 370, 196, 'the same name in front of .bit and .hwh', (102, 184), (102, 207))],
+ '03_loaded': [('n', 500, 176, 'True: the design is in the FPGA', (135, 178)), ('n', 480, 50, 'Run, or Shift and Enter', (220, 71))],
+ '03_clock': [('n', 480, 232, 'the clock from session 2', (150, 232)), ('n', 480, 300, 'half as fast, so the LED blinks half as fast', (155, 300)), ('n', 480, 385, 'after loading, everything starts from the beginning', (150, 372))],
  '02_hierarchy': [('n', 520, 180, 'now the module exists', (400, 236))],
 }
 

@@ -25,6 +25,7 @@ This course is still being written. A session without a link isn't ready yet.
 
 1. [Inside the FPGA](docs/01_getting_started/01_inside_the_fpga.md): what a LUT is, and where five gates end up on the chip
 2. [From RTL to the bitstream](docs/01_getting_started/02_first_bitstream.md): a blinking LED with a simulation, a clock from the processor, and a pin
+3. [Your design on the board](docs/01_getting_started/03_the_board.md): Linux and PYNQ on the KV260, and a few lines of Python that load the bitstream
 
 ## Folders
 

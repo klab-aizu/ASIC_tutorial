@@ -408,4 +408,4 @@ The message also shows a command that turns the error into a warning. Don't use 
 - The XDC file says which pin and which voltage. Each port needs both.
 - After each implementation, check that the timing is met.
 
-Next comes session 3: the board.
+Next comes [session 3](03_the_board.md): the board.
