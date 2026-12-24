@@ -6,12 +6,11 @@ Tutorials about chip design. Each one has its own branch with its own guides, sc
 
 | Branch | What it is | Tools |
 |---|---|---|
-| [`sky130-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) | From Verilog to GDSII on SKY130, with an SRAM macro and a pad ring. 43 guides with labs and exercises. Start here if you are new. | ModelSim, Genus, Innovus, PrimeTime, Magic, Netgen, KLayout |
-| [`sky130-tutorial`](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-tutorial) | The first, shorter version with the same chip and the same steps. It has fewer explanations and is useful if you know the flow and only need the commands. | the same |
+| [`sky130-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/sky130-in-depth) | From Verilog to GDSII on SKY130, with an SRAM macro and a pad ring. 43 guides with labs and exercises. | ModelSim, Genus, Innovus, PrimeTime, Magic, Netgen, KLayout |
 
 An FPGA tutorial is planned.
 
-You can read the guides on GitHub: click on a branch name above, and its README has the list of chapters. To run them, you need the files on your computer.
+You can read the guides on GitHub: click on the branch name above, and its README has the list of chapters. To run them, you need the files on your computer.
 
 ## Get one tutorial
 
@@ -20,11 +19,6 @@ Put the name of the branch behind `-b`:
 ```bash
 git clone -b sky130-in-depth --single-branch https://github.com/klab-aizu/ASIC_tutorial.git sky130-in-depth
 cd sky130-in-depth
-```
-
-```bash
-git clone -b sky130-tutorial --single-branch https://github.com/klab-aizu/ASIC_tutorial.git sky130-tutorial
-cd sky130-tutorial
 ```
 
 The last word is the name of the new folder. Then open `README.md` in it and follow the quick start.
