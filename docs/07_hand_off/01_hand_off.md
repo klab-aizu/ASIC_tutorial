@@ -241,7 +241,7 @@ Click on the tab `Wave`, type `wave zoom range 0ns 160ns` into the `Transcript` 
 
 ### What this simulation found
 
-Our first `reset_sync` had two flip-flops, both at the rising edge. That's what you find in most books. The RTL simulation passed, and so did all four corners. The simulation of the gates said this:
+Our first `reset_sync` had two flip-flops, both at the rising edge. That's what you find in most books. The RTL simulation passed, and PrimeTime had nothing to say about the reset in any corner. The simulation of the gates said this:
 
 ```
 timing violations: 9
@@ -399,7 +399,7 @@ Draw Fig. 3 again with the new numbers. All that happens outside of our chip bel
 
 ### Exercise 2: five mistakes in the constraints
 
-A colleague has written the constraints for our chip and is happy: "Genus has no problem inside the chip, 90 ns are left." The surroundings are the same as in `reader.sdc`, but there are five mistakes in this file.
+A colleague has written the constraints for our chip and says they are finished. The surroundings are the same as in `reader.sdc`, but there are five mistakes in this file.
 
 **What to do:** find the five mistakes and correct them. Don't look into `reader.sdc` while you search.
 
