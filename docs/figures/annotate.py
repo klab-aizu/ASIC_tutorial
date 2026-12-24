@@ -16,7 +16,8 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 # session -> folder in docs
-PART = {'01': '01', '02': '01', '03': '01', '04': '01', '05': '02', '06': '02', '07': '02', '08': '02', '09': '03', '10': '03', '11': '03', '12': '03'}
+PART = {'01': '01', '02': '01', '03': '01', '04': '01', '05': '02', '06': '02', '07': '02', '08': '02', '09': '03', '10': '03', '11': '03', '12': '03',
+        '13': '04', '14': '04', '15': '04', '16': '04', '17': '05', '18': '05', '19': '05', '20': '05'}
 
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
@@ -111,6 +112,27 @@ A = {
   '11_cdc_bad': [('n', 560, 190, 'from clk_a to clk_b: 8 bits, and none of them is safe', (228, 104), (905, 104))],
   '11_wiz_in': [('n', 180, 620, 'the clock that comes in', (240, 562)), ('n', 640, 460, 'the clock comes from inside the chip', (690, 548))],
   '11_wiz_out': [('n', 220, 270, 'what you want', (225, 165)), ('n', 480, 270, 'what you get', (335, 165))],
+ '13_gcd_ps': [('n', 95, 380, '1. this page', (95, 308)), ('n', 700, 268, '2. this one stays on', (455, 268)), ('n', 700, 335, '3. take this one away', (455, 298))],
+ '13_gcd_module': [],
+ '13_gcd_block': [('n', 285, 225, 'the new name', (150, 280)), ('n', 590, 325, 'your module', (520, 285))],
+ '13_gcd_auto': [('n', 150, 246, 'tick this box', (123, 141))],
+ '13_gcd_bd': [('n', 760, 440, 'new: the AXI Interconnect', (746, 312)), ('n', 560, 510, 'new: a clean reset', (400, 455))],
+ '13_gcd_address': [('n', 640, 260, 'the address of your circuit', (640, 178))],
+ '13_gcd_run': [],
+ '14_stream_wave': [('n', 850, 262, 'out_ready is 0, and in_ready too', (662, 185), (662, 340)), ('n', 860, 440, 'this word waits', (665, 408))],
+ '15_dma_ps': [('n', 720, 383, 'switch this one on', (455, 383))],
+ '15_dma_settings': [('n', 700, 124, '1. off', (482, 124)), ('n', 960, 263, '2. type 26', (692, 263))],
+ '15_dma_streams': [('n', 540, 75, 'the pixels come from the memory', (540, 125)), ('n', 590, 300, 'and go back', (590, 222))],
+ '15_dma_bd': [('n', 730, 60, 'for the registers', (532, 80)), ('n', 930, 100, 'for the pixels', (1012, 200))],
+ '15_bright_small': [], '15_fog': [],
+ '16_clock250': [('n', 78, 420, '1. this page', (78, 190)), ('n', 640, 262, '2. type 250', (440, 326))],
+ '16_dma_wide': [('b', 206, 372, 322, 474), ('b', 972, 440, 1046, 474), ('n', 520, 390, 'follow by themselves', (705, 390), (705, 424))],
+ '17_reader_dma': [('n', 500, 422, '8 bits', (326, 422))],
+ '17_reader_run': [], '17_reader_wrong': [], '18_batch_run': [], '20_power_run': [],
+ '18_fast_timing': [('b', 418, 100, 470, 124)],
+ '19_fast16_timing': [('b', 418, 100, 470, 124)],
+ '19_fast16_chip': [('n', 95, 200, 'the ARM', (158, 272)), ('n', 100, 475, 'the DMA and the rest', (212, 440))],
+ '19_lanes_setting': [('n', 560, 270, '16 instead of 1', (400, 185))],
 }
 
 def colours(im, pts):

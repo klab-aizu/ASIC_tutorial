@@ -1,0 +1,19 @@
+%%% network
+\foreach \x/\w/\t/\c in {0/1.7/{conv\\4 kernels}/0,3.1/1.7/{pool\\2 x 2}/0,6.2/1.7/{dense\\10 sums}/0,9.3/1.7/{argmax}/0} \draw[fill=white] (\x,0) rectangle ++(\w,1.4) node[midway,align=center] {\t};
+\foreach \x/\t in {-1.4/{196\\pixels},1.7/{576\\values},4.8/{144\\values},7.9/{10\\scores},11/{1\\digit}} \draw[->] (\x,.7)--++(1.4,0) node[midway,above,sm] {\t};
+
+%%% fast
+\foreach \x/\t/\w in {0/{window}/1.6,2.9/{conv\\36 mult.}/1.7,5.9/{pool}/1.4,8.6/{dense\\40 mult.}/1.7,11.6/{argmax}/1.6} \draw[fill=white] (\x,0) rectangle ++(\w,1.4) node[midway,align=center] {\t};
+\foreach \x/\l/\t in {-1.2/1.2/1,1.6/1.3/9,4.6/1.3/4,7.3/1.3/4,10.3/1.3/10,13.2/1/1} \draw[->] (\x,.7)--++(\l,0) node[midway,above,sm] {\t};
+
+%%% batch
+\node[anchor=east] at (-.2,2.15) {one by one}; \foreach \i in {0,...,3} {\draw[fill=black!30] ({2.7*\i},1.8) rectangle ++(1.9,.7) node[midway,sm] {Python}; \draw[fill=white] ({2.7*\i+1.9},1.8) rectangle ++(.35,.7) node[midway,sm] {\i};}
+\node[anchor=east] at (-.2,.35) {a batch}; \draw[fill=black!30] (0,0) rectangle ++(1.9,.7) node[midway,sm] {Python}; \foreach \i in {0,...,9} \draw[fill=white] ({1.9+.35*\i},0) rectangle ++(.35,.7) node[midway,sm] {\i}; \draw[->] (0,-.4)--(11,-.4) node[right] {time};
+
+%%% lanes
+\draw[fill=black!9] (0,0) rectangle (1.8,4.4) node[midway,align=center] {DMA\\\\128 bits\\= 16 bytes}; \foreach \i/\n in {0/15,1/2,2/1,3/0} {\pgfmathsetmacro\y{\i==0?.1:.55+.95*\i} \draw[fill=white] (4.6,\y) rectangle ++(3,.75) node[midway] {reader \n}; \draw[->] (1.8,\y+.375)--(4.6,\y+.375) node[midway,above,sm] {byte \n}; \draw[->] (7.6,\y+.375)--(9.4,\y+.375) node[midway,above,sm] {digit};}
+\node at (6.1,1.2) {$\vdots$}; \draw[fill=black!9] (9.4,0) rectangle ++(1.4,4.4) node[midway] {DMA};
+
+%%% inter
+\foreach \p in {0,...,3} {\node[anchor=east] at (-.2,{2.1-.7*\p+.3}) {picture \p}; \foreach \i in {0,...,3} {\pgfmathtruncatemacro\c{8*\p} \draw[fill=black!\c] ({.8*\i},{2.1-.7*\p}) rectangle ++(.8,.6) node[midway,sm] {\p.\i};}}
+\draw[->,thick] (3.8,1.3)--(5.2,1.3) node[midway,above,sm] {transpose}; \foreach \i in {0,...,3} {\foreach \p in {0,...,3} {\pgfmathtruncatemacro\c{8*\p} \draw[fill=black!\c] ({6+3.4*mod(\i,2)+.75*\p},{1.6-1.3*int(\i/2)}) rectangle ++(.75,.6) node[midway,sm] {\p.\i};} \node[sm,anchor=south] at ({7.5+3.4*mod(\i,2)},{2.2-1.3*int(\i/2)}) {word \i};}

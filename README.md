@@ -19,8 +19,6 @@ Use a short path without spaces, such as `D:/fpga_kv260`. Make an empty folder `
 
 ## Sessions
 
-This course is still being written. A session without a link isn't ready yet.
-
 **Part A: getting started**
 
 1. [Inside the FPGA](docs/01_getting_started/01_inside_the_fpga.md): what a LUT is, and where five gates end up on the chip
@@ -41,6 +39,20 @@ This course is still being written. A session without a link isn't ready yet.
 10. [Repair the slow paths](docs/03_timing_and_debug/10_faster.md): from 100 to more than 400 MHz, and which medicine helps for which path
 11. [More than one clock](docs/03_timing_and_debug/11_clocks.md): make new clocks, and bring signals safely from one to another
 12. [Find an error on the running chip](docs/03_timing_and_debug/12_ila.md): an error that the simulation doesn't see, caught with the ILA (with the board)
+
+**Part D: together with the ARM processor** (with the board)
+
+13. [Your circuit as a Python object](docs/04_with_the_arm/13_axi_lite.md): registers with AXI-Lite, and the gcd circuit from the RTL course, called from Python
+14. [A stream of data](docs/04_with_the_arm/14_axi_stream.md): AXI-Stream, and what happens if you ignore `ready` (in the simulator)
+15. [Let the DMA carry the data](docs/04_with_the_arm/15_dma.md): send a whole photo through your circuit
+16. [How fast is it?](docs/04_with_the_arm/16_performance.md): from 400 to more than 3600 MB/s, and why small transfers are slow
+
+**Part E: read digits** (with the board)
+
+17. [The digit reader on the chip](docs/05_digit_reader/17_reader.md): the neural network from the RTL course reads 200 handwritten digits
+18. [Find what is slow](docs/05_digit_reader/18_faster.md): counters show the bottleneck, and a new structure makes it 24 times faster
+19. [Sixteen readers](docs/05_digit_reader/19_many_readers.md): fill half of the chip and read 19.5 million digits in a second
+20. [Was it worth it?](docs/05_digit_reader/20_compare.md): a fair race against the four ARM cores, in speed, energy and answering time
 
 ## Folders
 

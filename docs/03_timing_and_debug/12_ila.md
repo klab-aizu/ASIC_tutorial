@@ -242,4 +242,4 @@ Random tests are good, but look at what they reach. For each FIFO, count how oft
 - A check in the circuit, like `error` here, makes a good trigger.
 - After the repair, ask yourself why the simulation didn't find it, and change the testbench.
 
-This is the end of part C. Your circuits are fast and you can look into them. In part D they start to work together with the ARM processor.
+This is the end of part C. Your circuits are fast and you can look into them. In [part D](../04_with_the_arm/13_axi_lite.md) they start to work together with the ARM processor.
