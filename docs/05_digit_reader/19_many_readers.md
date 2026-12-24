@@ -81,7 +81,7 @@ It fits. The registers and the FIFO exist only once, so the real number is a bit
 
 4. Validate, save, and generate the bitstream. It takes longer now, because there is more to place.
 
-Or with the script. The last part sets the parameter of our module:
+Or with the script. Type the first four lines from session 18 (`source`, `set files` and the two `foreach`), and then this one. The last part sets the parameter of our module:
 
 ```tcl
 dma_system fast16 fast_top $files 250 128 128 {CONFIG.LANES 16}
@@ -107,7 +107,11 @@ for {set i 0} {$i < 16} {incr i} {
 
 ## Step 4: measure
 
+Make a folder `fast16` on the board and upload `fast16.bit`, `fast16.hwh` and `digits.txt`. Start a new notebook with the same first cell as in session 17, with `Overlay('fast16.bit')`. Then:
+
 ```python
+import time
+
 L = 16
 
 def measure(n):

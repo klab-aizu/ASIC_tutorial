@@ -1,6 +1,6 @@
 # Session 16: how fast is it really?
 
-100 MHz with four pixels in each cycle should give 400 MB/s. Do you get this? In this session you measure it, find out what is in the way, and make the circuit ten times as fast without a new line of RTL.
+100 MHz with four pixels in each cycle should give 400 MB/s. Do you get this? In this session you measure it, find out what is in the way, and make the circuit nine times as fast without a new line of RTL.
 
 > **Before you start:** you need the design and the notebook from [session 15](15_dma.md).
 
@@ -87,7 +87,7 @@ Generate the bitstream and look at the timing. Our circuit has a register after 
 
 The port HP0 of the processor system already has 128 bits. Until now we used only a quarter of it. The worst slack was 0.38 ns.
 
-> **Faster with the script.** `labs/15_dma/system.tcl` from session 15 has all of this as parameters: the clock, the width in, the width out, and the settings of your module.
+> **Faster with a script.** `labs/15_dma/system.tcl` does all the steps of session 15 without a click. It has the clock, the width in, the width out, and the settings of your module as parameters. Close your project, so that you see the start page of Vivado. Type these lines in the **Tcl Console** at the bottom, with your own folder in the first one. The script makes a new project in `work`. When it is ready, click **Generate Bitstream**.
 >
 > ```tcl
 > source D:/fpga_kv260/labs/15_dma/system.tcl

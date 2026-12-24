@@ -229,7 +229,7 @@ module sad (
 endmodule
 ```
 
-This has 7 cycles, and WNS is 0.882 ns. You can also put two steps together and get along with fewer cycles.
+`8'(...)` cuts the result to 8 bits. This has 7 cycles, and WNS is 0.882 ns. You can also put two steps together and get along with fewer cycles.
 
 </details>
 

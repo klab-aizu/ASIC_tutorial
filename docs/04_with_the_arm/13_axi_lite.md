@@ -192,6 +192,7 @@ So AXI-Lite is right for a few numbers: settings, a start, a status. It is wrong
 | no plug `s_axi`, but 17 single wires | a name is wrong | all names must start with the same word and end as in the standard, for example `s_axi_awvalid` |
 | `AttributeError` for `ol.gcd` | the block has another name | print `ol.ip_dict.keys()` |
 | the board freezes when you read | the circuit never answers. The processor waits forever for `rvalid` | pull the plug. Simulate the case that you have used |
+| the loop in Python never ends | one of the numbers is 0. Then the circuit subtracts 0 forever | **Kernel > Interrupt**, and load the design again with `ol.download()`. `gcd.sv` says that 0 isn't allowed |
 | always the old result | you don't wait for "finished" | read the control register in a loop |
 
 > **Take the freeze seriously.** A normal Python program with an error stops with a message. A read from a circuit that doesn't answer stops the whole processor, and Linux with it. That is why the testbench checks the handshakes, and not only the result.
@@ -213,7 +214,7 @@ So AXI-Lite is right for a few numbers: settings, a start, a status. It is wrong
 
 1. 9 x 4 = 36, which is `0x24`.
 2. The same as at `0x00`. The circuit only sees the lowest 6 bits, and `0x40` is `100_0000` in binary, so all six are 0. The registers repeat every 64 bytes.
-3. For most of them. A read from Python takes about 7 us, or 700 cycles. If the calculation takes fewer cycles, the result is there in time. With 65535 and 1 it needs 65,535 steps, and you get a wrong number. An error that comes only with some numbers is the worst kind, so always wait.
+3. For most of them. A read from Python takes about 7 us, or 700 cycles. If the calculation takes fewer cycles, the result is there in time. With 65535 and 1 it needs more than 65,000 cycles, and you get a wrong number. An error that comes only with some numbers is the worst kind, so always wait.
 
 </details>
 

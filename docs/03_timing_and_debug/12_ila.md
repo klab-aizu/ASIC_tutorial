@@ -209,7 +209,7 @@ When the design is finished, take the ILA out. Open the synthesized design, go t
 
 **File:** `labs/12_ila/ex/tb_fifo.sv`
 
-**Run:** simulate it with `labs/12_ila/fifo.sv`, first with the mistake and then with the repaired line.
+**Run:** simulate it with `labs/12_ila/fifo.sv`, first with the mistake and then with the repaired line. You have already repaired `fifo.sv` in step 5, so write `!full` into the line again for the first run.
 
 **Done when** you see `RESULT: FAIL` with the mistake and `RESULT: PASS` with the repaired FIFO.
 

@@ -184,6 +184,7 @@ Almost all of this is the VIO and its connection to JTAG. On this chip it is onl
 | *Auto Connect* finds nothing | no USB cable at J4, or a cable that can only charge | try another cable |
 | Vivado finds the chip but no VIO | another design is in the FPGA | load `vio.bit` again, then click the chip with the right button and choose **Refresh Device** |
 | `total` doesn't change when you press | `step` is 0 | type another number |
+| an error about the pins of `led` | `top.xdc` still has the four LEDs of exercise 3 in session 2 | put the old file back, as described there |
 | an error about `vio_0` in the synthesis | the VIO has another name, or other widths | compare with the pictures in step 2 |
 | a critical warning about a *reference checkpoint* | Vivado wanted to use results from `blink` to save time, and they don't fit | nothing, it does the full synthesis instead |
 

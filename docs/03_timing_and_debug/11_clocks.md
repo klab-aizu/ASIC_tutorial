@@ -160,7 +160,9 @@ There is one more thing to tell Vivado. It tries to check the timing between `cl
 set_clock_groups -asynchronous -group clk_a -group clk_b
 ```
 
-This means: don't check paths between these two clocks. It doesn't make them safe! You may write it only when each crossing has a synchronizer, and the CDC report is clean.
+This means: don't check paths between these two clocks. It doesn't make them safe! You may write it only when each crossing has a synchronizer, the CDC report has no *Critical* line, and you can explain each warning.
+
+(One more detail for real projects: a Gray code is only safe if its bits arrive within about one cycle of each other. `set_clock_groups` switches this check off, too. The finished `xpm_cdc` modules bring the right constraints with them.)
 
 ## When something goes wrong
 

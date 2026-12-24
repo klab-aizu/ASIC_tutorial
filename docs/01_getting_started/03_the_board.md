@@ -251,7 +251,7 @@ For `speed(1.5)` you want 75 MHz, but you get 76.92 MHz and a warning about *the
 
 **Before you write**, think about this: `Overlay('blink.bit')` reads the `.hwh` file and loads the design. Do you need to read the file every time?
 
-**Done when** you see the LED change its speed every 5 seconds.
+**Done when** you see the LED change its speed every 5 seconds. Then set `HALF` back to `50_000_000`, because the next sessions use `blink.sv` again.
 
 <details>
 <summary>Hint</summary>

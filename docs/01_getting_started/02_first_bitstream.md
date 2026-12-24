@@ -340,11 +340,20 @@ endmodule
 
 **What to do.** Bring the walking light to the pins 1, 2, 3 and 4 of the Pmod, and make the bitstream.
 
-1. Change `top.sv`: `led` has 4 bits, and `walk` takes the place of `blink`.
-2. Change `top.xdc`. Each bit needs its own pin. In an XDC file you write one bit as `[get_ports {led[0]}]`, with the curly brackets.
-3. Click **Generate Bitstream**. Vivado sees that the files are newer and starts again from the synthesis.
+1. Choose **File > Project > Save As** and take the name `walk`. The bitstream of `blink` stays where it is, and you need it in session 3.
+2. Change `top.sv`: `led` has 4 bits, and `walk` takes the place of `blink`.
+3. Change `top.xdc`. Each bit needs its own pin. In an XDC file you write one bit as `[get_ports {led[0]}]`, with the curly brackets.
+4. Click **Generate Bitstream**. Vivado sees that the files are newer and starts again from the synthesis.
 
-**Done when** the bitstream is ready and all timing constraints are met. Keep this project, because you can use it in session 3.
+**Done when** the bitstream is ready and all timing constraints are met. The files are in `work/walk`, and you can load them in session 3 in the same way as `blink`.
+
+**Put the files back.** Both projects use the same `top.sv` and `top.xdc`, and the next sessions need the version with one LED. Close the project, open a terminal in the course folder (on Windows, *Git Bash*), and type:
+
+```bash
+git checkout labs/02_bitstream/top.sv labs/02_bitstream/top.xdc
+```
+
+This throws away your changes in these two files. If you want to keep them, copy the files into `work` first.
 
 <details>
 <summary>Solution</summary>
@@ -378,10 +387,10 @@ set_property IOSTANDARD  LVCMOS33 [get_ports led]
 
 **What to do.** Find out what Vivado does when a constraint is missing. You will meet this error again, so it's good to have seen it once on purpose.
 
-1. Put a `#` in front of the line with `IOSTANDARD` in `top.xdc`, and save.
+1. Open the project `blink`. Put a `#` in front of the line with `IOSTANDARD` in `top.xdc`, and save.
 2. Guess: in which step does Vivado stop? Synthesis, implementation, or the bitstream?
 3. Click **Generate Bitstream**. When it fails, open the tab **Messages** and read the error.
-4. Take the `#` away again.
+4. Take the `#` away again, and generate the bitstream once more. You need it in session 3.
 
 **Done when** you know the step, and you can say in your own words what the message wants.
 

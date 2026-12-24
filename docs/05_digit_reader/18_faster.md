@@ -125,7 +125,7 @@ The new pipeline has a register after each small step. `dense_four` multiplies i
 
    ![The timing at 250 MHz](images/fast_timing.png)
 
-Or with the script:
+Or with the script. It makes a new project, so you need another name if you have already made `fast` by hand:
 
 ```tcl
 source D:/fpga_kv260/labs/15_dma/system.tcl
@@ -148,9 +148,11 @@ Almost ten times as many pictures in a cycle cost only a bit more than three tim
 
 ## Step 3: measure
 
-The Python code stays the same. Load `fast.bit`, and measure batches of different sizes. This time we leave the memory out of the measurement:
+Copy the two files to the board as `fast.bit` and `fast.hwh`, into the folder `reader`, where `digits.txt` is already. Make a new notebook there. The first cell is the same as in session 17, with `Overlay('fast.bit')`. Now measure batches of different sizes. This time we leave the memory out of the measurement:
 
 ```python
+import time
+
 def measure(n):
     a = allocate((n, 196), np.uint8)
     b = allocate(n, np.uint8)
