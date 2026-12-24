@@ -49,9 +49,15 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 18. [Pipelining](docs/04_trade_offs/02_pipelining.md): a faster clock, and its price
 19. [One filter in four ways](docs/04_trade_offs/03_filter.md): the same formula as four circuits
 
+**Part E: from algorithm to RTL**
+
+20. [The method](docs/05_algorithm_to_rtl/01_method.md): seven steps from a formula to a circuit
+21. [Square roots and angles](docs/05_algorithm_to_rtl/02_roots_and_angles.md): find the result bit by bit, and unroll loops
+22. [Matrix multiplication](docs/05_algorithm_to_rtl/03_matrix.md): one multiplier, four, and a systolic array
+23. [Image convolution](docs/05_algorithm_to_rtl/04_convolution.md): process a picture while it streams through
+
 **In preparation**
 
-- Part E, from algorithm to RTL: a method, square root, matrix multiplication, image convolution
 - Part F, the accelerator: a small neural network that reads handwritten digits
 - Part G, hand-off: constraints, full synthesis, gate-level simulation
 

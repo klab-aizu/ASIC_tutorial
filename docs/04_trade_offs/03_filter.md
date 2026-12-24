@@ -405,4 +405,4 @@ We got 3543 square microns and 3.99 ns. The 8 for the rounding costs nothing her
 
 </details>
 
-Next comes part E, from algorithm to RTL: a method, square root, matrix multiplication, and image convolution.
+Next: [session 20, from algorithm to RTL](../05_algorithm_to_rtl/01_method.md), the first one of part E
