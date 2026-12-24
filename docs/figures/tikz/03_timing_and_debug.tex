@@ -1,0 +1,41 @@
+%%% path
+\draw[fill=black!18] (0,0) rectangle (1,1.2) node[midway,align=center] {\s{x1}}; \draw[fill=black!18] (7,0) rectangle (8,1.2) node[midway,align=center] {\s{best}};
+\draw[fill=white] (2.2,.1) rectangle (3.4,1.1) node[midway] {LUT}; \draw[fill=white] (4.7,.1) rectangle (5.9,1.1) node[midway] {LUT};
+\draw[->] (1,.6)--(2.2,.6); \draw[->] (3.4,.6)--(4.7,.6); \draw[->] (5.9,.6)--(7,.6); \draw[->] (-1,.6)--(0,.6); \draw[->] (8,.6)--(9,.6);
+\draw (-1,-.7)--(7.5,-.7); \node[anchor=east] at (-1,-.7) {\s{clk}}; \draw[->] (.5,-.7)--(.5,0); \draw[->] (7.5,-.7)--(7.5,0); \fill (.5,-.7) circle (1.6pt);
+\node[sm] at (1.6,.85) {net}; \node[sm] at (4.05,.85) {net}; \node[sm] at (6.45,.85) {net}; \node[sm,anchor=south] at (.5,1.25) {start}; \node[sm,anchor=south] at (7.5,1.25) {end};
+
+%%% slack
+\draw[->] (0,0)--(11.6,0) node[right] {time}; \foreach \x/\t in {0/0,10/one cycle} {\draw (\x,-.12)--(\x,2.6); \node[anchor=north] at (\x,-.12) {\t};}
+\foreach \a/\b/\t/\c in {0/.8/{}/18,.8/3/logic/0,3/4.6/net/9,4.6/6.2/logic/0,6.2/7/net/9} \draw[fill=black!\c] (\a,.5) rectangle (\b,1.1) node[midway,font=\scriptsize] {\t};
+\node[sm] at (.4,1.4) {flip-flop}; \draw[<->] (7,.8)--(9.4,.8) node[midway,above] {\textbf{slack}}; \draw[fill=black!30] (9.4,.5) rectangle (10,1.1); \node[sm,anchor=south] at (9.4,1.55) {setup and\\uncertainty}; \draw[->] (9.6,1.6)--(9.7,1.15);
+\draw[dim] (0,2.1)--(7,2.1) node[midway,above] {data path delay};
+
+%%% chain_tree
+\node[ttl] at (3.6,1.4) {(a) a chain: 15 comparisons in a row}; \foreach \i in {0,...,3} {\draw[fill=white] ({1.8*\i},0) rectangle ++(1.1,.8) node[midway] {max}; \draw[->] ({1.8*\i+1.1},.4)--({1.8*\i+1.8},.4); \draw[->] ({1.8*\i+.55},-.6)--({1.8*\i+.55},0);} \draw[->] (-.7,.4)--(0,.4);
+\foreach \i/\n in {0/1,1/2,2/3,3/4} \node[anchor=north] at ({1.8*\i+.55},-.6) {\s{x[}\s{\n}\s{]}}; \node[anchor=east] at (-.7,.4) {\s{x[0]}}; \node at (7.6,.4) {$\cdots$};
+\begin{scope}[yshift=-6.2cm] \node[ttl] at (3.6,4) {(b) a tree, here for 8 numbers: 3 rounds};
+\foreach \i in {0,...,3} {\draw[fill=white] (0,{.85*\i}) rectangle ++(1.1,.6) node[midway] {max}; \draw[->] (-.6,{.85*\i+.45})--(0,{.85*\i+.45}); \draw[->] (-.6,{.85*\i+.15})--(0,{.85*\i+.15});}
+\foreach \i in {0,1} {\draw[fill=white] (2.4,{1.7*\i+.42}) rectangle ++(1.1,.6) node[midway] {max}; \draw[->] (1.1,{1.7*\i+.3})--(1.75,{1.7*\i+.3})--(1.75,{1.7*\i+.57})--(2.4,{1.7*\i+.57}); \draw[->] (1.1,{1.7*\i+1.15})--(1.75,{1.7*\i+1.15})--(1.75,{1.7*\i+.87})--(2.4,{1.7*\i+.87});}
+\draw[fill=white] (4.8,1.27) rectangle ++(1.1,.6) node[midway] {max}; \draw[->] (3.5,.72)--(4.15,.72)--(4.15,1.42)--(4.8,1.42); \draw[->] (3.5,2.42)--(4.15,2.42)--(4.15,1.72)--(4.8,1.72); \draw[->] (5.9,1.57)--(6.8,1.57);
+\node[sm] at (.55,-.4) {round 1}; \node[sm] at (2.95,-.4) {round 2}; \node[sm] at (5.35,-.4) {round 3}; \end{scope}
+
+%%% pipe
+\foreach \i in {0,...,4} \draw[fill=black!18] ({2.3*\i},0) rectangle ++(.35,1.5);
+\foreach \i/\n in {0/8,1/4,2/2,3/1} {\draw[fill=white] ({2.3*\i+.8},.35) rectangle ++(1.05,.8) node[midway,align=center,font=\scriptsize] {\n\ $\times$ max}; \draw[->] ({2.3*\i+.35},.75)--({2.3*\i+.8},.75); \draw[->] ({2.3*\i+1.85},.75)--({2.3*\i+2.3},.75);}
+\draw[->] (-.8,.75)--(0,.75) node[left=.8cm] {\s{x}}; \draw[->] (9.55,.75)--(10.4,.75) node[right] {\s{best}}; \foreach \i in {0,...,3} \draw[dim] ({2.3*\i+.35},-.35)--({2.3*\i+2.3},-.35) node[midway,below,sm] {one cycle};
+
+%%% skew
+\foreach \y/\t in {3/{count_a[2]},2.2/{count_a[1]},1.4/{count_a[0]},.2/clk_b} \node[anchor=east] at (-.2,\y+.2) {\s{\t}};
+\draw[thick] (0,3)--(3.9,3)--(3.9,3.4)--(8,3.4); \draw[thick] (0,2.6)--(3.2,2.6)--(3.2,2.2)--(8,2.2); \draw[thick] (0,1.8)--(2.6,1.8)--(2.6,1.4)--(8,1.4);
+\draw[thick] (0,.2)--(1,.2)--(1,.6)--(2,.6)--(2,.2)--(3.5,.2)--(3.5,.6)--(4.7,.6)--(4.7,.2)--(6,.2)--(6,.6)--(7.2,.6)--(7.2,.2)--(8,.2);
+\foreach \x/\t in {1/3,3.5/0,6/4} {\draw[dash pattern=on 1.5pt off 2pt] (\x,.1)--(\x,3.7); \node[anchor=south] at (\x,3.7) {\t};} \node[anchor=east] at (-.2,3.95) {\s{clk_b} reads};
+
+%%% sync2
+\draw[fill=white] (0,0) rectangle ++(1,1.2) node[midway] {FF}; \draw[fill=black!18] (3.4,0) rectangle ++(1,1.2) node[midway] {FF}; \draw[fill=black!18] (6,0) rectangle ++(1,1.2) node[midway] {FF};
+\draw[->] (1,.6)--(3.4,.6); \draw[->] (4.4,.6)--(6,.6) node[midway,above] {\s{meta}}; \draw[->] (7,.6)--(8.2,.6) node[right] {\s{q}}; \draw[->] (-.9,.6)--(0,.6); \draw[dashed] (2.2,-1.2)--(2.2,2);
+\draw[->] (.5,-.7)--(.5,0) node[below=.7cm] {\s{clk_a}}; \draw (3.9,-.7)--(6.5,-.7); \draw[->] (3.9,-.7)--(3.9,0); \draw[->] (6.5,-.7)--(6.5,0); \node[anchor=north] at (5.2,-.7) {\s{clk_b}}; \node[sm] at (5.2,1.65) {a whole cycle to calm down}; \node[sm] at (1.1,2.2) {clock a}; \node[sm] at (3.3,2.2) {clock b};
+
+%%% ila
+\draw[fill=white] (0,0) rectangle (3.2,1.6); \node[align=center] at (1.6,.8) {your circuit\\\s{traffic}}; \draw[fill=black!9] (5,-.3) rectangle (8.6,1.9); \node[align=center] at (6.8,1.45) {ILA}; \draw[fill=white] (5.3,.55) rectangle ++(3,.55) node[midway,sm] {compare: trigger?}; \draw[fill=white] (5.3,-.12) rectangle ++(3,.55) node[midway,sm] {BRAM, 1024 cycles};
+\draw[->] (3.2,1.1)--(5,1.1) node[midway,above,sm] {probes}; \draw[->] (3.2,.5)--(5,.5); \draw[<->] (8.6,.8)--(10.2,.8) node[midway,above,sm] {JTAG}; \draw[fill=white] (10.2,.2) rectangle ++(1.6,1.2); \node[align=center] at (11,.8) {Vivado}; \draw (0,-.9)--(6.8,-.9); \draw[->] (1.6,-.9)--(1.6,0); \draw[->] (6.8,-.9)--(6.8,-.3); \node[anchor=east] at (0,-.9) {\s{clk}};

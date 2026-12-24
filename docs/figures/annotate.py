@@ -16,7 +16,7 @@ def font(size):
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
 # session -> folder in docs
-PART = {'01': '01', '02': '01', '03': '01', '04': '01', '05': '02', '06': '02', '07': '02', '08': '02'}
+PART = {'01': '01', '02': '01', '03': '01', '04': '01', '05': '02', '06': '02', '07': '02', '08': '02', '09': '03', '10': '03', '11': '03', '12': '03'}
 
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
@@ -90,6 +90,27 @@ A = {
   '08_fpga_runs': [('b', 126, 62, 338, 128)],
   '08_fpga_device': [('n', 420, 300, '16 DSPs', (530, 300)), ('n', 210, 40, 'the ARM processors', (210, 100))],
   '08_fir_wave': [('n', 215, 172, 'with disturbance', (400, 172)), ('n', 215, 222, 'after the filter', (400, 222)), ('n', 215, 272, '16 cycles later', (400, 272))],
+  '09_no_clock': [('b', 422, 104, 446, 192)],
+  '09_summary': [('b', 420, 105, 472, 126)],
+  '09_paths': [('b', 302, 85, 414, 109), ('b', 740, 85, 954, 109)],
+  '09_detail': [('n', 880, 60, 'the start and the end of the path', (722, 100), (726, 121)), ('n', 860, 212, '55 % of the time is in the wires', (432, 212)), ('b', 258, 424, 312, 628), ('b', 318, 424, 359, 628)],
+  '09_device': [],
+  '09_chain': [('n', 180, 330, 'x1_reg', (14, 235)), ('n', 560, 330, 'place_reg', (700, 205))],
+  '09_summary5': [('b', 420, 105, 484, 166)],
+  '09_false_path': [('b', 422, 104, 446, 192)],
+  '10_pipe_summary': [('b', 418, 105, 472, 126)],
+  '12_debug_nets': [('n', 860, 330, 'the clock of\nthese signals', (500, 330))],
+  '12_debug_depth': [('n', 560, 146, 'the number of cycles', (315, 146))],
+  '12_save_debug': [],
+  '12_ila_sch': [('n', 160, 380, 'the ARM', (185, 275)), ('n', 210, 120, 'your circuit', (262, 160)), ('n', 640, 380, 'the ILA', (460, 312)), ('n', 730, 300, 'to JTAG', (590, 238))],
+  '12_ila_window': [('n', 300, 130, 'the waves will be here', (390, 90)), ('n', 160, 220, 'start and stop', (78, 283)), ('n', 560, 220, 'when to stop the recording', (440, 254))],
+  '12_ila_now': [('n', 560, 510, 'one step on the scale is one clock cycle')],
+  '12_ila_trigger': [('b', 6, 100, 594, 122)],
+  '12_ila_error': [('b', 808, 168, 908, 208), ('n', 640, 510, 'after 4c10 comes 4c12'), ('n', 960, 510, 'the trigger', (912, 480))],
+  '12_ila_reason': [('b', 808, 120, 858, 480), ('n', 620, 510, 'FULL (0x10 = 16), and all four signals are 1', (806, 470))],
+  '11_cdc_bad': [('n', 560, 190, 'from clk_a to clk_b: 8 bits, and none of them is safe', (228, 104), (905, 104))],
+  '11_wiz_in': [('n', 180, 620, 'the clock that comes in', (240, 562)), ('n', 640, 460, 'the clock comes from inside the chip', (690, 548))],
+  '11_wiz_out': [('n', 220, 270, 'what you want', (225, 165)), ('n', 480, 270, 'what you get', (335, 165))],
 }
 
 def colours(im, pts):

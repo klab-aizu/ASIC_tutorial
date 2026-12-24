@@ -35,6 +35,13 @@ This course is still being written. A session without a link isn't ready yet.
 7. [Memories](docs/02_rtl_for_fpgas/07_memories.md): LUTs, block RAM or UltraRAM, and the mistakes that cost thousands of flip-flops
 8. [A filter, for an ASIC and for an FPGA](docs/02_rtl_for_fpgas/08_filter.md): the same filter 8 times faster, only by changing its shape
 
+**Part C: timing and debugging**
+
+9. [Clocks and timing reports](docs/03_timing_and_debug/09_timing_reports.md): tell Vivado your clock, and read the slowest path line by line
+10. [Repair the slow paths](docs/03_timing_and_debug/10_faster.md): from 100 to more than 400 MHz, and which medicine helps for which path
+11. [More than one clock](docs/03_timing_and_debug/11_clocks.md): make new clocks, and bring signals safely from one to another
+12. [Find an error on the running chip](docs/03_timing_and_debug/12_ila.md): an error that the simulation doesn't see, caught with the ILA (with the board)
+
 ## Folders
 
 | Folder | Content |

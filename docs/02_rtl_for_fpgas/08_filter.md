@@ -206,4 +206,4 @@ The result: 8 DSPs, 8 LUTs, 16 flip-flops, and WNS is 0.408 ns. The LUTs are SRL
 - If the sum gets a register in each tap, `x` needs two.
 - More cycles don't mean slower. Count the results in each second.
 
-This was part B. In part C you learn to read the timing reports, to find the slow path in any design, and to repair it.
+This was part B. In part C, which starts with [session 9](../03_timing_and_debug/09_timing_reports.md), you learn to read the timing reports, to find the slow path in any design, and to repair it.
