@@ -51,6 +51,9 @@ There are three ANDs and two ORs in the code. How many LUTs will Vivado need? Wr
 ## Step 1: make a project
 
 1. Start Vivado. On the start page, click **Create Project**. Click **Next**.
+
+   ![The start page of Vivado](images/start.png)
+
 2. Type the name `first`. For the location, choose the folder `work` in the course folder (make it if it isn't there). Leave the tick at *Create project subdirectory*. Click **Next**.
 
    ![The name and the location of the project](images/new_name.png)
@@ -268,4 +271,4 @@ Put `N = 6` back when you have finished.
 - Synthesis decides which LUTs you need. Implementation decides where they are.
 - A slice has 8 LUTs and 16 flip-flops.
 
-Next comes session 2: a design with a clock and pins, all the way to the bitstream.
+Next comes [session 2](02_first_bitstream.md): a design with a clock and pins, all the way to the bitstream.

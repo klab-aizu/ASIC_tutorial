@@ -15,6 +15,9 @@ def font(size):
 # ('n', x, y, text, (tx, ty), ...)  label with its centre at x, y and an arrow to every target
 # ('b', x1, y1, x2, y2)             box        ('h', x1, x2, y, text)  length with arrows at both ends
 # ('v', x, y1, y2)                  dashed vertical line
+# session -> folder in docs
+PART = {'01': '01', '02': '01'}
+
 A = {
  '01_new_name': [('n', 420, 98, '1. the name', (150, 128)), ('n', 480, 270, '2. the folder work of the course', (215, 166))],
  '01_new_sources': [('n', 640, 330, 'the file is in the list', (715, 246)), ('n', 200, 330, 'click Add Files', (300, 385))],
@@ -31,6 +34,26 @@ A = {
  '01_find_lut': [('n', 480, 440, '1. click the LUT, then press F9', (365, 347)), ('n', 1060, 215, '2. here it is', (957, 286))],
  '01_slice': [('n', 480, 130, 'our LUT', (325, 205)), ('n', 130, 520, '8 LUTs', (270, 440), (270, 605)), ('n', 540, 345, 'multiplexers that\njoin LUTs', (445, 312), (485, 420)), ('n', 480, 575, 'the carry chain for adders', (480, 522)), ('n', 540, 730, '16 flip-flops', (630, 650), (630, 790))],
  '01_chip': [('n', 150, 400, 'the ARM processors', (242, 480)), ('n', 760, 60, 'our LUT', (606, 90)), ('n', 620, 820, 'the FPGA: columns of LUTs, DSPs and memories', (420, 700), (680, 700))],
+ '01_start': [('n', 330, 160, 'click here', (130, 262))],
+ '02_xdc_file': [],
+ '02_add_sim': [('n', 560, 230, 'this time, choose the last one', (390, 172))],
+ '02_missing_ps': [('n', 430, 60, 'this module does not exist yet', (245, 117)), ('n', 480, 215, 'both can be the top of a simulation', (190, 235), (218, 253))],
+ '02_sim': [('n', 620, 640, 'the message of the testbench', (345, 636)), ('n', 1080, 90, 'the waves are behind this tab', (855, 133))],
+ '02_wave': [('n', 330, 25, 'Zoom Fit', (184, 74)), ('h', 547, 623, 312, '5 cycles')],
+ '02_new_bd': [('n', 310, 80, 'type ps', (215, 122))],
+ '02_bd_empty': [('n', 830, 260, 'click the plus', (942, 178))],
+ '02_add_ip': [('n', 230, 170, 'double-click', (150, 70))],
+ '02_ps_added': [('n', 1150, 250, 'click here', (965, 204))],
+ '02_automation': [],
+ '02_ps_axi': [('n', 250, 520, '1. open this page', (80, 382)), ('n', 520, 330, '2. remove both ticks', (293, 349), (293, 372))],
+ '02_ps_clock': [('n', 540, 160, 'tab Output Clocks', (330, 193)), ('n', 480, 640, 'the clock that we use', (400, 470))],
+ '02_make_external': [('n', 540, 100, 'click the pin with the right button', (572, 199)), ('n', 200, 440, 'then Make External', (438, 398))],
+ '02_bd_done': [('n', 1150, 230, 'Validate Design', (1050, 178)), ('n', 200, 45, 'Save', (66, 68))],
+ '02_wrapper_menu': [('n', 440, 60, '1. right button', (152, 117)), ('n', 540, 160, '2. click here', (365, 198))],
+ '02_wrapper': [],
+ '02_bit_done': [],
+ '02_implemented': [('n', 480, 560, 'the clock has 10 ns, and 7.589 ns are left', (655, 617)), ('n', 740, 250, 'the processor system is in use', (890, 372)), ('n', 1180, 300, 'our circuit', (957, 318)), ('n', 1080, 750, 'read this line first', (725, 709))],
+ '02_hierarchy': [('n', 520, 180, 'now the module exists', (400, 236))],
 }
 
 def colours(im, pts):
@@ -69,5 +92,5 @@ def draw(name, items, out):
 n = 0
 for name, items in A.items():
     if len(sys.argv) > 1 and sys.argv[1] not in name: continue
-    folder = glob.glob(os.path.join(HERE, '..', name[:2] + '_*'))[0]; draw(name, items, os.path.join(folder, 'images', name[3:] + '.png')); n += 1
+    folder = glob.glob(os.path.join(HERE, '..', PART[name[:2]] + '_*'))[0]; draw(name, items, os.path.join(folder, 'images', name[3:] + '.png')); n += 1
 print('%d screenshots' % n)

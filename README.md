@@ -24,7 +24,7 @@ This course is still being written. A session without a link isn't ready yet.
 **Part A: getting started**
 
 1. [Inside the FPGA](docs/01_getting_started/01_inside_the_fpga.md): what a LUT is, and where five gates end up on the chip
-2. From RTL to the bitstream
+2. [From RTL to the bitstream](docs/01_getting_started/02_first_bitstream.md): a blinking LED with a simulation, a clock from the processor, and a pin
 
 ## Folders
 
