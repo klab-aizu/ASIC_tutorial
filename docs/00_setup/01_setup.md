@@ -2,7 +2,7 @@
 
 After this guide you can simulate and synthesize a design with one command each.
 
-You need two kinds of tool. A simulator shows what your circuit does, and a synthesis tool turns your code into real gates and tells you how large and how fast they are. We use ModelSim and Genus. If you have no licence for them, the same commands work with free tools: follow [the free route](../appendix/free_tools.md) and come back here.
+You need two kinds of tool. A simulator shows what your circuit does, and a synthesis tool turns your code into real gates and tells you how large and how fast they are. We use ModelSim and Genus. From session 17 on, PrimeTime from Synopsys measures timing and power, and you can set it up when you get there. If you have no licence for them, the same commands work with free tools: follow [the free route](../appendix/free_tools.md) and come back here.
 
 What you should know already: a bit of programming in any language, and binary numbers. You don't need any Verilog, ModelSim or Genus. The five guides after this one, the Basics, teach them from zero.
 

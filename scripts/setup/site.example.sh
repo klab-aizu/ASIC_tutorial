@@ -7,5 +7,10 @@
 #   export CDS_LIC_FILE=port@server
 #   export MGLS_LICENSE_FILE=port@server
 #
+# From session 17 on, for PrimeTime (pt_shell) and Library Compiler (lc_shell) from Synopsys:
+#   export PATH=/path/to/prime/bin:/path/to/lc/bin:$PATH
+#   export SYNOPSYS_LC_ROOT=/path/to/lc
+#   export SNPSLMD_LICENSE_FILE=port@server
+#
 # Only needed if the PDK is not in ~/WORKSPACE/pdk/sky130:
 #   export PDK_ROOT=/path/to/sky130

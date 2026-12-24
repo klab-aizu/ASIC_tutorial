@@ -349,4 +349,4 @@ Every word takes a trip in both directions, so it's slow: in our test, about one
 
 </details>
 
-Next comes part D, about trade-offs: throughput, latency, area and power, and one filter built in four ways.
+Next: [session 17, throughput, latency, area and power](../04_trade_offs/01_trade_offs.md), the first one of part D

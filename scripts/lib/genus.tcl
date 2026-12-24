@@ -5,6 +5,7 @@ set_db library sky130_fd_sc_hd__ss_100C_1v60.lib          ;# slow transistors, 1
 set_db [get_db lib_cells *lpflow*] .dont_use true          ;# special cells for low power designs
 set_db [get_db lib_cells *dly*] .dont_use true             ;# delay cells
 set_db use_scan_seqs_for_non_dft false
+if {[info exists env(SYN_GATING)] && $env(SYN_GATING)} { set_db lp_insert_clock_gating true }
 foreach run [split [string trimright $env(SYN_RUNS) ";"] ";"] {
   lassign [split $run "|"] num top period par files
   set name ${top}_[string map {= ""} $par]_$period; regsub {_-_} $name _ name; file mkdir $name
@@ -24,7 +25,7 @@ foreach run [split [string trimright $env(SYN_RUNS) ";"] ";"] {
   syn_generic
   if {$env(SYN_GUI)} { write_hdl -generic > $name/generic.v }
   syn_map; syn_opt
-  report_timing > $name/timing.rpt; report_gates > $name/gates.rpt; report_area > $name/area.rpt; write_hdl > $name/netlist.v
+  report_timing > $name/timing.rpt; report_gates > $name/gates.rpt; report_area > $name/area.rpt; write_hdl > $name/netlist.v; write_sdc > $name/design.sdc
   set area 0; set n 0; set ff 0
   foreach i [get_db insts] { set area [expr {$area + [get_db $i .area]}]; incr n; if {[get_db $i .is_sequential]} { incr ff } }
   set slack [get_db $d .slack]; set delay "-"                ;# a dash if there is no path to measure

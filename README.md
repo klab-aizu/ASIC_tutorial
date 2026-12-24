@@ -4,7 +4,7 @@ A course in digital design for people who can program a little and have never de
 
 The first five guides teach the language and the tools from zero. After that, every design gets a price in square microns and nanoseconds, and most sessions ask you to guess it first. This is how you learn to see the circuit behind the code.
 
-The tools are ModelSim and Genus with the open SKY130 cells. Without a licence, [the free route](docs/appendix/free_tools.md) runs the same commands with Icarus Verilog and Yosys.
+The tools are ModelSim and Genus with the open SKY130 cells, and from session 17 on also PrimeTime for timing and power. Without a licence, [the free route](docs/appendix/free_tools.md) runs the same commands with Icarus Verilog and Yosys.
 
 ## Sessions
 
@@ -43,9 +43,14 @@ Start with the [setup](docs/00_setup/01_setup.md). Then work through the session
 15. [Arbiters](docs/03_building_blocks/05_arbiters.md): several users, one unit
 16. [Clock domains](docs/03_building_blocks/06_clock_domains.md): how signals get from one clock to another
 
+**Part D: trade-offs**
+
+17. [Throughput, latency, area and power](docs/04_trade_offs/01_trade_offs.md): four numbers for every design, and how to measure them
+18. [Pipelining](docs/04_trade_offs/02_pipelining.md): a faster clock, and its price
+19. [One filter in four ways](docs/04_trade_offs/03_filter.md): the same formula as four circuits
+
 **In preparation**
 
-- Part D, trade-offs: throughput, latency, area and power, pipelining, one filter built in four ways
 - Part E, from algorithm to RTL: a method, square root, matrix multiplication, image convolution
 - Part F, the accelerator: a small neural network that reads handwritten digits
 - Part G, hand-off: constraints, full synthesis, gate-level simulation
