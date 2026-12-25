@@ -1,5 +1,7 @@
 # ASIC tutorial: RTL to GDSII on SKY130
 
+[Tiếng Việt](README.vi.md)
+
 How to take a small chip from Verilog to a layout file with the open SkyWater SKY130 PDK.
 
 The chip is a UART with 1 KB of SRAM behind it. A PC sends it a few bytes, and it stores them or reads them back. There isn't much logic, so the tools finish quickly and starting over costs you little. The SRAM is a finished block from OpenRAM. It has to be placed by hand and connected to power, and the routing has to go around it.
@@ -32,5 +34,7 @@ The Verilog is in `design/`, the guides are in `docs/`, and `scripts/` has a fol
 ## Contributing
 
 The diagrams and the labels on the screenshots are made by scripts. [docs/figures](docs/figures/README.md) explains how to change or translate them.
+
+The Vietnamese guides are in `docs/vi`. `python scripts/lib/check_translation.py` lists those that no longer match the English ones.
 
 This repository is public. Keep PDK files, tool logs and licence settings out of it. `.gitignore` catches most of them, but check `git status` before you commit.
