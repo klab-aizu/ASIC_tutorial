@@ -1,8 +1,8 @@
-"""Session 24: the digit reader in whole numbers, exactly as the hardware will do it.
-    python labs/24_network/model.py             reads all 200 digits
-    python labs/24_network/model.py 7           shows digit number 7 and what the network thinks about it
-    python labs/24_network/model.py my.txt      the same for your own picture, 14 lines with 14 characters
-A word "small" at the end takes the version with smaller numbers (session 27)."""
+"""Session 17: the digit reader in whole numbers, exactly as the hardware will do it.
+    python labs/17_reader/model.py             reads all 200 digits
+    python labs/17_reader/model.py 7           shows digit number 7 and what the network thinks about it
+    python labs/17_reader/model.py my.txt      the same for your own picture, 14 lines with 14 characters
+A word "small" at the end takes the version with smaller numbers (session 27 of the RTL course)."""
 from __future__ import division, print_function
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

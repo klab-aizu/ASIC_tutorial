@@ -90,6 +90,8 @@ Nobody wants to simulate 50 million cycles to see one change. This is why `HALF`
 1. In the Flow Navigator, click **Run Simulation** and then **Run Behavioral Simulation**.
 2. Look for `RESULT: PASS` in the Tcl Console.
 
+   > Vivado stops after 1000 ns, and this test is shorter. Many later ones are longer. If you see no line with `RESULT`, click **Run All** (F3) in the toolbar **once**, and look again. When the test has ended with `$finish`, don't click it any more: the clock would run forever, and you'd have to stop it with **Break**.
+
 ![The simulation has finished](images/sim.png)
 
 3. Open the tab *Untitled 1* above the code. These are the waves. Click the button *Zoom Fit* to see all of them.

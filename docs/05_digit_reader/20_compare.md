@@ -58,7 +58,7 @@ for threads in (1, 2, 4):
 
 | | Pictures per second | |
 |---|---|---|
-| Python, `model.py` | 52 | |
+| Python, `model.py` (from session 17, on the board) | 52 | |
 | ARM, 1 core, C | 115,000 | |
 | ARM, 4 cores, C | 456,000 | 1 |
 | `digit` at 100 MHz (session 17) | 53,000 | 0.12 |
@@ -158,6 +158,29 @@ Here the ARM wins. But look closer: at 115,000 pictures in a second, one picture
 | 1600 | 14,121 us | 3809 us | 369 us | 3959 us |
 
 *The best of 30 runs. The last column is `read_all` from session 19, with `allocate` and copying.*
+
+This cell makes the table. The function `fpga` from step 3 uses the variables `n`, `a` and `b`, so the loop gives them new values:
+
+```python
+def best(work, tries=30):
+    times = []
+    for i in range(tries):
+        t = time.perf_counter()
+        work()
+        times.append(time.perf_counter() - t)
+    return round(min(times) * 1e6)
+
+many = np.tile(pictures, (8, 1))           # 1600 pictures
+for count in (1, 16, 100, 400, 1600):
+    some = many[:count].copy()
+    n = (count + L - 1) // L * L           # filled up to whole groups
+    a = allocate((n // L, 196, L), np.uint8)
+    b = allocate((n // L, L), np.uint8)
+    print(count, best(lambda: arm(some, 1)), best(lambda: arm(some, 4)),
+          best(fpga), best(lambda: read_all(some)))
+    a.freebuffer()
+    b.freebuffer()
+```
 
 If the buffers are ready, about 20 pictures are enough. If you make new buffers each time, even 1600 pictures aren't enough to beat four cores. So allocate your buffers once, and use them again and again.
 

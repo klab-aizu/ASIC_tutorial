@@ -105,7 +105,7 @@ Follow a number: `4b21` stands at `in_data` in cycle 424, and one cycle later it
 
 ## Step 4: set a trap
 
-1. In the window **Trigger Setup**, click the plus and add the signal `traffic/error`. Set *Value* to `1`.
+1. In the window **Trigger Setup**, click the plus and add the signal `error` (its full name is `traffic/error`). Set *Value* to `1`.
 
    ![The trigger](images/ila_trigger.png)
 

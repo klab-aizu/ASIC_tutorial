@@ -87,7 +87,7 @@ Generate the bitstream and look at the timing. Our circuit has a register after 
 
 The port HP0 of the processor system already has 128 bits. Until now we used only a quarter of it. The worst slack was 0.38 ns.
 
-> **Faster with a script.** `labs/15_dma/system.tcl` does all the steps of session 15 without a click. It has the clock, the width in, the width out, and the settings of your module as parameters. Close your project, so that you see the start page of Vivado. Type these lines in the **Tcl Console** at the bottom, with your own folder in the first one. The script makes a new project in `work`. When it is ready, click **Generate Bitstream**.
+> **Faster with a script.** `labs/15_dma/system.tcl` does all the steps of session 15 without a click. It has the clock, the width in, the width out, and the settings of your module as parameters. Close your project, so that you see the start page of Vivado. Type these lines in the **Tcl Console** at the bottom, with your own folder in the first one. The script makes a new project in `work`. When it is ready, click **Generate Bitstream**. If you have already made `bright250` by hand, take another name, because the script stops when the project exists.
 >
 > ```tcl
 > source D:/fpga_kv260/labs/15_dma/system.tcl
@@ -99,7 +99,22 @@ The port HP0 of the processor system already has 128 bits. Until now we used onl
 
 ## Step 3: measure all three
 
-Load each version and run the loop from step 1 again.
+Copy the files of the two new versions into the folder `bright` on the board:
+
+| From `work` | New name |
+|---|---|
+| `bright250/bright250.runs/impl_1/system_wrapper.bit` | `bright250.bit` |
+| `bright250/bright250.gen/sources_1/bd/system/hw_handoff/system.hwh` | `bright250.hwh` |
+| the same two files from `wide` | `wide.bit` and `wide.hwh` |
+
+Load one of them in your notebook. `run` and `best_time` use `dma`, so they work with the new design at once:
+
+```python
+ol = Overlay('bright250.bit')
+dma, my = ol.dma, ol.my
+```
+
+Then run the loop from step 1 again, and do the same with `wide.bit`.
 
 **Guess first:** will C be four times as fast as B?
 
@@ -127,22 +142,32 @@ This time a picture with 1920 x 1080 pixels. NumPy uses fast loops written in C,
 ```python
 def with_numpy(p):
     return np.clip(p.astype(np.int16) * 24 // 16 - 30, 0, 255).astype(np.uint8)
+
+picture = np.random.randint(0, 256, (1080, 1920)).astype(np.uint8)
+table = with_numpy(np.arange(256))            # the result for each possible pixel
+
+%timeit with_numpy(picture)
+%timeit np.take(table, picture)
+print(best_time(1920 * 1080))                 # the circuit that is loaded now, in seconds
 ```
+
+The values of the pixels don't matter for the time, so random ones will do.
 
 | 1920 x 1080 pixels | Time |
 |---|---|
 | NumPy, as above | 18 ms |
-| NumPy with a table of 256 values, `np.take(table, p)` | 15 ms |
+| NumPy with a table of 256 values, `np.take(table, picture)` | 15 ms |
 | version A | 5.5 ms |
 | version B | about 2.4 ms, calculated |
 | version C | 0.85 ms |
 
-The second line is an honest one. For each pixel value there is only one possible result, so you can calculate all 256 once and look them up. We also tried `table[p]`, which does the same but took 35 ms. Always compare your circuit with the best program that you can think of, and not with a slow one.
+The second line is an honest one. For each pixel value there is only one possible result, so you can calculate all 256 once and look them up. We also tried `table[picture]`, which does the same but took 35 ms. Always compare your circuit with the best program that you can think of, and not with a slow one.
 
 There is one more thing that is easy to forget. The photo has to get into the buffer first:
 
 ```python
-%timeit a[:] = photo
+a = allocate(picture.shape, np.uint8)
+%timeit a[:] = picture
 ```
 
 For this picture it takes 1.1 ms, longer than the whole transfer in version C. And `np.array(b)`, which copies the result into a new array, takes 15 ms, as long as the calculation in NumPy.

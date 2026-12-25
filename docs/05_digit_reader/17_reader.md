@@ -17,7 +17,7 @@ A picture has 14 x 14 pixels with 8 bits. The circuit is a small neural network 
 - **dense** has ten sums, one for each digit. Each of the 144 values is multiplied with ten weights, one for each sum.
 - **argmax** says which of the ten sums is the largest.
 
-`digits.txt` has 200 pictures with the right answers. `model.py` is the same network in Python, and it reads 198 of the 200 correctly. The two others are really hard to read.
+`digits.txt` has 200 pictures with the right answers. `model.py` is the same network in Python, and it reads 198 of the 200 correctly. The two others are really hard to read. You can try it on your computer, in the folder of the course: `python labs/17_reader/model.py` reads all of them, and `python labs/17_reader/model.py 7` shows you picture number 7.
 
 ## The wrapper
 
@@ -90,10 +90,10 @@ Generate the bitstream.
 > source D:/fpga_kv260/labs/15_dma/system.tcl
 > set files {17_reader/reader_top.v 15_dma/axil_regs.sv}
 > foreach f {digit pool4 dense argmax window3 kernels conv_layer weight_rom fifo reader_axi} {lappend files 17_reader/$f.sv}
-> dma_system reader reader_top $files 100 8 8
+> dma_system reader2 reader_top $files 100 8 8
 > ```
 >
-> The last line says: a project `reader` with the module `reader_top`, 100 MHz, 8 bits in, 8 bits out. Read the script once. Each line is a step that you have done with the mouse.
+> The last line says: a project `reader2` (the name `reader` is taken since step 1) with the module `reader_top`, 100 MHz, 8 bits in, 8 bits out. Read the script once. Each line is a step that you have done with the mouse.
 
 ## Step 3: read digits
 

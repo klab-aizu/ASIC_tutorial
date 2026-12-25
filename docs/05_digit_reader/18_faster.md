@@ -241,7 +241,7 @@ Read the counters again after the large batch. Now the pixels never wait, and th
 
 **File:** `labs/18_faster/ex/argmax_sure.sv`
 
-**Run:** simulate it with `tb_sure.sv` from the same folder.
+**Run:** add `argmax_sure.sv` as a design source and `tb_sure.sv` from the same folder as a simulation source. Set `tb_sure` as top there, and simulate with **Run All**.
 
 **Done when** you see `RESULT: PASS`. It tests 1000 sets of scores.
 

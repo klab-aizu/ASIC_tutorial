@@ -124,7 +124,7 @@ In session 2 the block design had one block. Now it gets your circuit too, and V
    ol.ip_dict.keys()
    ```
 
-   The result is `dict_keys(['gcd', 'ps'])`. PYNQ has read the `.hwh` file, and it knows your block and its address.
+   The result contains `'gcd'`, and also the processor system. (We have called ours `ps`, so our pictures show this name. Yours is `zynq_ultra_ps_e_0`.) PYNQ has read the `.hwh` file, and it knows your block and its address.
 
 3. Now do by hand what the testbench did:
 
@@ -193,6 +193,7 @@ So AXI-Lite is right for a few numbers: settings, a start, a status. It is wrong
 | `AttributeError` for `ol.gcd` | the block has another name | print `ol.ip_dict.keys()` |
 | the board freezes when you read | the circuit never answers. The processor waits forever for `rvalid` | pull the plug. Simulate the case that you have used |
 | the loop in Python never ends | one of the numbers is 0. Then the circuit subtracts 0 forever | **Kernel > Interrupt**, and load the design again with `ol.download()`. `gcd.sv` says that 0 isn't allowed |
+| the new register always gives 0, although the simulation passes | the block design still has the old version of your module | **Refresh Changed Modules**, see exercise 2 |
 | always the old result | you don't wait for "finished" | read the control register in a loop |
 
 > **Take the freeze seriously.** A normal Python program with an error stops with a message. A read from a circuit that doesn't answer stops the whole processor, and Linux with it. That is why the testbench checks the handshakes, and not only the result.
@@ -237,7 +238,11 @@ So AXI-Lite is right for a few numbers: settings, a start, a status. It is wrong
 
 **File:** `labs/13_axi_lite/gcd_axi.sv`
 
-**Run:** set `tb_cycles` from `labs/13_axi_lite/ex` as top of the simulation. When it passes, generate the bitstream again and read the register from Python.
+**Run:**
+
+1. Add `tb_cycles.sv` from `labs/13_axi_lite/ex` as a simulation source, set it as top there, and simulate with **Run All**.
+2. When it passes, open the block design. It keeps its own copy of your module, and this copy is still the old one! Click **Refresh Changed Modules** in the yellow line at the top of the diagram. If there is no yellow line, type `update_module_reference [get_ips *gcd*]` in the Tcl Console.
+3. Save, generate the bitstream again, copy both files to the board, and read the register from Python.
 
 **Done when** you see `RESULT: PASS`, and `tb_gcd_axi` still passes too.
 
@@ -274,7 +279,7 @@ A counter like this costs 32 flip-flops and tells you what really happens on the
 
 ### Exercise 3: when is the circuit faster than Python?
 
-**What to do.** Measure how long `gcd(a, 1)` takes for `a` = 10, 1000, 10000 and 65535, and draw a line through the points. This circuit needs one cycle for each subtraction.
+**What to do.** Measure how long `gcd(a, 1)` takes for `a` = 10, 1000, 10000 and 65535, and draw the points on paper, with a line through them. This circuit needs one cycle for each subtraction.
 
 **Rules.** Take the average of 200 calls for each number (`%timeit` does this for you).
 

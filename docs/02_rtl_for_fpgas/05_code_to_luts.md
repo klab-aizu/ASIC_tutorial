@@ -55,7 +55,7 @@ One LUT has 6 inputs. That is just enough for 4 data bits and 2 bits of `sel`. S
 
 F7 and F8 are already on the chip, next to the LUTs, and they are fast. You saw them in session 1, in the picture of the slice.
 
-4. Change `N` in `mux.sv` to 4, save, and run the synthesis again. Look at the column **LUT** in the tab *Design Runs* (you may have to scroll to the right). Then try 32 and 64.
+4. Change `N` in `mux.sv` to 4, save, and run the synthesis again. Look at the column **LUT** in the tab *Design Runs* (you may have to scroll to the right). Then try 32 and 64. F7, F8 and, later, CARRY8 are not in this tab. For them, open the synthesized design and click **Report Utilization** in the Flow Navigator.
 
 | N | LUTs | F7 | F8 |
 |---|---|---|---|
@@ -87,7 +87,7 @@ The LUT of bit 3 looks only at `a[3]` and `b[3]`. The carry from the bits below 
 
 | W | LUTs | CARRY8 |
 |---|---|---|
-| 8 | 11 | 0 |
+| 8 | 8 | 0 |
 | 16 | 16 | 2 |
 | 32 | 32 | 4 |
 | 64 | 64 | 8 |
@@ -167,7 +167,16 @@ There is a second reason. After the bitstream is loaded, all flip-flops of an FP
 | e | `y = s ? a + b : a - b;` with 16 bits each | |
 | f | `y = s ? a + b : c + d;` with 16 bits each | |
 
-Then write each line into a small module, add it to the project, and check it.
+Then write each line into a small module, add it to the project, and check it. To make a new file, click **Add Sources**, choose *Add or create design sources*, and click **Create File**. Take *SystemVerilog* as the type and give it a name. Vivado asks for the ports in a window. Click **OK** and **Yes** there without filling in anything, and write the file yourself. This is line b:
+
+```systemverilog
+module line_b (
+  input  logic [7:0] a, b, c, d,
+  output logic [7:0] y
+);
+  assign y = (a & b) | (c ^ d);
+endmodule
+```
 
 **Done when** you have both numbers for each line, and you can explain the differences.
 
@@ -209,7 +218,7 @@ Keep the behavior. The testbench checks it.
 
 **File:** `labs/05_luts/ex/delay_valid.sv`
 
-**Run:** add `delay_valid.sv` as a design source and `tb_delay_valid.sv` as a simulation source. Simulate it first. It must say `RESULT: PASS`, also before your change. Then set `delay_valid` as top and run the synthesis.
+**Run:** add `delay_valid.sv` as a design source and `tb_delay_valid.sv` as a simulation source. Simulate it first, with **Run All**. It must say `RESULT: PASS`, also before your change. Then set `delay_valid` as top and run the synthesis.
 
 **Done when** the testbench says `RESULT: PASS` and the size is below the goal.
 

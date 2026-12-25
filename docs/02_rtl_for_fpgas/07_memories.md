@@ -64,7 +64,7 @@ See it in a simulation:
 | `ram_async` | 208 | 0 |
 | `ram_sync` | 0 | 0.5 |
 
-A BRAM has a register at its address input, and you can't switch it off. So it can't answer in the same cycle, and with an asynchronous read Vivado has no choice: it must take LUTs. 128 LUTs hold the data, and the rest chooses between them. That is the big multiplexer from session 5 again.
+A BRAM has a register at its address input, and you can't switch it off. So it can't answer in the same cycle, and with an asynchronous read Vivado has no choice: it must take LUTs. 160 LUTs hold the data (128 would be enough for the bits, but separate addresses for reading and writing cost some extra), and 48 choose between them. That is the big multiplexer from session 5 again.
 
 > **The rule:** read a memory inside `always_ff @(posedge clk)`, and plan the one cycle that it takes.
 

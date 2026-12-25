@@ -196,7 +196,7 @@ LUT4 #(.INIT(16'h8421)) lut (.I0(a), .I1(b), .I2(c), .I3(d), .O(y));
 3. Check it in Vivado:
    - Click **Add Sources** in the Flow Navigator, choose **Add or create design sources**, and click **Next**. Click **Add Files**, take `mystery.sv` from the folder `ex`, and click **Finish**.
    - Click **PROJECT MANAGER** at the top of the Flow Navigator, so that you see *Sources* again. Click `mystery` with the right mouse button and choose **Set as Top**. The top is the module that Vivado builds.
-   - Click **Run Synthesis**. The old results belong to `majority`, so Vivado asks first if it may start again. Click **OK**, and **OK** once more.
+   - Click **Run Synthesis**. The old results belong to `majority`, so Vivado asks first if it may start again. Click **OK**, and **OK** once more. A critical warning about a *reference checkpoint* that isn't suitable does no harm: Vivado wanted to reuse the old results and starts from zero instead.
    - Open the synthesized design. In the netlist, open **Leaf Cells**, click `lut (LUT4)`, and open its truth table as in step 5.
 
 **Done when** the table in Vivado has its ones in the lines that you found on paper.

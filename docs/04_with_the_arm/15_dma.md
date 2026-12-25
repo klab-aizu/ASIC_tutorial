@@ -39,7 +39,7 @@ From now on we use `axil_regs` in every design. Registers from `0x00` are writte
 
 1. Make a new project `bright` with the KV260 board.
 2. Add `bright.sv` from `labs/14_axi_stream`, and `axil_regs.sv`, `bright_axi.sv` and `bright_top.v` from `labs/15_dma` as design sources.
-3. Add `tb_bright_axi.sv` as a simulation source, and run it. You should see `RESULT: PASS`.
+3. Add `tb_bright_axi.sv` as a simulation source, and run it with **Run All**. You should see `RESULT: PASS`.
 
 ## Step 2: the ARM side
 
@@ -245,11 +245,11 @@ For this photo we get gain 2.3125 (37 in the register) and offset -255. The dark
 - `gain` and `offset` are used first, and then the threshold.
 - The stream must still take one word in each cycle.
 
-**Before you write**, look at `axil_regs`. Which parameter gives you a third register, and which bits of `set` belong to it?
+**Before you write**, look at `axil_regs`. Which parameter gives you a third register, and which bits of `set` belong to it? You also need the pixels one by one: `x[8*i +: 8]` means 8 bits of `x`, beginning at bit 8*i.
 
 **File:** `labs/15_dma/bright_axi.sv`
 
-**Run:** simulate `tb_threshold.sv` from `labs/15_dma/ex`. Then make the bitstream and try it with the photo.
+**Run:** add `tb_threshold.sv` from `labs/15_dma/ex` as a simulation source, set it as top there, and simulate with **Run All**. Then open the block design and click **Refresh Changed Modules**, as in exercise 2 of session 13. Otherwise the chip gets the old circuit. Generate the bitstream and try it with the photo.
 
 **Done when** you see `RESULT: PASS`, and `tb_bright_axi` still passes.
 

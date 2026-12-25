@@ -23,9 +23,9 @@ A multiplier made of LUTs is big and slow. That is why our FPGA has 1248 ready m
 
 | W | LUTs | DSPs |
 |---|---|---|
-| 4 | 18 | 0 |
-| 8 | 61 | 0 |
-| 10 | 102 | 0 |
+| 4 | 19 | 0 |
+| 8 | 70 | 0 |
+| 10 | 118 | 0 |
 | 11 | 0 | 1 |
 | 18 | 0 | 1 |
 | 19 | 1 | 1 |
@@ -183,7 +183,7 @@ So for a fast multiplier, use all of the registers: one at the inputs, one after
 
 ### Exercise 1: how many DSPs?
 
-**What to do.** Guess first, then check with small modules. All inputs have a register, and all numbers are signed.
+**What to do.** Guess first, then check with small modules, as in exercise 1 of session 5. All inputs have a register, and all numbers are signed. You can start from `mult.sv` and change the widths, or the line of the product.
 
 | | Code | Your guess |
 |---|---|---|
@@ -225,7 +225,7 @@ So for a fast multiplier, use all of the registers: one at the inputs, one after
 
 **File:** `labs/06_dsp/ex/diff_mac.sv`
 
-**Run:** simulate it with `labs/06_dsp/ex/tb_diff_mac.sv`. Then set `diff_mac` as top and run the implementation.
+**Run:** simulate it with `labs/06_dsp/ex/tb_diff_mac.sv` and **Run All**. Then set `diff_mac` as top and run the implementation.
 
 **Done when** the testbench says `RESULT: PASS`, *Design Runs* shows 1 DSP and 0 LUTs, and WNS is positive.
 

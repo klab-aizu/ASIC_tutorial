@@ -154,7 +154,7 @@ So a warning is a question to you. Can you explain why it is safe?
 
 Look at this report for each design with more than one clock. **Critical** means: here is a crossing without protection.
 
-There is one more thing to tell Vivado. It tries to check the timing between `clk_a` and `clk_b`, although their edges can lie anywhere. That makes no sense, and it can cost a lot of time. The last line for the XDC file is therefore:
+There is one more thing to tell Vivado. It tries to check the timing between `clk_a` and `clk_b`, although their edges can lie anywhere. That makes no sense, and it can cost a lot of time. So a finished design gets one more line in its XDC file (you don't need it for the exercises):
 
 ```tcl
 set_clock_groups -asynchronous -group clk_a -group clk_b

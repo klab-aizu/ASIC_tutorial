@@ -61,7 +61,7 @@ You don't have to draw the processor system again. Take the project from session
    ![A new name for the project](images/save_as.png)
 
 3. Click **Add Sources**, choose *Add or create design sources*, and add `press.sv` and `top_vio.sv` from `labs/04_vio`. Click **Finish**.
-4. Simulate `press` before you build anything. Click **Add Sources** again, choose *Add or create simulation sources*, and add `tb_press.sv`. Set it as top under *Simulation Sources* and run the simulation, as in session 2. You must see `RESULT: PASS`. Close the simulation.
+4. Simulate `press` before you build anything. Click **Add Sources** again, choose *Add or create simulation sources*, and add `tb_press.sv`. Set it as top under *Simulation Sources* and run the simulation, as in session 2. This test needs 2070 ns, and Vivado stops after 1000, so click **Run All** (F3) once. Now you must see `RESULT: PASS`. Close the simulation.
 
 ## Step 2: make the VIO
 
@@ -229,7 +229,7 @@ Almost all of this is the VIO and its connection to JTAG. On this chip it is onl
 
 **File:** `labs/04_vio/ex/dice.sv`. The testbench `tb_dice.sv` is in the same folder.
 
-**Run:** add both files to the project, `dice.sv` as a design source and `tb_dice.sv` as a simulation source. Set `tb_dice` as top under *Simulation Sources*, then **Run Simulation** and **Run Behavioral Simulation**.
+**Run:** add both files to the project, `dice.sv` as a design source and `tb_dice.sv` as a simulation source. Set `tb_dice` as top under *Simulation Sources*, then **Run Simulation**, **Run Behavioral Simulation** and **Run All**.
 
 **Done when** the Tcl Console says `RESULT: PASS`.
 
@@ -266,8 +266,8 @@ You don't need the edge detection, because here the circuit should do something 
 **What to do.** Bring the dice to the board.
 
 1. In `top_vio.sv`, replace `press` with `dice`. The VIO still wants 8 bits at `probe_in0`, and `value` has only 3. Fill it with zeros: `{5'b0, value}`.
-2. Generate the bitstream, copy the two files to the board with the names `dice.bit` and `dice.hwh`, and load them. Has the board been switched off since the last time? Then don't forget the cell against the sleep.
-3. Connect Vivado and roll the dice 12 times. Write the numbers down.
+2. Generate the bitstream, copy the two files to the board with the names `dice.bit` and `dice.hwh`, and load them from a notebook in a new folder `dice`. Has the board been switched off since the last time? Then don't forget the cell against the sleep.
+3. Connect Vivado and roll the dice 12 times. If it is still connected from before, right-click the chip and choose **Refresh Device**. Write the numbers down.
 
 In the list of signals you also find five with the name `<const0>`. These are the five zeros in front of `value`. Click them and remove them with the minus.
 
