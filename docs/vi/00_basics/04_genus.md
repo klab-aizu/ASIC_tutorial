@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Cơ bản 4: dùng Genus để tạo ra cổng
 
 Trong bài này, bạn sẽ tự gõ từng lệnh để biến mạch của mình thành các cổng, rồi học cách đọc hai báo cáo quan trọng nhất.
@@ -41,7 +41,7 @@ set_db library sky130_fd_sc_hd__ss_100C_1v60.lib
 
 Dòng đầu cho biết thư viện nằm ở thư mục nào, trong đó biến `SC` đã được `env.sh` đặt sẵn. Dòng sau nạp file mô tả các cell: mỗi cell làm gì, lớn bao nhiêu, nhanh đến mức nào. Ở đây sẽ có vài cảnh báo về file này, bạn cứ bỏ qua.
 
-Tên file kết thúc bằng `ss_100C_1v60`, nghĩa là các con số bên trong ứng với transistor chậm, ở 100 °C và điện áp 1.60 V. Đây là trường hợp xấu nhất. Chip đủ nhanh ở điều kiện này thì ở điều kiện nào cũng đủ nhanh.
+Tên file kết thúc bằng `ss_100C_1v60`, nghĩa là các con số bên trong ứng với transistor chậm, ở 100 °C và điện áp 1.60 V. Đây là một trong những trường hợp chậm nhất, và cả khóa học dùng nó. Chip thật phải đủ nhanh trong mọi trường hợp, bài 28 sẽ kiểm tra những trường hợp còn lại.
 
 ## Bước 3: nạp thiết kế
 

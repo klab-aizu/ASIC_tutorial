@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Bài 1: không gian và thời gian
 
 Học xong bài này, bạn sẽ hình dung được đoạn code mình sắp viết sẽ thành mạch như thế nào. Bạn cũng sẽ làm quen với lựa chọn đầu tiên mà người thiết kế nào cũng phải cân nhắc: tính tất cả cùng một lúc, hay tính dần từng bước.
@@ -120,7 +120,7 @@ sum4_space         -              10        465       9.04      24      0
 sum4_time          -              10        463       7.32      39     10
 ```
 
-Kết quả khá bất ngờ: hai mạch to gần bằng nhau. Trong 463 micromet vuông của mạch thứ hai, riêng thanh ghi đã chiếm 200. Với thư viện cell này, một flip-flop và một bộ cộng 1 bit có diện tích như nhau, đều là 20 micromet vuông. Multiplexer cũng chiếm thêm một ít. Ta bớt được hai bộ cộng, nhưng lại phải bỏ ra chừng ấy diện tích cho phần mạch giúp dùng lại bộ cộng.
+Kết quả khá bất ngờ: hai mạch to gần bằng nhau. Trong 463 micromet vuông của mạch thứ hai, riêng thanh ghi đã chiếm 200. Với thư viện cell này, một flip-flop và một bộ cộng 1 bit có diện tích như nhau, đều là 20 micromet vuông. (Flip-flop ở Cơ bản 4 chiếm 28.8 vì có thêm chân reset.) Multiplexer cũng chiếm thêm một ít. Ta bớt được hai bộ cộng, nhưng lại phải bỏ ra chừng ấy diện tích cho phần mạch giúp dùng lại bộ cộng.
 
 Vậy cách 2 có vô ích không? Nếu chỉ cộng bốn số thì đúng là chẳng lợi gì. Nhưng nếu phải cộng một trăm số, cách 1 cần tới 99 bộ cộng, trong khi cách 2 gần như giữ nguyên, chỉ cần thêm vài bit cho tổng. Nói cách khác, dùng lại chỉ có lợi khi khối được dùng lại đủ lớn, hoặc được dùng lại đủ nhiều lần. Bộ nhân rất lớn nên sớm đáng dùng chung, còn bộ cộng nhỏ thì phải dùng lại nhiều lần mới bõ.
 

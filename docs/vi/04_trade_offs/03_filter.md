@@ -1,4 +1,4 @@
-<!-- en: 2afa0bf -->
+<!-- en: 998f108 -->
 # Bài 19: một bộ lọc, bốn cách làm
 
 Học xong bài này, bạn biến được một công thức thành những mạch rất khác nhau, và bảo vệ được lựa chọn của mình bằng số đo.
@@ -167,7 +167,7 @@ Trong bảng này không có thiết kế nào tốt nhất, nhưng với mỗi 
 
 1. `fir_serial`. Với 16000 mẫu mỗi giây, 36 pJ cho mỗi mẫu chỉ là 0.6 µW. Dòng rò của một thiết kế cỡ này còn lớn hơn thế vài lần, và nó tăng theo diện tích. Vậy ở đây thiết kế nhỏ nhất cũng là thiết kế tốn ít năng lượng nhất. Clock 128 kHz là đủ.
 2. 150 triệu mẫu mỗi giây cần chu kỳ clock 6.67 ns. `fir_folded` đạt được 5.99 ns và là cái nhỏ nhất trong những cái đủ nhanh. `fir_direct` cũng làm được, nhưng diện tích gấp đôi.
-3. Tất cả đều làm được, trừ `fir_serial`. `fir_folded` nhỏ nhất, `fir_direct` tốn ít năng lượng nhất. Chúng tôi đã đo lại với `+gap=1`, tức chu kỳ nào cũng có một mẫu, và năng lượng mỗi mẫu gần như không đổi: 14 pJ cho `fir_direct` và 17 pJ cho `fir_folded`. Vậy là bớt 20% năng lượng để đổi lấy thêm 20% diện tích, và khách hàng phải cho biết bên nào khiến họ đau hơn.
+3. Tất cả đều làm được, trừ `fir_serial`. `fir_folded` nhỏ nhất, `fir_direct` tốn ít năng lượng nhất. Chúng tôi đã đo lại với `+gap=1`, tức chu kỳ nào cũng có một mẫu, và năng lượng mỗi mẫu gần như không đổi: 14 pJ cho `fir_direct` và 17 pJ cho `fir_folded`. Vậy là bớt 20% năng lượng để đổi lấy thêm gần 40% diện tích (khi có `gating`: 16835 so với 12157), và khách hàng phải cho biết bên nào khiến họ đau hơn.
 
 </details>
 
@@ -334,6 +334,13 @@ Dạng chuyển vị rất hợp: mỗi điểm ảnh mới được dùng ở d
 <summary>Gợi ý 2</summary>
 
 Khoảng nghỉ mới là phần khó. Các thanh ghi chứa tổng dở dang chỉ được tiến khi có điểm ảnh mới. Nếu bạn tính 6x sớm hơn một tầng thì bit valid cũng cần thêm một tầng.
+
+</details>
+
+<details>
+<summary>Gợi ý 3: chỉ vài điểm đầu sai, lệch 1</summary>
+
+Kết quả nào cũng cần số 8 để làm tròn. Nếu bạn cộng nó ở đầu chuỗi thì những kết quả đầu tiên lại lấy từ các thanh ghi chưa hề được cộng số 8. Sau reset, các thanh ghi đó nên chứa giá trị gì?
 
 </details>
 

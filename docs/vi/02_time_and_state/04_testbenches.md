@@ -1,4 +1,4 @@
-<!-- en: f80bd4f -->
+<!-- en: 998f108 -->
 # Bài 9: testbench
 
 Học xong bài này, bạn viết được testbench tự tìm ra lỗi, và biết cách đánh giá một testbench có đủ tốt hay không.
@@ -76,6 +76,8 @@ repeat (2000) begin                              // and now anything
   if ($urandom_range(3) == 0) pause($urandom_range(3));
 end
 ```
+
+`$urandom` cho một số ngẫu nhiên, còn `$urandom_range(3)` cho một số từ 0 đến 3, tính cả số 3.
 
 Bạn bắt đầu với những con số có thể tính nhẩm, để khi sai thì dễ hiểu. Sau đó đến các trường hợp biên: giá trị lớn nhất, nhỏ nhất, rỗng, đầy, hai việc cùng lúc. Phần lớn lỗi nằm ở đó. Cuối cùng là các giá trị ngẫu nhiên, vì chúng thử những tổ hợp mà bạn không bao giờ nghĩ ra.
 

@@ -1,4 +1,4 @@
-<!-- en: 867c014 -->
+<!-- en: 998f108 -->
 # Bài 23: tích chập ảnh
 
 Học xong bài này, bạn xử lý được một bức ảnh trong lúc nó chảy qua chip mà không bao giờ phải lưu cả bức.
@@ -80,7 +80,7 @@ scripts/sim.sh labs/23_convolution/tb_conv3.sv
 
 ```
 blur  2852 pixels came, the first one after 134 cycles, the last one before cycle 3080
-edges 2852 pixels came, the first one after 171 cycles, the last one before cycle 4030
+edges 2852 pixels came, the first one after 185 cycles, the last one before cycle 4119
 RESULT: PASS
 ```
 

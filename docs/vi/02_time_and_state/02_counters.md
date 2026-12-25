@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Bài 7: bộ đếm và thanh ghi dịch
 
 Học xong bài này, bạn làm được mạch biết chờ, biết đếm, biết nhấp nháy và gom bit. Bạn cũng hiểu vì sao những việc chậm trong chip không dùng clock chậm.
@@ -59,7 +59,7 @@ counter #(60)   sec      (.clk, .rst_n, .en(tick),   .count(seconds), .last(minu
 counter #(60)   min      (.clk, .rst_n, .en(minute), .count(minutes), .last(hour));
 ```
 
-Đây cũng là cách đặt một module bên trong module khác. `counter` là loại, `sec` là tên của bản này. `.count(seconds)` nối chân `count` vào dây `seconds`. Còn khi viết trơn `.clk`, chân và dây có cùng tên.
+Đây cũng là cách đặt một module bên trong module khác. `counter` là loại, `sec` là tên của bản này, còn `#(60)` đặt giá trị cho parameter của nó. `.count(seconds)` nối chân `count` vào dây `seconds`. Còn khi viết trơn `.clk`, chân và dây có cùng tên.
 
 ![tick dài đúng một chu kỳ](../../02_time_and_state/images/tick_wave.svg)
 

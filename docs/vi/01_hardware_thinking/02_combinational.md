@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Bài 2: mạch tổ hợp
 
 Học xong bài này, bạn viết được mọi loại mạch không cần nhớ bằng SystemVerilog, và biết cách kiểm tra mạch với tất cả đầu vào có thể có.
@@ -63,6 +63,8 @@ Những thứ ngắn gọn thì viết bằng `assign`:
 ```systemverilog
 assign y = sel ? b : a;        // a multiplexer with two inputs
 ```
+
+Bạn đọc dòng này như sau: nếu `sel` bằng 1 thì `y` là `b`, tức cái đứng trước dấu hai chấm. Nếu `sel` bằng 0 thì `y` là `a`.
 
 Nếu phải phân biệt nhiều trường hợp, bạn dùng `always_comb`. Bên trong khối này, bạn viết được `if` và `case`. Các dòng được đọc từ trên xuống, nên dòng sau có thể ghi đè dòng trước. Dù vậy, cả khối vẫn mô tả một mạch cố định, luôn hoạt động. Thứ tự các dòng chỉ là cách để nói đầu vào nào được ưu tiên.
 
@@ -237,7 +239,7 @@ Bạn sẽ gặp lại mạch này ở bài 5, nơi nó tính số nhớ của b
 
 ### Bài tập 2: đèn 7 đoạn
 
-**Yêu cầu.** Màn hình hiện một chữ số bằng bảy thanh sáng, đặt tên từ `a` đến `g`. Mạch của bạn nhận một số từ 0 đến 15 ở `digit` và bật đúng các thanh cần thiết. Các số từ 10 đến 15 hiện thành A, b, C, d, E, F.
+**Yêu cầu.** Màn hình hiện một chữ số bằng bảy thanh sáng, đặt tên từ `a` đến `g`. Mạch của bạn nhận một số từ 0 đến 15 ở `digit` và bật đúng các thanh cần thiết. Các số từ 10 đến 15 hiện thành A, b, C, d, E, F. Số 6 có thanh trên `a`, số 9 có thanh dưới `d`, còn số 7 chỉ có ba thanh: `a`, `b` và `c`.
 
 ![Tên của các thanh](../../01_hardware_thinking/images/segments.svg)
 

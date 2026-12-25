@@ -1,4 +1,4 @@
-<!-- en: d351529 -->
+<!-- en: 998f108 -->
 # Bài 18: pipeline
 
 Học xong bài này, bạn biết làm thiết kế nhanh hơn bằng cách cắt nó thành nhiều tầng, biết cái giá phải trả, và biết khi nào cách này không dùng được.
@@ -205,7 +205,7 @@ Bạn bắt đầu với một thanh ghi cho các đầu vào (tầng 0), một 
 <details>
 <summary>Gợi ý 2</summary>
 
-`255 - alpha` không cần bộ trừ. Bạn viết 255 ở hệ nhị phân: 11111111. Trừ một số khỏi nó thì chuyện gì xảy ra? Nếu các bộ nhân quá chậm, hãy cắt chúng như trong `dot_3.sv`.
+`255 - alpha` không cần bộ trừ. Bạn viết 255 ở hệ nhị phân: 11111111. Trừ một số khỏi nó thì chuyện gì xảy ra? Nếu độ trễ đã đạt mà diện tích vẫn quá lớn thì đó là vì Genus phải dùng cell to và nhanh trong bộ nhân. Bạn cắt đôi bộ nhân như trong `dot_3.sv`, diện tích cũng sẽ giảm.
 
 </details>
 

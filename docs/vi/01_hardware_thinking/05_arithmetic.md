@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Bài 5: giá của phép tính
 
 Học xong bài này, bạn biết giá của từng phép toán, và ước lượng được diện tích cùng tốc độ của một công thức trước khi làm ra nó.
@@ -40,7 +40,7 @@ module ripple #(parameter W = 16) (
 endmodule
 ```
 
-Ở đây có hai thứ mới. `W` là parameter (thông số): một con số bạn chọn được cho mỗi lần dùng module. Còn vòng `for` với `genvar` không lặp theo thời gian, mà đặt `W` bản của full adder cạnh nhau.
+Ở đây có hai thứ mới. `W` là parameter (thông số): một con số bạn chọn được cho mỗi lần dùng module. Nếu không chọn thì nó là 16, còn `ripple #(8) small (...)` đặt vào một bản 8 bit. Còn vòng `for` với `genvar` không lặp theo thời gian, mà đặt `W` bản của full adder cạnh nhau.
 
 ![Số nhớ chạy qua mọi bit](../../01_hardware_thinking/images/ripple.svg)
 

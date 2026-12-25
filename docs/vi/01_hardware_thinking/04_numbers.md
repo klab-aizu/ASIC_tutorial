@@ -1,4 +1,4 @@
-<!-- en: f80bd4f -->
+<!-- en: 998f108 -->
 # Bài 4: biểu diễn số
 
 Học xong bài này, bạn biết chọn độ rộng cho từng tín hiệu, làm việc được với số âm và số lẻ, và nhận ra những lỗi sinh ra khi chọn sai.
@@ -29,6 +29,8 @@ assign sum = a + b;                  // sum has 9 bits
 assign y3  = sum >> 1;
 assign y4  = (9'(a) + b) >> 1;
 ```
+
+Ở dòng cuối, `9'(a)` mở rộng `a` thành 9 bit trước khi cộng.
 
 Bạn chạy thử rồi so từng `y` với cột cuối cùng:
 
@@ -129,6 +131,8 @@ localparam logic signed [F:0] K = $rtoi(0.70710678 * (1 << F) + 0.5);
 assign p = x * K + (1 << (F - 1));    // add one half, so that the shift rounds
 assign y = p >>> F;
 ```
+
+Dòng đầu trông đáng sợ hơn thực tế. `localparam` đặt tên cho một hằng số, ở đây là `K`. `1 << F` là 2 mũ `F`, còn `$rtoi` cắt bỏ phần lẻ để được số nguyên. Vậy với `F` = 8 thì `K` là 181. Phần mềm tính sẵn giá trị này trước khi tạo mạch, nên nó không tốn cổng nào.
 
 Bỏ bớt bit bằng phép dịch thì luôn làm tròn xuống. Nếu cộng thêm một nửa đơn vị trước khi dịch, kết quả sẽ được làm tròn đến số gần nhất. Việc này chỉ tốn một phép cộng với hằng số mà giảm được một nửa sai số.
 

@@ -1,4 +1,4 @@
-<!-- en: f80bd4f -->
+<!-- en: 998f108 -->
 # Cơ bản 3: ngôn ngữ, từng phần nhỏ
 
 SystemVerilog có rất nhiều thứ, nhưng vài bài đầu chỉ dùng đến khoảng mười. Bài này giới thiệu từng thứ một, mỗi thứ kèm một file nhỏ để bạn chạy thử.
@@ -200,6 +200,17 @@ always #5 clk = ~clk;
 ```
 
 Dòng này nghĩa là cứ chờ 5 ns rồi đảo `clk`, lặp đi lặp lại mãi. Nhờ vậy, cứ 10 ns lại có một cạnh lên.
+
+## 7. Các ký hiệu trong testbench
+
+Từ bài 1 trở đi, bạn sẽ thường mở testbench ra xem. Đến bài 9 bạn mới phải tự viết, nhưng bốn ký hiệu sau có trong hầu hết các testbench:
+
+| Đoạn code | Ý nghĩa |
+|---|---|
+| `press dut (.*);` | Nối mỗi chân với tín hiệu cùng tên. |
+| `if (y !== want)` | Nếu hai giá trị khác nhau. Không như `!=`, phép này nhận ra cả những bit chưa biết (`x`). |
+| `errors++` | Cộng thêm 1, giống trong C. |
+| `repeat (5) ...` | Làm năm lần. |
 
 ## Những lỗi ai cũng từng mắc
 

@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Bài 3: từ code đến cổng
 
 Học xong bài này, bạn đọc được diện tích và độ trễ của một thiết kế, tìm ra đường chậm nhất, và biết khi nào nên tự sửa code, khi nào cứ để công cụ lo.
@@ -91,7 +91,7 @@ cat work/synth/fulladd4_10/timing.rpt
 
 Đường này gọi là critical path (đường tới hạn). Nó quyết định tốc độ của cả mạch, nên làm nhanh những chỗ khác cũng chẳng ích gì.
 
-Một lưu ý về các con số: ta dùng bộ số liệu chậm của thư viện, với transistor chậm, nhiệt độ 100 °C và điện áp thấp. Chip bình thường chạy nhanh hơn khoảng hai lần. Nhưng mạch đã chạy được ở điều kiện này thì chạy được ở mọi điều kiện, nên ai cũng thiết kế theo bộ số liệu này.
+Một lưu ý về các con số: ta dùng bộ số liệu chậm của thư viện, với transistor chậm, nhiệt độ 100 °C và điện áp thấp. Chip bình thường chạy nhanh hơn khoảng hai lần. Nhờ vậy ta có sẵn một khoảng dự phòng. Tuy nhiên, đây chưa phải điều kiện chậm duy nhất: trước khi đem sản xuất, người ta kiểm tra ở nhiều điều kiện, và bài 28 sẽ chỉ cách làm.
 
 ## Giới hạn thời gian
 

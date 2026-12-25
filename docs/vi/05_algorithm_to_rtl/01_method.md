@@ -1,4 +1,4 @@
-<!-- en: f80bd4f -->
+<!-- en: 998f108 -->
 # Bài 20: từ thuật toán đến RTL
 
 Học xong bài này, bạn có một phương pháp để biến công thức hoặc chương trình thành mạch, và biết ở mỗi bước phải quyết định những gì.
@@ -318,7 +318,7 @@ Chúng tôi được 4083 micromet vuông.
 
 y = y + (x - y) / 8
 
-File chứa đúng công thức này, từng chữ một. Bạn cứ chạy nguyên như vậy trước và nhìn những dòng đầu:
+File chứa đúng công thức này, từng chữ một. (`$signed({1'b0, y})` chỉ là `y` viết thành số có dấu, vì hiệu có thể âm.) Bạn cứ chạy nguyên như vậy trước và nhìn những dòng đầu:
 
 ```bash
 scripts/sim.sh labs/20_method/ex/leaky.sv

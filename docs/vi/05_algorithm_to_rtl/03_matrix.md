@@ -1,4 +1,4 @@
-<!-- en: 2afa0bf -->
+<!-- en: 998f108 -->
 # Bài 22: nhân ma trận
 
 Học xong bài này, bạn biến được các vòng lặp lồng nhau thành bộ đếm địa chỉ, và hiểu vì sao trong accelerator, chuyển dữ liệu mới là phần lớn công việc, còn tính toán chỉ là phần nhỏ.
@@ -27,7 +27,7 @@ for i in range(4):
 
 Ta đếm như ở bước 3 của phương pháp: 4 · 4 · 4 = 64 phép nhân, sau mỗi phép nhân là một phép cộng. Khối làm cả hai việc này gọi là MAC (multiply and accumulate, nhân rồi cộng dồn). Với ma trận 1000 × 1000 thì cần một tỷ lần như vậy.
 
-Cần bao nhiêu bit? Các số có 8 bit và có dấu. Một tích nhiều nhất là 2<sup>14</sup>, bốn tích nhiều nhất là 2<sup>16</sup>, nên 18 bit kể cả dấu là đủ.
+Cần bao nhiêu bit? Các số có 8 bit, trong đó một bit là dấu. Một tích nhiều nhất là 2<sup>14</sup>, bốn tích nhiều nhất là 2<sup>16</sup>, nên 18 bit kể cả dấu là đủ.
 
 ## Một MAC
 
@@ -197,6 +197,13 @@ Vòng ngoài chạy theo cột, vòng trong chạy theo hàng: x[0] được nh�
 <summary>Gợi ý 2</summary>
 
 `w_data` đến sau địa chỉ của nó một chu kỳ. Vậy mọi thứ đi kèm cũng phải chờ một chu kỳ: giá trị của `x`, số thứ tự hàng, và bit cho biết "đây là cột đầu tiên, bắt đầu tổng mới". Nếu mọi kết quả đều sai, bạn xem chỗ này trước.
+
+</details>
+
+<details>
+<summary>Gợi ý 3: diện tích quá lớn</summary>
+
+Bạn đếm xem mình có mấy bộ cộng. Bốn dòng kiểu `y0 <= y0 + p` tạo ra bốn bộ cộng, trong khi mỗi chu kỳ chỉ một bộ làm việc. Dùng mảng thì chỉ cần một: `y[row_d] <= ... + p`.
 
 </details>
 

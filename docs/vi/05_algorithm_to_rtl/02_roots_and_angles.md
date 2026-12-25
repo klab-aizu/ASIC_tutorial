@@ -1,4 +1,4 @@
-<!-- en: 2afa0bf -->
+<!-- en: 998f108 -->
 # Bài 21: căn bậc hai và góc
 
 Học xong bài này, bạn tính được những hàm không phải là phép cộng hay phép nhân, và biết chọn giữa phiên bản nhỏ và phiên bản nhanh của một vòng lặp.
@@ -282,7 +282,7 @@ module divide (
 endmodule
 ```
 
-Chúng tôi được 1624 micromet vuông. Mạch chia chẳng tốn hơn bộ cộng bao nhiêu, nhưng phải mất 17 chu kỳ. Đó là lý do bộ xử lý cộng trong một chu kỳ, còn phép chia thì bắt bạn chờ.
+Chúng tôi được 1624 micromet vuông. Con số này chỉ bằng khoảng một phần ba bộ nhân 16 bit, nhưng phải mất 17 chu kỳ. Đó là lý do bộ xử lý cộng trong một chu kỳ, còn phép chia thì bắt bạn chờ.
 
 </details>
 

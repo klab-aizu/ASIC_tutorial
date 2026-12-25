@@ -1,4 +1,4 @@
-<!-- en: 2ccfd34 -->
+<!-- en: 998f108 -->
 # Cơ bản 2: mô phỏng bằng ModelSim
 
 Trong bài này, bạn đưa tín hiệu vào mạch và quan sát mạch phản ứng, đầu tiên qua các dòng chữ, sau đó qua dạng sóng.
@@ -61,7 +61,7 @@ Những chỗ mới trong đoạn này:
 | `.left(left)` | Nối chân `left` của mạch (sau dấu chấm) với dây `left` của testbench (trong ngoặc). |
 | `initial begin ... end` | Thực hiện lần lượt các dòng này đúng một lần, ngay khi bắt đầu mô phỏng. |
 | `#10` | Chờ 10 nano giây. |
-| `$display("... %b", left)` | In ra một dòng. Mỗi `%b` được thay bằng một giá trị nhị phân, giống `printf` trong C. |
+| `$display("... %b", left)` | In ra một dòng. Mỗi `%b` được thay bằng một giá trị nhị phân, giống `printf` trong C. `%0d` in số thập phân, `%h` in số thập lục phân. |
 | `$finish;` | Kết thúc mô phỏng. |
 
 Các dòng bên trong `initial` chạy tuần tự thật sự, giống như một chương trình. Testbench được phép viết như vậy. Còn mạch thì được mô tả theo cách khác, như bạn đã thấy ở Cơ bản 1.

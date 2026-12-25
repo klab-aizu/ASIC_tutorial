@@ -1,4 +1,4 @@
-<!-- en: c61e530 -->
+<!-- en: 998f108 -->
 # Bài 13: FIFO
 
 Học xong bài này, bạn làm được một hàng đợi giữa hai khối, tính được hàng đợi cần dài bao nhiêu, và biết kiểm tra nó cho đúng cách.
@@ -37,6 +37,8 @@ assign out_valid = (wr != rd);
 assign in_ready  = !(wr[A] != rd[A] && wr[A-1:0] == rd[A-1:0]);
 assign out_data  = mem[rd[A-1:0]];
 ```
+
+`mem [0:DEPTH-1]`, có ngoặc vuông đứng sau tên, là một mảng gồm `DEPTH` ô, mỗi ô `W` bit, và `mem[3]` là một ô trong đó. `$clog2(DEPTH)` là số bit cần cho địa chỉ, với 8 ô là 3.
 
 Phần còn lại là hai con trỏ, mỗi cái có tín hiệu cho phép riêng, và một dòng ghi vào bộ nhớ. Kích thước phải là lũy thừa của hai. Bài tập 2 sẽ bỏ giới hạn này.
 

@@ -1,4 +1,4 @@
-<!-- en: c61e530 -->
+<!-- en: 998f108 -->
 # Bài 14: bộ nhớ
 
 Học xong bài này, bạn biết một bộ nhớ giá bao nhiêu, vì sao nó trả lời muộn một chu kỳ, và thiết kế thế nào để thích ứng với điều đó.
@@ -155,7 +155,7 @@ Một accelerator cần chứa bức ảnh 64 × 64 điểm, mỗi điểm 8 bit
 <summary>Lời giải</summary>
 
 1. 4096 × 8 = 32768 bit, khoảng 1.15 triệu micromet vuông. Như vậy là hơn một milimet vuông.
-2. Bốn macro, khoảng 813000 micromet vuông.
+2. Bốn macro, khoảng 812000 micromet vuông.
 3. 4096 chu kỳ, cộng thêm một cho độ trễ. Bạn đặt bốn macro cạnh nhau và đưa cho tất cả cùng một địa chỉ. Mỗi macro cho ra một điểm, vậy chỉ còn 1024 chu kỳ. Diện tích không đổi. Người thiết kế gọi cách này là banking (chia ngăn).
 4. Các điểm 0, 1, 2, 3 phải nằm ở macro 0, 1, 2, 3, điểm 4 lại ở macro 0, và cứ thế tiếp tục. Hai bit thấp nhất của số thứ tự điểm ảnh chọn macro, phần còn lại là địa chỉ. Nếu bạn đặt các điểm từ 0 đến 1023 vào macro đầu tiên thì bốn điểm liền nhau đều nằm chung một macro, và bạn lại quay về một điểm mỗi chu kỳ.
 

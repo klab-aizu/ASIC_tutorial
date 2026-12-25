@@ -1,4 +1,4 @@
-<!-- en: c61e530 -->
+<!-- en: 998f108 -->
 # Bài 10: tìm lỗi
 
 Học xong bài này, bạn có một phương pháp để tìm lỗi, và đã dùng nó cho năm lỗi khác nhau.
@@ -158,7 +158,7 @@ scripts/sim.sh labs/10_debugging/packet_bug5.sv
 
 ### Bài tập 2: gói số 7
 
-Sáu gói đầu đều đúng, sau đó tất cả đều sai. Gói 7 có gì đặc biệt? Thông báo có cho bạn biết.
+Sáu gói đầu đều đúng, còn từ gói 7 trở đi thì khoảng một nửa bị sai. Gói 7 có gì đặc biệt? Thông báo có cho bạn biết.
 
 **File:** `labs/10_debugging/packet_bug2.sv`
 
@@ -188,7 +188,7 @@ state <= (in == 0) ? CHECK : DATA;
 
 ### Bài tập 3: gói ngắn thì đúng
 
-Bạn ghi ra độ dài của những gói đúng và những gói sai. Ranh giới nằm giữa hai số nào?
+Các gói 1 đến 5 có nhiều nhất 5 byte dữ liệu và đều đúng. Gói 6 là gói dài đầu tiên, và nó sai. (Các gói ngay sau nó sai lây vì máy đã bị lệch nhịp.) Bạn tìm xem gói dài khác gói ngắn ở chỗ nào, rồi dựa vào code để suy ra mạch chạy đúng đến độ dài bao nhiêu.
 
 **File:** `labs/10_debugging/packet_bug3.sv`
 
