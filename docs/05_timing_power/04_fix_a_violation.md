@@ -105,7 +105,7 @@ fix_eco_timing -type setup -methods {size_cell} -slack_lesser_than 0
 write_changes -format text -output changes.txt
 ```
 
-It chooses the same single change. Now you know why.
+It chooses the same single change. Now you know why. (`changes.txt` lists everything you changed in this session, your own trials too. The choice of PrimeTime is the last line.)
 
 ## Change the layout
 

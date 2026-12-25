@@ -91,14 +91,23 @@ You could repair 9 ps with another round of optimization. The better habit is to
 ## Exercises
 
 1. Which experiment would you choose for a real chip, and why?
-2. Make your own: a core as in `tight`, with the RAM mirrored at the bottom. Which numbers do you have to change in the two lines `floorPlan` and `placeInstance`?
-3. Find the smallest core that still routes without violations. Start between `tight` and `too_small`.
+2. Make your own: a core as in `tight`, with the RAM mirrored at the bottom. Which numbers do you have to change in the two lines `floorPlan` and `placeInstance`? Copy the script of `tight` (you have to run this experiment first), change it, and run it:
+
+   ```bash
+   mkdir -p work/pnr_exp/mine
+   cp work/pnr_exp/tight/pnr.tcl work/pnr_exp/mine
+   gedit work/pnr_exp/mine/pnr.tcl
+   scripts/innovus/experiment.sh own mine
+   ```
+
+   The table at the end now has a line `mine`.
+3. Find the smallest core that still routes without violations. Start between `tight` and `too_small`, with a folder of its own for each size, as in exercise 2.
 
 <details>
 <summary>Answers</summary>
 
 1. `tight`. It has the same timing in a smaller area, and a smaller chip is cheaper.
-2. Copy `work/pnr_exp/tight/pnr.tcl` to a new folder. The core stays `520 432`, and the RAM goes to `40 20 MX`. The free rows are now above it. We get a setup slack of 7.707 ns, a hold slack of 0.144 ns, 21,284 um of wire and no violations.
+2. The core stays `520 432`, and the RAM goes to `40 20 MX`. The free rows are now above it. We get a setup slack of 7.707 ns, a hold slack of 0.144 ns, 21,284 um of wire and no violations.
 3. This has no single right answer. Change the height in steps of 2.72 um, one row, and look at the density after placement and at the overflow. With one row more or less you can see the point where the router starts to struggle.
 
 </details>

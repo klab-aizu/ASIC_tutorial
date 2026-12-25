@@ -20,6 +20,7 @@ Synthesis gave us a list of cells and the wires between them. Place and route de
 There is a script that does all of this in three minutes. You will use it in the last guide. Until then, type the commands yourself in one long session, and run the synthesis script first if you haven't:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 [ -f work/syn/out/uart_sram.v ] || scripts/genus/run.sh
 mkdir -p work/pnr_manual/db work/pnr_manual/rpt && cd work/pnr_manual

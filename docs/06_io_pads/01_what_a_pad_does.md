@@ -8,7 +8,7 @@ So far the design ends at small metal pins on the edge of the core. No wire from
 
 1. Contact: the bond pad is a metal square of about 60 x 60 µm. A gold or copper wire connects it to the package.
 2. Drive: the output has to charge the wires on a circuit board, 10 pF or more. That is about a thousand times the load of a gate in the core.
-3. Level: the core runs at 1.8 V and the board at 3.3 V. The pad translates between them.
+3. Level: the core runs at 1.8 V and the board at 3.3 V. The pad translates between them. (It works with other voltages too. Our timing check takes the libraries for 3.0 V in the slow corner and 5.5 V in the fast one, to be on the safe side.)
 4. Protection: large diodes and clamps lead a static discharge into the supply before it reaches the core.
 
 ![The four jobs inside one pad](images/four_jobs.svg)

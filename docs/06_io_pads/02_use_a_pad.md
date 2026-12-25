@@ -9,6 +9,7 @@ There is only one signal pad in SKY130, and it can do everything. Its control pi
 `design/labs/tb_pad.v` has one pad and nothing else. Run it:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 scripts/chip/lab_pad.sh
 ```

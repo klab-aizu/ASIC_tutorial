@@ -1,6 +1,7 @@
 #!/bin/bash
 # Place and route with one thing changed, to compare with the normal result.
 #   experiment.sh NAME [NAME ...]     run experiments (3 to 4 minutes each, at most 3 at a time)
+#   experiment.sh own NAME            run your own script, work/pnr_exp/NAME/pnr.tcl
 #   experiment.sh table               print the results so far, with the normal run from work/pnr
 #   experiment.sh open NAME           open the result in Innovus
 : "${TUT_ROOT:?Run: source scripts/setup/env.sh}"
@@ -33,13 +34,16 @@ one() {
   esac
   sed -i "s#\$env(TUT_ROOT)/work/syn/out/#$D/$e/#" view.tcl
   sed -e "s#\$env(TUT_ROOT)/scripts/innovus/view.tcl#$D/$e/view.tcl#" -e '/^# 8\. Output/,/^puts "PNR_DONE"/{/PNR_DONE/!d}' "${s[@]}" "$T/pnr.tcl" > pnr.tcl
+  flow "$e"
+}
+flow() {        # run pnr.tcl in this folder
   innovus -nowin -batch -files pnr.tcl -log innovus > run.out 2>&1 < /dev/null
-  grep -q "^PNR_DONE" run.out || echo "$e did not finish. See work/pnr_exp/$e/run.out"
+  grep -q "^PNR_DONE" run.out || echo "$1 did not finish. See work/pnr_exp/$1/run.out"
 }
 wns() { zcat "$1" 2>/dev/null | awk -F'|' '/WNS/ { gsub(/ /, "", $3); print $3; exit }'; }
 table() {
   printf "%-12s %9s %9s %11s %7s %6s\n" experiment "setup ns" "hold ns" "wire um" cells DRC
-  for e in $ALL; do
+  for e in $ALL $(ls "$D" 2>/dev/null | grep -vxE "${ALL// /|}"); do
     r=$D/$e/rpt; [ $e = normal ] && r=$TUT_ROOT/work/pnr/rpt
     [ -f "$r/summary.rpt" ] || { [ -d "$D/$e" ] && echo "$e  did not finish"; continue; }
     w=$(awk -F: '/Total wire length/ { gsub(/[^0-9.]/, "", $2); print $2; exit }' "$r/summary.rpt")
@@ -52,6 +56,8 @@ table() {
 case $1 in
   "") echo "Experiments:"; list ;;
   table) table ;;
+  own) cd "$D/$2" && [ -f pnr.tcl ] || { echo "There is no work/pnr_exp/$2/pnr.tcl"; exit 1; }
+       rm -rf rpt db; mkdir -p rpt db; flow "$2"; table ;;
   open) cd "$D/$2" || exit 1; echo "restoreDesign db/4_route.enc.dat uart_sram; fit" > open.tcl; innovus -win -files open.tcl -log open ;;
   *) i=0; for e in "$@"; do one "$e" & i=$((i+1)); [ $((i % 3)) = 0 ] && wait; done; wait; table ;;
 esac

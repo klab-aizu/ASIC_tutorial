@@ -5,6 +5,7 @@ In this guide you compile and run the chip by hand, and learn what each window i
 You need a desktop, so work inside VNC if the server is remote.
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 mkdir -p work/sim_manual && cd work/sim_manual
 vsim -gui
@@ -83,6 +84,7 @@ run 100 us
 ## The same without a window
 
 ```bash
+cd $TUT_ROOT
 scripts/sim/run_rtl.sh
 ```
 

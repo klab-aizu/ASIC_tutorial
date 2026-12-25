@@ -69,7 +69,7 @@ wire unused;
 assign w = unused & a;
 ```
 
-The report lists an undriven pin. In simulation `w` would be `x`. Genus has to choose something, so the chip could behave differently from the simulation. The cause is usually a typing error in a net name. Put `` `default_nettype none `` at the top of your files, and Verilog reports the typing error itself.
+The report lists an undriven pin, `mistakes/g3/in_0`. That is the input of the AND gate, because the name `unused` is gone. In simulation `w` would be `x`. Genus has to choose something, so the chip could behave differently from the simulation. The cause is usually a typing error in a net name. Put `` `default_nettype none `` at the top of your files, and Verilog reports the typing error itself.
 
 ## 4. No constraints
 
@@ -95,15 +95,32 @@ Run through this after each synthesis:
 
 ## Exercises
 
-1. Repair `mistakes.v` in a copy until the latch, the multidriven port and the undriven pin are gone.
-2. Write the constraints that this module needs, and get `check_timing_intent` clean.
+1. Repair `mistakes.v` in a copy until the latch, the multidriven port and the undriven pin are gone. The script takes your file as an argument:
+
+   ```bash
+   cp design/labs/mistakes.v work/fixed.v
+   gedit work/fixed.v
+   scripts/genus/mistakes.sh work/fixed.v
+   ```
+
+   You are finished when no name follows after `LATCHES`, and `work/syn_mistakes/check_design.rpt` has no multidriven port and no undriven pin.
+2. Write the constraints that this module needs into `work/fixed.sdc`, and get `check_timing_intent` clean. Give the script both files, `scripts/genus/mistakes.sh work/fixed.v work/fixed.sdc`, and read the summary at the end of `work/syn_mistakes/check_timing.rpt`. Every line should have a 0.
 3. Go through the checklist with `uart_sram`. Which item is left in `check_timing_intent`, and why is it acceptable?
 
 <details>
 <summary>Answers</summary>
 
 1. Add `default: y = 1'b0;`, remove one of the two `assign z` lines, and connect `unused` to a real signal or remove it.
-2. You need `create_clock` on `clk`, an input delay and a driving cell for the inputs, and an output delay and a load for the outputs. Use `uart_sram.sdc` as a model.
+2. You need `create_clock` on `clk`, an input delay and a driving cell for the inputs, and an output delay and a load for the outputs. Use `uart_sram.sdc` as a model:
+
+   ```tcl
+   create_clock -name clk -period 20.0 [get_ports clk]
+   set inputs [remove_from_collection [all_inputs] [get_ports clk]]
+   set_input_delay  4.0 -clock clk $inputs
+   set_driving_cell -lib_cell sky130_fd_sc_hd__buf_2 -pin X $inputs
+   set_output_delay 4.0 -clock clk [all_outputs]
+   set_load 0.05 [all_outputs]
+   ```
 3. `u_ram/clk1`. It belongs to the second port of the RAM, which is switched off.
 
 </details>

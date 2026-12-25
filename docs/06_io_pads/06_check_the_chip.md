@@ -86,7 +86,7 @@ PrimeTime lists 138 setup checks as untested. 124 of them are between control pi
 
 ## Exercises
 
-1. A longer wire on the board makes `txd` slower. Change the load in `uart_sram_chip.sdc` from 10 to 30 pF and run `scripts/chip/run_sta.sh`. How much slack is left?
+1. A longer wire on the board makes `txd` slower. Change the load in `design/constraints/uart_sram_chip.sdc` from 10 to 30 pF and run `scripts/chip/run_sta.sh`. How much slack is left? Afterwards, go back to the original with `git checkout design/constraints`.
 2. The output delay of 4 ns stands for the receiver on the board. A PC reads `txd` at 115200 baud. How important is this path?
 3. You now have the whole flow. Write down, without looking, which tool finds each of these: a short between two wires, a path that is too slow, a wrong gate, a missing spacer, a wrong algorithm.
 

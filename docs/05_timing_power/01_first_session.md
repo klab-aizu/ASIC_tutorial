@@ -13,6 +13,7 @@ Innovus has already reported its timing. PrimeTime calculates it again from the 
 PrimeTime reads libraries in the `.db` format. SKY130 comes with `.lib` files, so Library Compiler has to convert them once. The start script does this if it has to, and then opens an empty session:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 scripts/primetime/open.sh
 ```

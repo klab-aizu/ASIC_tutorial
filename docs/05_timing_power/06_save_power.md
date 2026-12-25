@@ -55,7 +55,7 @@ The script takes three versions through the whole flow: synthesis, place and rou
 scripts/low_power/run.sh regs ram both
 ```
 
-They run at the same time and take a bit more than five minutes. Write down your guess before you look at the result.
+They run at the same time and take a bit more than five minutes. This needs three licences for Genus and Innovus at once. If you share a server with others, run them one after the other: `scripts/low_power/run.sh regs`, and so on. Write down your guess before you look at the result.
 
 ```
                               power in uW

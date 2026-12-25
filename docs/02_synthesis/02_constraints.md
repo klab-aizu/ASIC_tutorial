@@ -10,7 +10,7 @@ A flip-flop copies `D` to `Q` at the rising clock edge. For this to work, `D` mu
 
 ![Two flip-flops with gates between them, and the clock edges that count](images/setup_hold.svg)
 
-*Fig. 1. A path between two flip-flops and its timing. The data at `D` of the second flip-flop must not change in the setup and hold windows (hatched).*
+*Fig. 1. A path between two flip-flops and its timing. The data at `D` of the second flip-flop must not change in the setup and hold windows (hatched). The uncertainty isn't drawn.*
 
 The first flip-flop sends new data at the launch edge. It has to pass the gates and arrive before the capture edge, minus the setup time. What is left over is the slack:
 
@@ -46,7 +46,7 @@ A path that starts or ends at a pin is only partly inside our chip. `set_input_d
 
 ![The input delay and the output delay belong to other chips](images/io_delay.svg)
 
-*Fig. 2. Input and output delay. The hatched parts lie outside the chip and are used up before our logic gets its share.*
+*Fig. 2. Input and output delay. The hatched parts lie outside the chip and are used up before our logic gets its share. (For `rxd` the next section switches this check off.)*
 
 The other two lines describe the electrical side: a `buf_2` drives our inputs, and `txd` drives 0.05 pF. We chose these numbers for the tutorial. In a real project they come from the board or from the block next to yours.
 

@@ -7,6 +7,7 @@ After this guide you can measure what a testbench has tested, and you know what 
 ModelSim can record which parts of the design were used:
 
 ```bash
+cd $TUT_ROOT
 scripts/sim/run_coverage.sh
 ```
 
@@ -58,11 +59,15 @@ Decide for each miss whether the test is too weak or the case can't happen:
 
 `WDATA -> SEND` in `mem_ctrl` is a real hole. The controller goes there when a damaged byte arrives in the middle of a write. Our test only damages the first byte of a command. The same is true for `ADDR -> SEND`.
 
+`ACCESS -> SEND` and `WAIT -> SEND` can't happen. They would need a damaged byte in exactly this cycle, but the last byte has just ended, and the next one takes thousands of cycles.
+
+The two missing conditions are in line 54, `if (!tx_busy && !tx_start)`. The controller always arrives there when the transmitter is free, so it never has to wait. The check is only a precaution.
+
 Several transitions to `IDLE` are missing too. They belong to a reset in the middle of a command, which we don't test either.
 
 ## Close a hole
 
-Add this to `design/tb/tb_uart_sram.v`, below the line with `// bad stop bit`:
+Add this to `design/tb/tb_uart_sram.v`, below the line `send("R", 0); expect_byte("?");` near the end:
 
 ```verilog
     send("W", 1); send(8'h10, 1); send(8'hAA, 0); expect_byte("?");   // damaged byte inside a write
@@ -121,6 +126,12 @@ By then one of the two has overwritten the other, and 1 of the 173 bytes comes b
 
 1. `send("R", 1); send(8'h10, 0); expect_byte("?");`
 2. The chip should forget the unfinished write and answer the next command normally. Note that `rxd` must be 1 when the reset ends, or the receiver takes it for a start bit.
+
+   ```verilog
+   send("W", 1); send(8'h20, 1); send(8'hAA, 1);        // an unfinished write
+   rst_n = 0; #(5*TCK) rst_n = 1; #(5*TCK);
+   read(8'h00);                                         // works as usual
+   ```
 
 </details>
 

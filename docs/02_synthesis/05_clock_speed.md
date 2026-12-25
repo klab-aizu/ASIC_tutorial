@@ -57,7 +57,7 @@ Also remember what is missing here. The RAM has no slow corner, and the wires ar
 <summary>Answers</summary>
 
 1. We got 2870 ps. The end point is now `out_reg[5]`, a neighbour of the bit we calculated, because Genus made slightly different choices. The estimate is still within 1%.
-2. Try `scripts/genus/sweep.sh 2.9 2.8 2.7 2.6`. The first period with a negative slack is past the limit.
+2. Try `scripts/genus/sweep.sh 2.9 2.8 2.7 2.6`. We got 1, 0, 0 and -136 ps, so the limit is between 2.7 and 2.6 ns.
 3. Look for higher numbers at the end of the names, such as `_2` and `_4`, and for more inverters and buffers.
 
 </details>

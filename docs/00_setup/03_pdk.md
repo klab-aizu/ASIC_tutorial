@@ -13,6 +13,7 @@ The download is about 280 MB and unpacks to 1.9 GB in `~/WORKSPACE/pdk/sky130`. 
 Source the environment again, and check:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 scripts/setup/check.sh
 ```
@@ -53,8 +54,8 @@ Each folder describes the same 428 cells, but for another tool:
 | Folder | What it says about a cell | Who reads it |
 |---|---|---|
 | `lib` | delay, power, size | Genus, Innovus, PrimeTime |
-| `lef` | outline and pin positions | Innovus |
-| `techlef` | the metal layers and their rules | Innovus |
+| `lef` | outline and pin positions | Genus, Innovus |
+| `techlef` | the metal layers and their rules | Genus, Innovus |
 | `verilog` | what the cell does | ModelSim |
 | `gds` | all shapes | the final layout, DRC |
 | `spice` | the transistors | LVS |
@@ -85,7 +86,7 @@ The minus sign is written as `n`, so `n40C` is -40 °C.
 
 ## A gap in our data
 
-The RAM, `sky130_sram_1kbyte_1rw1r_32x256_8`, has only one corner: typical, 1.8 V, 25 °C. When we check the slow corner, the logic gets slower and the RAM doesn't, so the result is too good. Before a real tape-out, somebody would have to characterize the RAM in the other corners.
+The RAM, `sky130_sram_1kbyte_1rw1r_32x256_8`, has only one corner: typical, 1.8 V, 25 °C. (The folder also has files with `FF` and `SS` in the name. They belong to another RAM, `sram_1rw1r_32_256_8_sky130`.) When we check the slow corner, the logic gets slower and the RAM doesn't, so the result is too good. Before a real tape-out, somebody would have to characterize the RAM in the other corners.
 
 You will meet this gap again in chapters 2 and 5. When you start to work with a new library, always check which corners it has.
 
@@ -99,7 +100,7 @@ You will meet this gap again in chapters 2 and 5. When you start to work with a 
 <summary>Answers</summary>
 
 1. Fast transistors, 100 °C, 1.95 V. Fast transistors never turn off completely, and heat makes this worse.
-2. `gds`, `spice` and `verilog`. Genus chooses cells by function, delay and size, and all of this is in the `.lib` file.
+2. `gds`, `spice` and `verilog`. Genus chooses cells by function, delay and size, and all of this is in the `.lib` file. It also reads `lef` and `techlef`, to estimate the length of the wires.
 3. 22, with 2, 3 or 4 inputs, in several strengths, and some with an inverted input.
 
 </details>

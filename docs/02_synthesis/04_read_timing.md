@@ -136,7 +136,7 @@ If you find thousands of flip-flops, Genus has probably built a memory out of th
 1. `or2_0` or `a22o_1`, which take 453 and 435 ps. `or2_0` has the smallest drive strength, so a larger version is worth trying. The RAM's 344 ps can't change.
 2. OR and AND-OR gates don't invert. The `i` in `mux2i` and the `n` in `nor2` stand for an inverted output.
 3. The path has half a period, so it launches at 5000 ps. The slack is 10000 - 298 - 250 - 5000 - 1596 = 2856 ps. The next guide tests this.
-4. None. It goes from the register `u_tx/txd_reg` straight to the pin `txd`, with a slack of 14240 ps. It comes first because the output delay takes 4000 ps of its time.
+4. None. It goes from the register `u_tx/txd_reg` straight to the pin `txd`, with a slack of 14292 ps. It comes first because the output delay takes 4000 ps of its time.
 
 </details>
 

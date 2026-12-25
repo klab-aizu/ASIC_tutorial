@@ -36,6 +36,7 @@ sky130_fd_sc_hd__nor2_1 g3477__6131(.A (n_..), .B (n_..), .Y (n_..));
 The `.lib` file is plain text. Find our NOR gate in it:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 grep -n 'cell ("sky130_fd_sc_hd__nor2_1")' $SC/lib/sky130_fd_sc_hd__ss_100C_1v60.lib
 ```

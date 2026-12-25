@@ -71,6 +71,8 @@ source scripts/setup/env.sh
 
 Do this in every new terminal. `source` runs the file in your current shell, so the variables stay. With `bash scripts/setup/env.sh` they would be gone as soon as the script ends.
 
+**All commands in the guides start in the top folder of the repository.** In some guides you go into a folder below `work/`. If a script then says `No such file or directory`, type `cd $TUT_ROOT` to come back.
+
 `env.sh` loads your `site.sh` and sets a few variables that all other scripts use:
 
 ![site.sh and env.sh prepare the terminal for the tools](images/environment.svg)

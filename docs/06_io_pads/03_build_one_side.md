@@ -6,7 +6,7 @@ In this lab you place the bottom side of the pad ring by hand. Afterwards you kn
 scripts/chip/open.sh empty
 ```
 
-Innovus opens with the netlist and an empty die of 1064 x 984 µm. Innovus has put the four signal pads somewhere. Type the following commands in the terminal where you started it.
+Innovus opens with the netlist and an empty die of 1064 x 984 µm. Innovus has put the four signal pads somewhere. The terminal shows two errors `IMPLF-24` about the pin `VSSIO`. They come from the PDK, and you can ignore them (more in the [next guide](04_close_the_ring.md)). Type the following commands in the terminal where you started it.
 
 First make the pins of the cells visible. Otherwise you only see boxes:
 

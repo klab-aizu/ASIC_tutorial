@@ -7,6 +7,7 @@ There is also a script, `scripts/genus/run.sh`, that does everything in half a m
 ## Start Genus
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 [ -f "$RAM_LIB" ] || scripts/setup/make_ram_lib.sh
 mkdir -p work/syn_manual && cd work/syn_manual

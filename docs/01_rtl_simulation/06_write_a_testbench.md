@@ -82,7 +82,10 @@ The expected values come from the UART rules and not from the code of `uart_tx.v
 
 ## Step 3: choose the values
 
+This block takes the place of the `initial begin` block from step 1:
+
 ```verilog
+  integer i;
   initial begin
     cycles(3); rst_n = 1; cycles(2);
     check(txd, 1'b1, -2);                 // the line rests at 1
@@ -96,13 +99,27 @@ The expected values come from the UART rules and not from the code of `uart_tx.v
   end
 ```
 
+Compile it again with the `vlog` line from step 1, and run it without a window:
+
+```bash
+vsim -c tb_uart_tx -do "run -all; quit"
+```
+
 Start with values you choose for a reason. `55` changes at every bit, `00` and `FF` never do. Random values then cover cases you didn't think of. `$random` gives the same sequence in every run, so an error comes back when you want to look at it.
 
 The complete file is `design/labs/tb_uart_tx.v`. Try to finish yours before you compare.
 
 ## Does it find errors
 
-A test that always prints `PASS` is worthless, so break the design and see. Make a copy of `uart_tx.v`, put in one of these bugs, and compile the copy instead:
+A test that always prints `PASS` is worthless, so break the design and see. Make a copy of `uart_tx.v`, put in one of the bugs from the table with an editor, and compile the copy instead:
+
+```bash
+cp $TUT_ROOT/design/rtl/uart_tx.v bug.v
+gedit bug.v
+vlog -timescale 1ns/1ps bug.v tb_uart_tx.v
+vsim -c tb_uart_tx -do "run -all; quit"
+```
+
 
 | Bug | Change | Our test reports |
 |---|---|---|

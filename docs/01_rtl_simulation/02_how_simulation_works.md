@@ -42,6 +42,7 @@ always @(posedge clk) begin b1 <= d; b2 <= b1; b3 <= b2; end    // nonblocking
 `d` goes to 1 at 12 ns, and the clock rises at 15, 25 and 35 ns. Write down what you expect for `a3` and `b3`, then run it:
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 mkdir -p work/sim_race && cd work/sim_race
 vlib work

@@ -103,7 +103,7 @@ The same `inv_1`, the same edge and load, in three files:
 | `tt_025C_1v80` | 0.181 | 0.114 | 0.005 |
 | `ss_100C_1v60` | 0.263 | 0.202 | 4.026 |
 
-From the fast to the slow corner, the delay almost doubles. The leakage depends mostly on the temperature: at 100 °C it is about 750 times as high as at 25 °C.
+From the fast to the slow corner, the delay almost doubles. The leakage depends mostly on the temperature. Between the last two lines it grows about 750 times. In the file `tt_100C_1v80`, where only the temperature is different from `tt_025C_1v80`, it is 1.158 nW, still about 220 times as much.
 
 ## GDS: the shapes
 

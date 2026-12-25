@@ -5,6 +5,7 @@ After this guide you can see real gate delays in a waveform, and you know how a 
 The RTL simulation tested the Verilog you wrote. This one tests the gates that came out of Innovus, with the delays of the routed wires. The testbench is the same.
 
 ```bash
+cd ~/WORKSPACE/ASIC_tutorial          # or wherever your copy is
 source scripts/setup/env.sh
 scripts/sim/run_gate.sh
 ```
@@ -43,30 +44,30 @@ scripts/sim/run_gate.sh gui
 The script adds the interesting signals and runs for 1160 µs. Zoom in on the start of the first byte, by typing in the transcript:
 
 ```
-wave zoom range 222ns 256ns
+wave zoom range 202ns 236ns
 ```
 
 ![The clock and the two flip-flops that catch rxd](images/clk_to_q.png)
 
-`s1` and `s2` are the two flip-flops that catch `rxd`. Follow the clock edge at 230 ns:
+`s1` and `s2` are the two flip-flops that catch `rxd`. Follow the clock edge at 210 ns:
 
 | Event | Time (ns) | Delay (ns) |
 |---|---|---|
-| `clk` rises at the pin | 230.000 | |
-| `s1_CLK` rises | 230.275 | 0.275, the clock tree |
-| `s1_Q` falls | 231.122 | 0.847, the flip-flop |
+| `clk` rises at the pin | 210.000 | |
+| `s1_CLK` rises | 210.275 | 0.275, the clock tree |
+| `s1_Q` falls | 211.122 | 0.847, the flip-flop |
 
-In the RTL simulation all of this happened at 230 ns. The 0.275 ns lies inside the range you read in the [skew report](../03_place_and_route/05_clock_tree.md), 0.254 to 0.292 ns.
+In the RTL simulation all of this happened at 210 ns. The 0.275 ns lies inside the range you read in the [skew report](../03_place_and_route/05_clock_tree.md), 0.254 to 0.292 ns.
 
 Now look at the first read from the RAM:
 
 ```
-wave zoom range 777165ns 777215ns
+wave zoom range 777145ns 777195ns
 ```
 
 ![A read from the RAM](images/ram_read.png)
 
-The RAM takes the address at a rising edge and starts to read at the falling edge that follows, at 777200.281 ns. The data arrives 3 ns later. The flip-flops in the controller must store it at the next rising edge, before the RAM model takes it away again.
+The RAM takes the address at a rising edge and starts to read at the falling edge that follows, at 777180.281 ns. The data arrives 3 ns later. The flip-flops in the controller must store it at the next rising edge, before the RAM model takes it away again.
 
 ## Run the clock too fast
 
@@ -84,11 +85,11 @@ grep -m1 -A1 "setup" work/sim_gate/sim.log
 ```
 
 ```
-** Error: $setup( negedge D &&& cond0:349744554 ps, posedge CLK &&& cond0:349744766 ps, 276 ps );
-   Time: 349744766 ps  Iteration: 2  Process: /tb_uart_sram/dut/u_ctrl/\out_reg[4] ...
+** Error: $setup( negedge D &&& cond0:349735554 ps, posedge CLK &&& cond0:349735766 ps, 276 ps );
+   Time: 349735766 ps  Iteration: 2  Process: /tb_uart_sram/dut/u_ctrl/\out_reg[4] ...
 ```
 
-Read it from left to right. `D` changed at 349744.554 ns. The clock came at 349744.766 ns, only 212 ps later. The flip-flop needs 276 ps.
+Read it from left to right. `D` changed at 349735.554 ns. The clock came at 349735.766 ns, only 212 ps later. The flip-flop needs 276 ps.
 
 ![The setup window of the flip-flop, and the moment D changed](images/setup_window.svg)
 

@@ -21,7 +21,7 @@ The name of the whole process is RTL to GDSII. RTL is the kind of Verilog you wr
 | [1. RTL simulation](../01_rtl_simulation/01_design.md) | Verilog | the certainty that it works | seconds |
 | [2. Synthesis](../02_synthesis/01_what_synthesis_does.md) | Verilog, constraints | a netlist | half a minute |
 | [3. Place and route](../03_place_and_route/01_import.md) | the netlist | a layout | 4 minutes |
-| [4. Verification](../04_verification/01_gate_simulation.md) | the layout | proof that it matches the netlist and the rules | 1 minute |
+| [4. Verification](../04_verification/01_gate_simulation.md) | the layout | proof that it matches the netlist and the rules | 2 minutes |
 | [5. Timing and power](../05_timing_power/01_first_session.md) | the layout | the final timing, a repair, and a tenth of the power | 1 minute, and 6 for the power lab |
 | [6. I/O pads](../06_io_pads/01_what_a_pad_does.md) | the core | a chip with a pad ring | 5 minutes |
 
