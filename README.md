@@ -1,5 +1,7 @@
 # Backend design in depth: from a netlist to a layout
 
+[Tiếng Việt](README.vi.md)
+
 A course for people who can write Verilog and have never made a layout. You take a netlist, turn it into a layout with Cadence Innovus, and check it until it could go to a factory. You also draw two gates by hand, transistor by transistor, because then the messages of the checking tools start to make sense.
 
 It continues where the branch [`rtl-design-in-depth`](https://github.com/klab-aizu/ASIC_tutorial/tree/rtl-design-in-depth) ends. You don't need the files of that course: both netlists are included here.
@@ -105,6 +107,7 @@ I/O pads aren't part of this course. Chapter 6 of the branch [`sky130-in-depth`]
 | Folder | What's in it |
 |---|---|
 | `docs/` | the sessions, their pictures, and the sources of the [figures](docs/figures/README.md) |
+| `docs/vi` | the Vietnamese guides. `python scripts/lib/check_translation.py` lists those that no longer match the English ones |
 | `design/` | the netlists `dot4` and `reader` with their constraints |
 | `labs/` | files for the exercises |
 | `scripts/` | the commands of this course, and the steps of the flow in `scripts/flow` |
