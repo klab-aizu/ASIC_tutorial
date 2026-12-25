@@ -92,7 +92,7 @@ Save the result with `File > Save As` as `work/labs/drc1_fixed.gds`, and check i
 drc.sh work/labs/drc1_fixed.gds dot4
 ```
 
-> **Guess first:** two of the five mistakes are shapes that aren't connected to anything. What would you do with those?
+> **Guess first:** four of the five mistakes are shapes that aren't connected to anything. What would you do with them?
 
 <details>
 <summary>Answers for all five</summary>
@@ -113,13 +113,17 @@ lab.sh answer drc1
 
 In a real layout, a shape without a connection is always worth a question: where does it come from? If nobody needs it, delete it.
 
-The filler is the most interesting one. You can see it in the window: in a row full of cells there's a gap of 0.92 um. The N-well on its left and right ends at the gap, and the two parts are too close to each other. The repair is `Edit > Instance`, or in practice, `addFiller` in Innovus.
+The filler is the most interesting one. You can see it in the window: in a row full of cells there's a gap of 0.92 um. The N-well on its left and right ends at the gap, and the two parts are too close to each other. The repair is `addFiller` in Innovus. In KLayout you can do it by hand:
+
+1. Choose `Edit > Mode > Instance`. If you don't see the options for the new instance, press `F3`.
+2. Type the name of the cell, here `sky130_fd_sc_hd__fill_2`.
+3. Click on the lower left corner of the gap. The cell has to be turned like its neighbours. Press `q` to correct the position and the orientation.
 
 </details>
 
 ## Exercise: three harder ones
 
-**What to do.** Do the same with the second lab, `drc2`. This time the mistakes are in the middle of our own wires.
+**What to do.** Do the same with the second lab, `drc2`. This time one of the mistakes is right next to a signal.
 
 **Rules.** Don't look at the answer before you have a repair for each mistake. After the repair, the DRC must be 0.
 
@@ -156,7 +160,7 @@ DRC_TOTAL 6
 
 - **met2.2:** Somebody added a piece of `met2` right next to a signal, with 0.08 um instead of 0.14. It isn't connected to anything, so delete it.
 - **via3.1:** A `via3` has 0.15 by 0.20 um. All vias of this layer must have exactly 0.20 by 0.20. Draw it again with the right size.
-- **nwell.2a:** The gap has the width of one site, 0.46 um. Here a tap cell is missing, `tapvpwrvgnd_1`. This is the dangerous one. If you fill the gap with a `fill_1`, the DRC is happy again. But the gates nearby lose one of their taps. Here the others are still close enough, so there's no message about latch-up. With a few more missing, the chip could destroy itself.
+- **nwell.2a:** The gap has the width of one site, 0.46 um. Here a tap cell is missing. Put `sky130_fd_sc_hd__tapvpwrvgnd_1` into the gap, at its lower left corner and turned like its neighbours. This is the dangerous one. If you fill the gap with a `fill_1`, the DRC is happy again. But the gates nearby lose one of their taps. Here the others are still close enough, so there's no message about latch-up. With a few more missing, the chip could destroy itself.
 
 A clean DRC isn't always a good repair. Ask what was there before.
 

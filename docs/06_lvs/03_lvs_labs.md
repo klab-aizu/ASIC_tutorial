@@ -14,7 +14,7 @@ This session is one long exercise. Take your time. In a real project, people spe
    lvs.sh show lvs1
    ```
 
-2. **If the devices are different, count the types.**
+2. **Count the types.** Do this also when the numbers of devices are equal.
 
    ```bash
    lvs.sh count lvs1
@@ -102,7 +102,7 @@ You could also look at nets that have more connections in the layout than in the
 <details>
 <summary>Answer: lvs3</summary>
 
-The numbers of devices and nets are equal. `lvs.sh count lvs3` helps:
+The numbers of devices and nets are equal on both sides, but they are 2477 and 2285, not 1622 and 2000. If the types don't match, Netgen opens these cells and counts their transistors. `lvs.sh count lvs3` helps:
 
 ```
 sky130_fd_sc_hd__nand2_1	layout 201	netlist 200

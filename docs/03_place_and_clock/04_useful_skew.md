@@ -52,7 +52,7 @@ pnr.sh path first
   = Slack Time                    0.070
 ```
 
-`Other End Arrival Time` is the time when the clock arrives at the last flip-flop, 0.270 ns. The first lines of the path show the clock at the first flip-flop: it arrives at 0.353 ns. So the skew is 0.270 - 0.353 = -0.083 ns. It's negative, and it hurts this path. Without any skew, the slack would be 0.153 ns.
+`Other End Arrival Time` is the time when the clock arrives at the last flip-flop, 0.270 ns. The first lines of the path show the clock at the first flip-flop: it arrives at 0.353 ns. (`CPPR Adjustment` corrects the clock path that both flip-flops share. It's 0 here, and session 28 explains it.) So the skew is 0.270 - 0.353 = -0.083 ns. It's negative, and it hurts this path. Without any skew, the slack would be 0.153 ns.
 
 ## 3. Let the tool do it
 

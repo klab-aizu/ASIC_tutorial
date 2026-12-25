@@ -192,6 +192,8 @@ Try "paths without a check" for `first`. The file says that two clock pins have 
 
 No. `clk1` belongs to the second port of the RAM, which we don't use. It's connected to 0 in the netlist. That's an explanation, and now you can write it into the list.
 
+The file also warns that `clk` has no driving cell. That's right too: our SDC gives a driving cell to all inputs except the clock. In a real chip, somebody has to say what drives the clock pin.
+
 </details>
 
 ## What our flow leaves out

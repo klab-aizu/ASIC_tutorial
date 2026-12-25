@@ -168,7 +168,7 @@ A chip has to work when the transistors turned out slow and the battery is nearl
 |---|---|---|
 | `ss_100C_1v60` | 0.18 ns | is the longest path fast enough? |
 | `ss_n40C_1v60` | 0.14 ns | the same |
-| `ff_n40C_1v95` | 0.06 ns | is the shortest path slow enough? |
+| `ff_n40C_1v95` | 0.05 ns | is the shortest path slow enough? |
 
 For a falling output, the hot corner is slower. For a rising one it's the other way round: there the cold corner needs 0.21 ns and the hot one 0.16 ns. At a low voltage, the cold makes some transistors weaker. So nobody can say in advance which corner is the slow one for a long path, and we check both.
 

@@ -56,7 +56,7 @@ timeDesign -postRoute -outDir eco -prefix eco
 report_timing -through [get_pins g4798/X]
 ```
 
-(We check only the regular nets here, because the fillers aren't there yet and the supply isn't complete before step 7.)
+The slack is in the line `WNS`, column `all`. (We check only the regular nets here, because the fillers aren't there yet and the supply isn't complete before step 7.)
 
 ## 2. What happened?
 

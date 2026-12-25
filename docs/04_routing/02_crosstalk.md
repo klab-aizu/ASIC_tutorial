@@ -71,12 +71,14 @@ pnr.sh open first
 ```tcl
 setDelayCalMode -SIAware true
 timeDesign -postRoute -outDir work_si -prefix with
+timeDesign -postRoute -hold -outDir work_si -prefix with
 setDelayCalMode -SIAware false
 timeDesign -postRoute -outDir work_si -prefix without
+timeDesign -postRoute -hold -outDir work_si -prefix without
 exit
 ```
 
-We got 0.070 ns with crosstalk and 0.091 ns without it. So the neighbours cost 21 ps on this path. The hold slack is the same in both cases, 0.118 ns, because the critical hold path is a very short wire.
+The slack is in the line `WNS` of each table, in the column `all`. We got 0.070 ns with crosstalk and 0.091 ns without it. So the neighbours cost 21 ps on this path. The hold slack is the same in both cases, 0.118 ns, because the critical hold path is a very short wire.
 
 On a path of 10 ns, 21 ps are nothing. In a smaller process with closer wires, it can be 10% of the cycle.
 

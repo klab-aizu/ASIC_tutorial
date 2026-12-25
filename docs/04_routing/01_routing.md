@@ -134,7 +134,7 @@ exit
 
 **Before you run it, guess:** the pins of the RAM are on `met4`. What will happen?
 
-**Run.**
+**Run.** This takes several times longer than usual, up to 20 minutes on a busy server, because the router tries again and again.
 
 ```bash
 pnr.sh run met3 from=first:3 TOP_LAYER=met3

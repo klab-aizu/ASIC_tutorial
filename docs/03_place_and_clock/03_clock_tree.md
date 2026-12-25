@@ -120,6 +120,8 @@ report_clock_timing -type skew
 exit
 ```
 
+`timeDesign` prints a lot. Look for the table with the line `WNS`: the number in the column `all` is the worst slack. `TNS` is the sum of all negative slacks, and `Violating Paths` counts the paths that fail. `reg2reg` are the paths between two flip-flops, `default` all others.
+
 **Done when** you can explain the difference to somebody who has never heard of a clock tree.
 
 <details>

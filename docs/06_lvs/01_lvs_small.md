@@ -147,8 +147,7 @@ draw.sh check nand_bad labs/19_draw/nand2.spice
 A few ideas:
 
 - Exchange the labels A and B. In logic, the two inputs of a NAND gate are equal. But the LVS says `Top level cell failed pin matching`, because in the layout they aren't: one of the two NMOS is next to `VGND`, the other one next to Y.
-- Move the contact on the diffusion of the PMOS so that the middle one is connected to `VPWR` and an outer one to Y. One of the two PMOS is then between Y and Y, and does nothing.
-- Leave out the wire from the right end of the PMOS to `VPWR`. The gate still works, but only one PMOS pulls the output up when B is 0.
+- Make the wire from the right end of the PMOS to `VPWR` too short: `rect li 1.75 2.97 1.92 3.63`. (If you leave it out completely, the contacts have no metal, and the DRC complains.) The gate still works, but only one PMOS pulls the output up when B is 0.
 
 </details>
 

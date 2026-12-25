@@ -120,12 +120,12 @@ Most of the violations are on the upper layers. That fits our picture: the nets 
 pnr.sh open wrong 6
 ```
 
-**Done when** `verifyProcessAntenna` reports no violation.
+**Done when** `verifyProcessAntenna` reports no violation, and your own diode is still in the layout.
 
 <details>
 <summary>Hint</summary>
 
-`addInst` makes a cell and `attachTerm` connects a pin to a net. `ecoPlace` finds a free place nearby, `ecoRoute` makes the wires.
+`addInst` makes a cell and `attachTerm` connects a pin to a net. `ecoPlace` finds a free place nearby, `ecoRoute` makes the wires. The router can add diodes too. If it does, you don't know who made the repair, so switch that off.
 
 </details>
 
@@ -135,16 +135,20 @@ pnr.sh open wrong 6
 Look at the report first: it names the net `FE_OFN249_dx_27` and the flip-flop `qx_reg[27]`. (After step 6, the report may show two violations. The last `ecoRoute` in step 7 removes one of them on its own.)
 
 ```tcl
+setNanoRouteMode -routeInsertAntennaDiode false
 setEcoMode -batchMode false -updateTiming false -refinePlace false
 set p [lindex [dbGet [dbGet top.insts.name {qx_reg[27]} -p].pt] 0]
 addInst -cell sky130_fd_sc_hd__diode_2 -inst MY_DIODE -loc $p
 attachTerm MY_DIODE DIODE FE_OFN249_dx_27
 ecoPlace
+dbSet [dbGet top.insts.name MY_DIODE -p].pStatus fixed
 ecoRoute
 verifyProcessAntenna
 ```
 
-`p` is the place of the flip-flop, and `ecoPlace` finds a free place next to it. In our run, the diode went to (353.28, 456.62), directly beside the flip-flop at (354.20, 456.62). After that: `No Violations Found`.
+`p` is the place of the flip-flop, and `ecoPlace` finds a free place next to it. In our run, the diode went to (353.28, 456.62), directly beside the flip-flop at (354.20, 456.62). After that: `Verification Complete: 0 Violations`.
+
+Two lines are easy to forget. Without the first one, the router adds a diode of its own, and the violation is gone whatever you do. Without `fixed`, `ecoRoute` removes your diode.
 
 </details>
 

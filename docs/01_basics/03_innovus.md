@@ -161,7 +161,7 @@ The log has errors that begin with `TCLCMD`:
 **ERROR: (TCLCMD-917): Cannot find 'ports' that match 'clock' (File design.sdc, Line 4).
 ```
 
-The SDC file asks for a port `clock`, but ours is called `clk`. So there's no clock, and without a clock there's nothing to check. The summary shows a slack of 0.000 and no path that is too slow. `check_timing.rpt` has 1799 lines instead of 33, one for each point without a clock. If a slack is exactly zero, or if there are no paths at all, be suspicious.
+The SDC file asks for a port `clock`, but ours is called `clk`. So there's no clock, and without a clock there's nothing to check. The summary shows a slack of 0.000 and no path that is too slow. `check_timing.rpt` has about 1800 lines instead of 40, one for each point without a clock. If a slack is exactly zero, or if there are no paths at all, be suspicious.
 
 </details>
 
@@ -205,7 +205,7 @@ for n in import broken1 broken2 broken3 broken4; do bash work/check_import.sh $n
 ```bash
 #!/bin/bash
 # check_import.sh NAME
-D=~/WORKSPACE/backend_design/work/pnr/$1; bad=
+D=$TUT_ROOT/work/pnr/$1; bad=
 grep -q "IMPVL-346" $D/run.out && bad="$bad unknown-cell"
 grep -q "Floating Instance terminals  0" $D/rpt/check_netlist.rpt || bad="$bad floating-input"
 grep -q "TCLCMD-917" $D/run.out && bad="$bad wrong-name-in-sdc"
@@ -217,10 +217,10 @@ A script that finds all four mistakes prints this:
 
 ```
 import ok
-broken1 unknown-cell
-broken2 floating-input
-broken3 wrong-name-in-sdc no-input-delay
-broken4 no-input-delay
+broken1 BAD: unknown-cell
+broken2 BAD: floating-input
+broken3 BAD: wrong-name-in-sdc no-input-delay
+broken4 BAD: no-input-delay
 ```
 
 </details>

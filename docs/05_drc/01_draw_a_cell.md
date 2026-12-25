@@ -65,7 +65,7 @@ box 0.80um 0.85um 0.95um 3.95um
 paint poly
 ```
 
-Press `v` in the layout window. The place where the two cross has changed its colour. Put the box there with the mouse and type `what`. Magic says `ntransistor`. You never drew a transistor. It's there because poly crosses diffusion.
+Press `v` in the layout window. The place where the two cross has changed its colour. Put the box there with the mouse, type `select area`, and then `what`. Magic says `nmos`. You never drew a transistor. It's there because poly crosses diffusion.
 
 > **Guess first:** the box of the diffusion is 0.65 um high and the poly is 0.15 um wide. What are W and L of this transistor?
 

@@ -20,6 +20,8 @@ grep "Total area" work/pnr/first/rpt/summary.rpt
 | two RAMs | 381,425 |
 | core | 518,525 |
 
+(The command also prints 105,411 square um for all standard cells. This number includes the fillers and the tap cells.)
+
 So 95% of our circuit is RAM. The gates alone would fit into a square of 135 um. This is normal: in many chips the memories take more space than everything else.
 
 How large should the core be? Two rules help:

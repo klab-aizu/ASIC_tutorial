@@ -29,7 +29,8 @@ run() {
   export NETLIST=${NETLIST:-$TUT_ROOT/design/$DESIGN/$DESIGN.v}
   local D=$W/$name; mkdir -p "$D"; cd "$D" || exit 1
   if [ $FROM = 1 ]; then rm -rf rpt db out; elif [ ! -d "$BASE/db" ]; then echo "There is no run $BASE"; exit 1; fi
-  if [ "$FROM" -gt 1 ] && [ "$BASE" != "$D" ]; then rm -rf rpt db out; cp -r "$BASE/rpt" .; cp "$BASE/design.sdc" .; fi
+  if [ "$FROM" -gt 1 ] && [ "$BASE" != "$D" ]; then rm -rf rpt db out; cp -r "$BASE/rpt" .; cp "$BASE/design.sdc" .
+    for k in $(seq $FROM 7); do rm -rf rpt/${k}_*; done; rm -f rpt/{summary,drc,antenna,connectivity,power}.rpt; fi      # these belong to the other run
   [ $FROM = 1 ] && cp "${SDC:-$TUT_ROOT/design/$DESIGN/$DESIGN.sdc}" design.sdc
   [ -n "$SET_PERIOD" ] && [ "$SET_PERIOD" != none ] && sed -i -E "s/-period [0-9.]+/-period $SET_PERIOD/" design.sdc
   rm -rf flow; cp -r "$FLOW" flow; export FLOW=$D/flow      # a copy, so that you can edit the scripts while this runs

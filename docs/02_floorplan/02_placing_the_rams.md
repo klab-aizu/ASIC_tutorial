@@ -54,35 +54,28 @@ The numbers are the lower left corner. `-fixed` means that no later step may mov
 
 ## 3. Try it with the mouse
 
-1. Load the design after the import, where the RAMs have no place yet:
+1. Load the design after the floorplan step:
 
    ```bash
    pnr.sh run size to=2
    pnr.sh open size
    ```
 
-2. In the terminal, take the upper RAM out of its place:
-
-   ```tcl
-   unplaceInst u_ram_w
-   ```
-
-   It's outside of the block now.
-3. Put it back somewhere else, upside down:
+2. In the terminal, put the upper RAM somewhere else, upside down:
 
    ```tcl
    placeInstance u_ram_w 46 500 MX
    ```
 
-4. Select the RAM and look at its connections. Lines appear from the RAM to everything it's connected to. At this point only the pins of the block have a place, so there are just a few.
-5. Try to put it on top of the other RAM, at `46 100`. Innovus lets you do that. Then run a check:
+3. Select the RAM and look at its connections. Lines appear from the RAM to everything it's connected to. At this point only the pins of the block have a place, so there are just a few.
+4. Try to put it on top of the other RAM, at `46 100`. Innovus lets you do that. Then run a check:
 
    ```tcl
    checkPlace
    ```
 
-   It counts the violations and names both RAMs.
-6. Close Innovus with `exit`. Nothing is saved unless you use `saveDesign`.
+   The terminal prints `Overlapping with other instance:` and a number. `Tools > Violation Browser` shows which cells they are.
+5. Close Innovus with `exit`. Nothing is saved unless you use `saveDesign`.
 
 ## Exercise: three floorplans
 
@@ -141,7 +134,6 @@ All three pass the timing check. If you look only at "slack is positive", you do
 
 | What you see | What to do |
 |---|---|
-| `placeInstance` says that the instance is fixed | Use `unplaceInst` first. |
 | the RAM is not where you wanted it | The coordinates are the lower left corner after turning. |
 
 ## What to remember

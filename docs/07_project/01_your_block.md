@@ -137,7 +137,7 @@ Answer these questions:
 <details>
 <summary>Hint</summary>
 
-For question 2, look at the simple gates. An inverter normally needs 0.05 to 0.2 ns here. In Innovus, `reportNetStat` or a look at the net in the window tells you how many receivers it has.
+For question 2, look at the simple gates. An inverter normally needs 0.05 to 0.2 ns here. In Innovus, this line counts the pins on a net, one driver and all receivers: `llength [dbGet [dbGet top.nets.name NET -p].instTerms]`.
 
 </details>
 

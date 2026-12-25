@@ -28,7 +28,7 @@ Path 1: MET Setup Check with Pin s_reg[16]/CLK
   = Slack Time                    0.001
 ```
 
-Read it like this. The path begins at the flip-flop `p0_reg[3]` and ends at `s_reg[16]`. `MET` means that it's fast enough. The view is the cold corner.
+Read it like this. The path begins at the flip-flop `p0_reg[3]` and ends at `s_reg[16]`. `MET` means that it's fast enough. The view is the cold corner. `(v)` means a falling edge, and `(^)` a rising one.
 
 Then comes the calculation. The next clock edge comes after 10 ns (`Phase Shift`). The data has to be there 0.414 ns earlier, because the flip-flop needs this setup time. Another 0.25 ns are our safety margin (`Uncertainty`). So the data must arrive by 9.336 ns. It arrives at 9.335 ns, and 1 ps is left.
 

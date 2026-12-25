@@ -115,7 +115,7 @@ Now open the same thing in KLayout. This is the file that would go to the factor
 view.sh first
 ```
 
-Press `F2` to fit the window, and then `*` to show all levels. Now you can see inside the cells too, down to the transistors. Innovus never saw any of that. It worked with the outlines only, and the insides were added when it wrote the file.
+If KLayout asks about showing all levels, answer `Yes`. Press `F2` to fit the window, and then `*` to show all levels. Now you can see inside the cells too, down to the transistors. Innovus never saw any of that. It worked with the outlines only, and the insides were added when it wrote the file.
 
 ## 6. Two last checks
 
@@ -135,7 +135,7 @@ Second: is it still our circuit? For this, a program reads the drawing, finds th
 lvs.sh first
 ```
 
-The last line should be `Final result: Circuits match uniquely.`
+At the end you should see `Final result: Circuits match uniquely.`
 
 You now have a layout that could be made. From here on we take it apart.
 
