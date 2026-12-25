@@ -1,5 +1,7 @@
 # FPGA design with Vivado and the KV260
 
+[Tiếng Việt](README.vi.md)
+
 A course for people who can write simple RTL and have never used an FPGA. You work in the Vivado window, step by step, with a picture for each step.
 
 If SystemVerilog is new for you, do the [RTL design course](https://github.com/klab-aizu/ASIC_tutorial/tree/rtl-design-in-depth) first. Its Basics and parts A to C are enough.
@@ -61,3 +63,4 @@ Use a short path without spaces, such as `D:/fpga_kv260`. Make an empty folder `
 | `docs` | the guides |
 | `labs` | the code for each session, and the exercises in `ex` |
 | `docs/figures` | the sources of the pictures |
+| `docs/vi` | the Vietnamese guides. `python scripts/lib/check_translation.py` lists those that no longer match the English ones |
