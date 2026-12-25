@@ -118,20 +118,20 @@ Then run the loop from step 1 again, and do the same with `wide.bit`.
 
 **Guess first:** will C be four times as fast as B?
 
-| Size | A, measured | B, calculated | C, measured |
-|---|---|---|---|
-| 1,024 | 3 | 3 | 3 |
-| 4,096 | 13 | 13 | 13 |
-| 16,384 | 49 | 52 | 53 |
-| 65,536 | 146 | 179 | 212 |
-| 262,144 | 277 | 466 | 741 |
-| 1,048,576 | 361 | 778 | 1,901 |
-| 4,194,304 | 389 | 933 | 3,085 |
-| 16,777,216 | 397 | 982 | 3,644 |
+| Size | A | B, calculated | B, measured | C |
+|---|---|---|---|---|
+| 1,024 | 3 | 3 | 3 | 3 |
+| 4,096 | 13 | 13 | 13 | 13 |
+| 16,384 | 49 | 52 | 53 | 53 |
+| 65,536 | 146 | 179 | 185 | 212 |
+| 262,144 | 277 | 466 | 476 | 741 |
+| 1,048,576 | 361 | 778 | 787 | 1,901 |
+| 4,194,304 | 389 | 933 | 938 | 3,085 |
+| 16,777,216 | 397 | 982 | 984 | 3,644 |
 
-*MB/s. A and C are the best of 20 runs. B comes from the formula of step 1, with 300 us and 1000 MB/s.*
+*MB/s, the best of 20 runs. The calculated column comes from the formula of step 1, with 300 us and 1000 MB/s.*
 
-Measure B yourself, and write your numbers next to the calculated ones. Does the formula work?
+The formula works: for version B it is never more than about 3 % away from the measurement. So you can know the speed of a transfer before you build anything. Check it with your own numbers too.
 
 For large transfers, C is 9 times as fast as A: 3644 MB/s, 91 % of what clock and width allow. For 1 MB only half of this is left. And for 4 KB all three versions are equal. The fixed part is the same for all of them, because it comes from Python and not from the circuit.
 
@@ -158,7 +158,7 @@ The values of the pixels don't matter for the time, so random ones will do.
 | NumPy, as above | 18 ms |
 | NumPy with a table of 256 values, `np.take(table, picture)` | 15 ms |
 | version A | 5.5 ms |
-| version B | about 2.4 ms, calculated |
+| version B | 2.4 ms |
 | version C | 0.85 ms |
 
 The second line is an honest one. For each pixel value there is only one possible result, so you can calculate all 256 once and look them up. We also tried `table[picture]`, which does the same but took 35 ms. Always compare your circuit with the best program that you can think of, and not with a slow one.
