@@ -76,6 +76,8 @@ repeat (2000) begin                              // and now anything
 end
 ```
 
+`$urandom` gives a random number, and `$urandom_range(3)` one from 0 to 3, with the 3 included.
+
 Start with numbers that you can check in your head, so that a failure is easy to understand. Then go to the edges: the largest value, the smallest, empty, full, two things at once. Most bugs live there. Then random values, because random tests try combinations you'd never think of.
 
 Random alone isn't enough. The chance that five random bytes in a row are all 255 is one in 2<sup>40</sup>. If that is where your sum overflows, you have to go there on purpose.

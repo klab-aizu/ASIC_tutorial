@@ -317,7 +317,7 @@ We got 4083 square microns.
 
 y = y + (x - y) / 8
 
-The file contains this formula, word by word. Start by running it as it is, and look at the first lines:
+The file contains this formula, word by word. (`$signed({1'b0, y})` is only `y` as a signed number, because the difference can be negative.) Start by running it as it is, and look at the first lines:
 
 ```bash
 scripts/sim.sh labs/20_method/ex/leaky.sv

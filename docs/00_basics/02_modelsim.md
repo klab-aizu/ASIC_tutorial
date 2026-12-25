@@ -60,7 +60,7 @@ What is new here:
 | `.left(left)` | Connect the pin `left` of the circuit (after the dot) to the wire `left` of the testbench (in brackets). |
 | `initial begin ... end` | Do these lines one after the other, once, when the simulation starts. |
 | `#10` | Wait 10 nanoseconds. |
-| `$display("... %b", left)` | Print a line. Each `%b` is replaced by a value in binary. It's like `printf` in C. |
+| `$display("... %b", left)` | Print a line. Each `%b` is replaced by a value in binary. It's like `printf` in C. `%0d` prints a decimal number and `%h` a hexadecimal one. |
 | `$finish;` | Stop the simulation. |
 
 The lines inside `initial` really run in order, like a program. This is allowed in a testbench. A circuit is described differently, as you saw in Basics 1.

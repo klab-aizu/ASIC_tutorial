@@ -40,7 +40,7 @@ set_db library sky130_fd_sc_hd__ss_100C_1v60.lib
 
 The first line says in which folder the cells are. `SC` was set by `env.sh`. The second one loads the file that describes them: what each cell does, how large it is and how fast. You will see some warnings about the file here, and they do no harm.
 
-The name of the file ends in `ss_100C_1v60`. It describes slow transistors at 100 °C and 1.60 V. This is the worst case, and a chip that is fast enough there is fast enough everywhere.
+The name of the file ends in `ss_100C_1v60`. It describes slow transistors at 100 °C and 1.60 V. This is one of the slowest cases, and we use it in the whole course. A real chip has to be fast enough in all cases, and session 28 checks the others.
 
 ## Step 3: load your design
 

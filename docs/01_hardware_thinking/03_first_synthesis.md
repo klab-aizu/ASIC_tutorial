@@ -90,7 +90,7 @@ cat work/synth/fulladd4_10/timing.rpt
 
 This is the critical path. It sets the speed of the whole circuit, and making anything else faster doesn't help.
 
-One warning about the numbers: we use the slow corner of the library, with slow transistors at 100 °C and a low supply voltage. A typical chip is about twice as fast. A design that works in this corner works everywhere, and that's why everybody designs with it.
+One warning about the numbers: we use the slow corner of the library, with slow transistors at 100 °C and a low supply voltage. A typical chip is about twice as fast. That leaves some margin for the bad days. It isn't the only slow corner, though: before a chip is made, you check several, and session 28 shows how.
 
 ## The time limit
 

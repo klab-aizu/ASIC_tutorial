@@ -157,7 +157,7 @@ scripts/sim.sh labs/10_debugging/packet_bug5.sv
 
 ### Exercise 2: packet 7
 
-The first six packets are fine, and then everything is wrong. What is special about packet 7? The message tells you.
+The first six packets are fine, and from packet 7 on, about half of them are wrong. What is special about packet 7? The message tells you.
 
 **File:** `labs/10_debugging/packet_bug2.sv`
 
@@ -187,7 +187,7 @@ Zero is a legal length, and it's the case that people forget.
 
 ### Exercise 3: short packets work
 
-Write down the lengths of the packets that work and of those that don't. Between which two numbers is the limit?
+Packets 1 to 5 have at most 5 data bytes, and they work. Packet 6 is the first long one, and it fails. (The packets after it suffer because the machine is out of step.) Find out what is different for a long packet, and work out from the code up to which length it works.
 
 **File:** `labs/10_debugging/packet_bug3.sv`
 

@@ -26,7 +26,7 @@ for i in range(4):
 
 Count, as in step 3 of the method: 4 · 4 · 4 = 64 multiplications, and each one is followed by an addition. A unit that does both is called a MAC (multiply and accumulate). For a matrix of 1000 × 1000 it's a billion.
 
-How many bits? The numbers have 8 bits and a sign. A product is at most 2<sup>14</sup>, and four of them are at most 2<sup>16</sup>, so 18 bits with the sign are enough.
+How many bits? The numbers have 8 bits, and one of them is the sign. A product is at most 2<sup>14</sup>, and four of them are at most 2<sup>16</sup>, so 18 bits with the sign are enough.
 
 ## One MAC
 
@@ -196,6 +196,13 @@ The outer loop goes over the columns, the inner one over the rows: x[0] is multi
 <summary>Hint 2</summary>
 
 `w_data` comes one cycle after its address. So everything that belongs to it must also wait for one cycle: the value of `x`, the number of the row, and the bit that says "this is the first column, start a new sum". If all results are wrong, look there first.
+
+</details>
+
+<details>
+<summary>Hint 3: the area is too large</summary>
+
+Count your adders. Four lines like `y0 <= y0 + p` make four of them, but only one works in each cycle. With an array you need just one: `y[row_d] <= ... + p`.
 
 </details>
 

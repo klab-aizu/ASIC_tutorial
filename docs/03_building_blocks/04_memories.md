@@ -154,7 +154,7 @@ An accelerator needs an image with 64 × 64 pixels, 8 bits each. Use the numbers
 <summary>Solution</summary>
 
 1. 4096 × 8 = 32768 bits, about 1.15 million square microns. That's more than one square millimetre.
-2. Four macros, about 813000 square microns.
+2. Four macros, about 812000 square microns.
 3. 4096 cycles, and one more for the delay. Put the four macros side by side and give all of them the same address. Each one delivers one pixel, so it's 1024 cycles. The area doesn't change. Designers call this banking.
 4. Pixels 0, 1, 2 and 3 must be in macros 0, 1, 2 and 3, pixel 4 in macro 0 again, and so on. The lowest two bits of the pixel number select the macro, and the rest is the address. If you put pixels 0 to 1023 into the first macro, all four neighbours are in the same one, and you're back at one pixel per cycle.
 

@@ -63,6 +63,8 @@ Short things go into an `assign`:
 assign y = sel ? b : a;        // a multiplexer with two inputs
 ```
 
+Read it like this: if `sel` is 1, `y` is `b`, the one before the colon. If `sel` is 0, it's `a`.
+
 If there are cases to distinguish, use `always_comb`. Inside, you can write `if` and `case`, and the lines are read from top to bottom, so a later line can overwrite an earlier one. The block still describes a fixed circuit that is always active. The order is only a way to describe which input wins.
 
 | You write | You get |
@@ -236,7 +238,7 @@ You will meet this circuit again in session 5. It computes the carry of an adder
 
 ### Exercise 2: a 7-segment display
 
-**What to build.** A display shows a digit with seven bars, called `a` to `g`. Your circuit gets a number from 0 to 15 in `digit` and switches on the right bars. The numbers 10 to 15 are shown as A, b, C, d, E, F.
+**What to build.** A display shows a digit with seven bars, called `a` to `g`. Your circuit gets a number from 0 to 15 in `digit` and switches on the right bars. The numbers 10 to 15 are shown as A, b, C, d, E, F. The 6 has its upper bar `a`, the 9 its lower bar `d`, and the 7 has only three bars: `a`, `b` and `c`.
 
 ![The names of the segments](images/segments.svg)
 

@@ -39,7 +39,7 @@ module ripple #(parameter W = 16) (
 endmodule
 ```
 
-Two new things here. `W` is a parameter: a number you can choose for each use of the module. And the `for` with `genvar` doesn't loop in time, it places `W` copies of the full adder side by side.
+Two new things here. `W` is a parameter: a number you can choose for each use of the module. Without a choice it's 16, and `ripple #(8) small (...)` places a copy with 8 bits. And the `for` with `genvar` doesn't loop in time, it places `W` copies of the full adder side by side.
 
 ![The carry runs through all bits](images/ripple.svg)
 

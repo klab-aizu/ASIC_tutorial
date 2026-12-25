@@ -200,6 +200,17 @@ always #5 clk = ~clk;
 
 It says: again and again, wait 5 ns and turn `clk` around. So there is a rising edge every 10 ns.
 
+## 7. Signs in the testbenches
+
+You will open the testbenches from session 1 on. You don't have to write one before session 9, but these four signs are in almost all of them:
+
+| Text | What it says |
+|---|---|
+| `press dut (.*);` | Connect every pin to the signal with the same name. |
+| `if (y !== want)` | If they are different. Unlike `!=`, it also notices bits that are unknown (`x`). |
+| `errors++` | Add 1, as in C. |
+| `repeat (5) ...` | Do it five times. |
+
 ## The mistakes that everybody makes
 
 | What you wrote | What happens | Write this |

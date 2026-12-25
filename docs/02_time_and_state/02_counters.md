@@ -58,7 +58,7 @@ counter #(60)   sec      (.clk, .rst_n, .en(tick),   .count(seconds), .last(minu
 counter #(60)   min      (.clk, .rst_n, .en(minute), .count(minutes), .last(hour));
 ```
 
-This is also how you use a module inside another one. `counter` is the type, `sec` the name of this copy. `.count(seconds)` connects its pin `count` to the wire `seconds`, and `.clk` alone means that the pin and the wire have the same name.
+This is also how you use a module inside another one. `counter` is the type, `sec` the name of this copy, and `#(60)` sets its parameter. `.count(seconds)` connects its pin `count` to the wire `seconds`, and `.clk` alone means that the pin and the wire have the same name.
 
 ![The tick is one cycle long](images/tick_wave.svg)
 

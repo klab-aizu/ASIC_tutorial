@@ -37,6 +37,8 @@ assign in_ready  = !(wr[A] != rd[A] && wr[A-1:0] == rd[A-1:0]);
 assign out_data  = mem[rd[A-1:0]];
 ```
 
+`mem [0:DEPTH-1]` with the brackets behind the name is an array: `DEPTH` places, each with `W` bits, and `mem[3]` is one of them. `$clog2(DEPTH)` is the number of bits for an address, 3 for 8 places.
+
 The rest are the two pointers with an enable each, and one line that writes to the memory. The size must be a power of two. Exercise 2 removes this limit.
 
 ## Test it at the edges

@@ -29,6 +29,8 @@ assign y3  = sum >> 1;
 assign y4  = (9'(a) + b) >> 1;
 ```
 
+In the last line, `9'(a)` makes `a` 9 bits wide before the addition.
+
 Run it and compare each `y` with the last column:
 
 ```bash
@@ -128,6 +130,8 @@ localparam logic signed [F:0] K = $rtoi(0.70710678 * (1 << F) + 0.5);
 assign p = x * K + (1 << (F - 1));    // add one half, so that the shift rounds
 assign y = p >>> F;
 ```
+
+The first line looks worse than it is. `localparam` gives a name to a constant, here `K`. `1 << F` is 2 to the power of `F`, and `$rtoi` cuts a number with a point down to an integer. So for `F` = 8, `K` is 181. The tool calculates this before the circuit exists, and it needs no gates.
 
 Dropping bits with a shift always rounds down. Adding one half first makes it round to the nearest number. It costs one addition of a constant and halves the error.
 

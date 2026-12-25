@@ -204,7 +204,7 @@ Start with a register for the inputs (stage 0), one behind the multipliers (stag
 <details>
 <summary>Hint 2</summary>
 
-`255 - alpha` doesn't need a subtractor. Write 255 in binary: 11111111. What happens if you subtract a number from it? If the multipliers are too slow, cut them as `dot_3.sv` does.
+`255 - alpha` doesn't need a subtractor. Write 255 in binary: 11111111. What happens if you subtract a number from it? If the delay is fine but the area is too large, Genus had to use big, fast cells in the multipliers. Cut the multipliers as `dot_3.sv` does, and the area shrinks too.
 
 </details>
 

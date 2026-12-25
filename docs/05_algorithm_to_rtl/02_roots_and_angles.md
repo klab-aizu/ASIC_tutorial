@@ -281,7 +281,7 @@ module divide (
 endmodule
 ```
 
-We got 1624 square microns. A division costs hardly more than an adder, but it takes 17 cycles. That's why processors do additions in one cycle and make you wait for a division.
+We got 1624 square microns. That's about a third of a 16-bit multiplier, but it takes 17 cycles. That's why processors do additions in one cycle and make you wait for a division.
 
 </details>
 

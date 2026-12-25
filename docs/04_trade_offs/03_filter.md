@@ -166,7 +166,7 @@ There is no best row in this table, but for each customer there is one. Before y
 
 1. `fir_serial`. With 16000 samples per second, 36 pJ for each are 0.6 µW. The leakage of a design of this size is several times higher, and it grows with the area. So the smallest one also needs the least energy here. A clock of 128 kHz is enough.
 2. 150 million samples per second need a clock period of 6.67 ns. `fir_folded` reaches 5.99 ns and is the smallest one that is fast enough. `fir_direct` would make it too, with twice the area.
-3. All except `fir_serial` can do it. `fir_folded` is the smallest one, `fir_direct` needs the least energy. We measured them again with `+gap=1`, one sample in every cycle, and the energy per sample is nearly the same as before: 14 pJ for `fir_direct` and 17 pJ for `fir_folded`. So it's 20% less energy against 20% more area, and the customer has to say which one hurts more.
+3. All except `fir_serial` can do it. `fir_folded` is the smallest one, `fir_direct` needs the least energy. We measured them again with `+gap=1`, one sample in every cycle, and the energy per sample is nearly the same as before: 14 pJ for `fir_direct` and 17 pJ for `fir_folded`. So it's 20% less energy against almost 40% more area (with `gating`, 16835 against 12157), and the customer has to say which one hurts more.
 
 </details>
 
@@ -333,6 +333,13 @@ The transposed form fits well: each new pixel is needed as x, 4x and 6x, and bet
 <summary>Hint 2</summary>
 
 The pauses are the difficult part. The registers with the unfinished sums may only move when a new pixel is there. If you calculate 6x one stage earlier, the valid bit needs one more stage too.
+
+</details>
+
+<details>
+<summary>Hint 3: only the first pixels are wrong, by 1</summary>
+
+The 8 for rounding belongs to every result. If you add it at the start of the chain, the first results come from registers that never got one. What should these registers contain after the reset?
 
 </details>
 

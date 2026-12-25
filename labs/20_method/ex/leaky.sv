@@ -10,5 +10,5 @@ module leaky (
   assign diff = x - y;
   always_ff @(posedge clk or negedge rst_n)
     if (!rst_n)        y <= 0;
-    else if (in_valid) y <= y + diff / 8;      // TODO
+    else if (in_valid) y <= $signed({1'b0, y}) + diff / 8;      // TODO (the 0 in front makes y a signed number, see session 4)
 endmodule

@@ -119,7 +119,7 @@ sum4_space         -              10        465       9.04      24      0
 sum4_time          -              10        463       7.32      39     10
 ```
 
-They are the same size. The register takes 200 of the 463 square microns. In this library, a flip-flop for one bit is exactly as large as an adder for one bit, 20 square microns each. The multiplexer costs something as well. Reusing the adder saved two adders and spent the same area on the machinery for reusing it.
+They are the same size. The register takes 200 of the 463 square microns. In this library, a flip-flop for one bit is exactly as large as an adder for one bit, 20 square microns each. (The one in Basics 4 had 28.8, because it has a reset as well.) The multiplexer costs something as well. Reusing the adder saved two adders and spent the same area on the machinery for reusing it.
 
 So was it pointless? For four numbers, yes. For a hundred numbers, the first version needs 99 adders, while the second one stays as it is, with a few more bits in the sum. Reuse pays when the thing you reuse is large, or when you reuse it many times. A multiplier is worth sharing early, an adder late.
 
