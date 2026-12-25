@@ -1,4 +1,4 @@
-<!-- en: a773c41 -->
+<!-- en: 2e3702e -->
 # Bài 16: thật ra nó nhanh đến đâu?
 
 100 MHz với bốn điểm ảnh mỗi chu kỳ thì phải được 400 MB/s. Bạn có đạt được không? Trong bài này, bạn đo thử, tìm xem cái gì đang cản đường, rồi làm mạch nhanh gấp chín lần mà không viết thêm dòng RTL nào.
@@ -119,20 +119,20 @@ Sau đó chạy lại vòng lặp ở bước 1, rồi làm tương tự với `
 
 **Đoán trước:** C có nhanh gấp bốn lần B không?
 
-| Kích thước | A, đo được | B, tính ra | C, đo được |
-|---|---|---|---|
-| 1,024 | 3 | 3 | 3 |
-| 4,096 | 13 | 13 | 13 |
-| 16,384 | 49 | 52 | 53 |
-| 65,536 | 146 | 179 | 212 |
-| 262,144 | 277 | 466 | 741 |
-| 1,048,576 | 361 | 778 | 1,901 |
-| 4,194,304 | 389 | 933 | 3,085 |
-| 16,777,216 | 397 | 982 | 3,644 |
+| Kích thước | A | B, tính ra | B, đo được | C |
+|---|---|---|---|---|
+| 1,024 | 3 | 3 | 3 | 3 |
+| 4,096 | 13 | 13 | 13 | 13 |
+| 16,384 | 49 | 52 | 53 | 53 |
+| 65,536 | 146 | 179 | 185 | 212 |
+| 262,144 | 277 | 466 | 476 | 741 |
+| 1,048,576 | 361 | 778 | 787 | 1,901 |
+| 4,194,304 | 389 | 933 | 938 | 3,085 |
+| 16,777,216 | 397 | 982 | 984 | 3,644 |
 
-*MB/s. A và C là kết quả tốt nhất của 20 lần chạy. B lấy từ công thức ở bước 1, với 300 us và 1000 MB/s.*
+*MB/s, kết quả tốt nhất của 20 lần chạy. Cột tính ra lấy từ công thức ở bước 1, với 300 us và 1000 MB/s.*
 
-Hãy tự đo B rồi ghi số của bạn cạnh số tính ra. Công thức có đúng không?
+Công thức đúng: với phiên bản B, nó chỉ lệch nhiều nhất khoảng 3 % so với số đo được. Vậy bạn biết được tốc độ của một lần truyền trước khi dựng bất cứ thứ gì. Hãy kiểm tra lại với cả số đo của chính bạn.
 
 Với những lần truyền lớn, C nhanh gấp 9 lần A: 3644 MB/s, bằng 91 % mức mà clock và độ rộng cho phép. Với 1 MB thì chỉ còn một nửa. Còn với 4 KB, cả ba phiên bản như nhau. Phần cố định của chúng giống nhau, vì nó đến từ Python chứ không từ mạch.
 
@@ -159,7 +159,7 @@ Giá trị của điểm ảnh không ảnh hưởng đến thời gian, nên d�
 | NumPy, như trên | 18 ms |
 | NumPy với bảng 256 giá trị, `np.take(table, picture)` | 15 ms |
 | phiên bản A | 5.5 ms |
-| phiên bản B | khoảng 2.4 ms, tính ra |
+| phiên bản B | 2.4 ms |
 | phiên bản C | 0.85 ms |
 
 Dòng thứ hai là để cho công bằng. Mỗi giá trị điểm ảnh chỉ có một kết quả, nên ta có thể tính sẵn cả 256 kết quả một lần rồi tra bảng. Chúng tôi cũng thử `table[picture]`, cùng một việc nhưng mất 35 ms. Hãy luôn so mạch của bạn với chương trình tốt nhất bạn nghĩ ra được, đừng so với một chương trình chậm.
